@@ -1,0 +1,93 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import Callout from "../components/Callout.astro";
+import type { Locale } from "../lib/locale";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = {
+  en: {
+    title: "Submit an AI 3D Tool",
+    lede: "Free standard review for tools with public pricing and export specs we can verify.",
+    crumb: "Submit a Tool",
+    standard: "Standard listing",
+    standardBody: "Free. We review public pricing, credit meters, and export formats before a tool appears in the directory.",
+    expedited: "Optional expedited review",
+    expeditedBody: "Paid faster review and optional Featured placement. Featured cards are labeled and never rewrite rankings or calculator math.",
+    checklist: "Submission checklist",
+    items: [
+      "Official product URL and current model name.",
+      "Public pricing page or credit table we can recheck.",
+      "Export formats and any free-tier limits.",
+      "Whether web, Studio, and API meters are separate.",
+      "A contact email for follow-up questions.",
+    ],
+    mail: "Email the checklist",
+    note: "This form is a mailto trigger. There is no backend queue on this static site.",
+  },
+  ja: {
+    title: "AI 3Dツールの掲載申請",
+    lede: "公開料金と書き出し仕様を確認できるツールは、通常掲載の審査が無料です。",
+    crumb: "ツールを掲載申請",
+    standard: "通常掲載",
+    standardBody: "無料です。公開料金、クレジットメーター、書き出し形式を確認してからディレクトリに載せます。",
+    expedited: "任意の優先審査",
+    expeditedBody: "有料の優先審査と、任意の注目枠です。注目枠には表示を付け、順位や計算機の計算は変えません。",
+    checklist: "申請チェックリスト",
+    items: [
+      "公式URLと現行モデル名。",
+      "再確認できる公開料金ページ、またはクレジット表。",
+      "書き出し形式と無料枠の制限。",
+      "Web、Studio、APIのメーターが分かれているか。",
+      "確認用の連絡先メール。",
+    ],
+    mail: "チェックリストをメールする",
+    note: "この申請はメール起動です。静的サイトなので受付バックエンドはありません。",
+  },
+  zh: {
+    title: "提交 AI 3D 工具",
+    lede: "公开定价和导出规格可核验的工具，标准收录审核免费。",
+    crumb: "提交工具",
+    standard: "标准收录",
+    standardBody: "免费。我们会先核验公开定价、积分账本和导出格式，再放进目录。",
+    expedited: "可选加急审核",
+    expeditedBody: "付费加急审核，以及可选精选位。精选会标明，不会改排名或计算器算法。",
+    checklist: "提交清单",
+    items: [
+      "官方网址和当前模型名。",
+      "可复查的公开定价页或积分表。",
+      "导出格式和免费档限制。",
+      "网页端、Studio、API 是否分开计价。",
+      "方便追问的联系邮箱。",
+    ],
+    mail: "用邮件发送清单",
+    note: "这里只打开邮件。本站是静态站，没有后台队列。",
+  },
+}[locale];
+---
+<PageHeader locale={locale} path="/submit" title={t.title} lede={t.lede} crumbs={[{ label: t.crumb }]} />
+<div class="split-cards">
+  <article class="glass-card">
+    <h2>{t.standard}</h2>
+    <p>{t.standardBody}</p>
+  </article>
+  <article class="glass-card">
+    <h2>{t.expedited}</h2>
+    <p>{t.expeditedBody}</p>
+  </article>
+</div>
+<section class="section">
+  <h2>{t.checklist}</h2>
+  <ol class="check-list">
+    {t.items.map((item) => <li>{item}</li>)}
+  </ol>
+  <Callout>
+    <p>{t.note}</p>
+  </Callout>
+  <div class="cta-row">
+    <a class="btn" href="mailto:hello@ai3dcompare.com?subject=AI%203D%20tool%20submission">{t.mail}</a>
+  </div>
+</section>

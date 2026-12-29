@@ -138,9 +138,34 @@ const t = {
     {locale === "zh" && "H3.5 Preview 是 Studio 30 积分。绑定再加 20。API H3.5 含标准贴图每次 $0.40。"}
   </p>
 </Callout>
+<div class="cta-row">
+  <AffiliateCta vendor="tripo" label={copy.ui.tryTripo} />
+  <a class="btn btn-secondary" href={localizedPath(locale, "/meshy-vs-tripo")}>{copy.ui.compareCta}</a>
+</div>
+<p class="note disclosure-line">{copy.ui.affiliateNote}</p>
 
 <section class="section" id="plans" aria-labelledby="plans-heading">
   <h2 id="plans-heading">{t.plans}</h2>
+  <div class="plan-grid">
+    <article class="guide-card">
+      <h3>Free</h3>
+      <p class="tool-price">{formatUsd(free.priceMonthlyUsd, locale)}</p>
+      <p>{formatCredits(free.creditsPerMonth, locale)} {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"}</p>
+      <AffiliateCta vendor="tripo" label={copy.ui.tryTripo} />
+    </article>
+    <article class="guide-card">
+      <h3>Pro</h3>
+      <p class="tool-price">{formatUsd(pro.priceMonthlyUsd, locale)}{locale === "en" ? "/mo" : "/月"}</p>
+      <p>{formatCredits(pro.creditsPerMonth, locale)} {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"}</p>
+      <AffiliateCta vendor="tripo" label={copy.ui.tryTripo} />
+    </article>
+    <article class="guide-card">
+      <h3>Max</h3>
+      <p class="tool-price">{formatUsd(max.priceMonthlyUsd, locale)}{locale === "en" ? "/mo" : "/月"}</p>
+      <p>{formatCredits(max.creditsPerMonth, locale)} {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"}</p>
+      <AffiliateCta vendor="tripo" label={copy.ui.tryTripo} />
+    </article>
+  </div>
   <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tripo-plans-caption">
     <table>
       <caption id="tripo-plans-caption">{t.caption}</caption>
@@ -268,6 +293,6 @@ const t = {
 </section>
 
 <div class="cta-row">
-  <AffiliateCta vendor="tripo" label={copy.ui.openTripo} />
+  <AffiliateCta vendor="tripo" label={copy.ui.tryTripo} />
   <a class="btn btn-secondary" href={localizedPath(locale, "/meshy-vs-tripo")}>{copy.ui.compareCta}</a>
 </div>

@@ -192,4 +192,52 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ai3dcompare.com/zh/affiliate-disclosure"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ai3dcompare.com/affiliate-disclosure"/>
   </url>
+  <url>
+    <loc>https://ai3dcompare.com/submit</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai3dcompare.com/submit"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ai3dcompare.com/ja/submit"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ai3dcompare.com/zh/submit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai3dcompare.com/submit"/>
+  </url>
+  <url>
+    <loc>https://ai3dcompare.com/ja/submit</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai3dcompare.com/submit"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ai3dcompare.com/ja/submit"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ai3dcompare.com/zh/submit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai3dcompare.com/submit"/>
+  </url>
+  <url>
+    <loc>https://ai3dcompare.com/zh/submit</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai3dcompare.com/submit"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ai3dcompare.com/ja/submit"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ai3dcompare.com/zh/submit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai3dcompare.com/submit"/>
+  </url>
+  <url>
+    <loc>https://ai3dcompare.com/advertise</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai3dcompare.com/advertise"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ai3dcompare.com/ja/advertise"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ai3dcompare.com/zh/advertise"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai3dcompare.com/advertise"/>
+  </url>
+  <url>
+    <loc>https://ai3dcompare.com/ja/advertise</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai3dcompare.com/advertise"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ai3dcompare.com/ja/advertise"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ai3dcompare.com/zh/advertise"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai3dcompare.com/advertise"/>
+  </url>
+  <url>
+    <loc>https://ai3dcompare.com/zh/advertise</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai3dcompare.com/advertise"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ai3dcompare.com/ja/advertise"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ai3dcompare.com/zh/advertise"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai3dcompare.com/advertise"/>
+  </url>
 </urlset>

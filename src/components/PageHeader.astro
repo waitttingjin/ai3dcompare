@@ -6,23 +6,22 @@ import { pricing } from "../lib/pricing";
 interface Props {
   locale: Locale;
   path: PagePath;
-  icon: string;
   title: string;
   lede?: string;
-  cover?: boolean;
   crumbs?: { href?: string; label: string }[];
+  icon?: string;
+  cover?: boolean;
 }
 
-const { locale, path, icon, title, lede, cover = false, crumbs = [] } = Astro.props;
+const { locale, title, lede, crumbs = [] } = Astro.props;
 const copy = getCopy(locale);
-const homeLabel = copy.ui.brand;
 const trail = [
-  { href: localizedPath(locale, "/"), label: homeLabel },
+  { href: localizedPath(locale, "/"), label: copy.ui.brand },
   ...crumbs,
 ];
 ---
-<header class:list={["page-header", { "no-cover": !cover }]}>
-  <nav class="note" aria-label="Breadcrumb">
+<header class="page-header">
+  <nav class="crumbs" aria-label="Breadcrumb">
     {trail.map((item, index) => (
       <>
         {index > 0 && <span> / </span>}
@@ -30,25 +29,12 @@ const trail = [
       </>
     ))}
   </nav>
-  <div class="page-icon" aria-hidden="true">{icon}</div>
+  <p class="live-pill">{copy.ui.properties.lastVerified} · {pricing.verifiedAtLabel}</p>
   <h1>{title}</h1>
   {lede && <p class="lede">{lede}</p>}
-  <dl class="props">
-    <div class="prop">
-      <dt>{copy.ui.properties.lastVerified}</dt>
-      <dd class="mono">{pricing.verifiedAtLabel}</dd>
-    </div>
-    <div class="prop">
-      <dt>{copy.ui.properties.toolsCovered}</dt>
-      <dd>{copy.ui.toolsCoveredValue}</dd>
-    </div>
-    <div class="prop">
-      <dt>{copy.ui.properties.scope}</dt>
-      <dd>{copy.ui.scopeValue}</dd>
-    </div>
-    <div class="prop">
-      <dt>{copy.ui.properties.pricingModel}</dt>
-      <dd>{copy.ui.pricingModelValue}</dd>
-    </div>
-  </dl>
+  <div class="meta-row">
+    <span class="meta-chip">{copy.ui.toolsCoveredValue}</span>
+    <span class="meta-chip">{copy.ui.scopeValue}</span>
+    <span class="meta-chip">{copy.ui.pricingModelValue}</span>
+  </div>
 </header>

@@ -115,6 +115,41 @@ const t = {
 />
 <Callout icon="✅"><p>{copy.ui.calloutTakeaway}</p></Callout>
 
+<section class="section" aria-labelledby="head-to-head-heading">
+  <h2 id="head-to-head-heading">{locale === "zh" ? "正面对决" : locale === "ja" ? "直接比較" : "Head-to-head"}</h2>
+  <div class="battle-grid">
+    <article class="tool-card">
+      <div class="tool-top">
+        <div>
+          <div class="tool-icon meshy">M</div>
+          <h3>Meshy 7.5</h3>
+        </div>
+        <Pill tone="blue">{copy.ui.pills.bestForGames}</Pill>
+      </div>
+      <p class="tool-price">30–35 {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"}</p>
+      <p class="note">{copy.ui.calloutTakeaway}</p>
+      <div class="card-actions">
+        <AffiliateCta vendor="meshy" label={copy.ui.tryMeshy} />
+      </div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-top">
+        <div>
+          <div class="tool-icon tripo">T</div>
+          <h3>Tripo H3.5</h3>
+        </div>
+        <Pill tone="green">{copy.ui.pills.bestForFidelity}</Pill>
+      </div>
+      <p class="tool-price">30 {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"} · $0.40 API</p>
+      <p class="note">{locale === "zh" ? "H3.5 Preview 为 30 积分，绑定再加 20。API 含标准贴图每次 $0.40。" : locale === "ja" ? "H3.5 Previewは30クレジット。リギングで+20。API標準テクスチャ込みは$0.40です。" : "H3.5 Preview is 30 Studio credits, then 20 more to rig. API with standard texture is $0.40."}</p>
+      <div class="card-actions">
+        <AffiliateCta vendor="tripo" label={copy.ui.tryTripo} />
+      </div>
+    </article>
+  </div>
+  <p class="note disclosure-line">{copy.ui.affiliateNote}</p>
+</section>
+
 <section class="section" id="verdict" aria-labelledby="verdict-heading">
   <h2 id="verdict-heading">{t.verdict}</h2>
   <div class="verdict-grid">
@@ -157,6 +192,6 @@ const t = {
 </section>
 
 <div class="cta-row">
-  <AffiliateCta vendor="meshy" label={copy.ui.checkMeshy} />
-  <AffiliateCta vendor="tripo" label={copy.ui.checkTripo} />
+  <AffiliateCta vendor="meshy" label={copy.ui.tryMeshy} />
+  <AffiliateCta vendor="tripo" label={copy.ui.tryTripo} />
 </div>

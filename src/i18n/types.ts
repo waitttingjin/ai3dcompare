@@ -2,9 +2,14 @@ import type { Locale, PagePath } from "../lib/locale";
 
 export interface NavCopy {
   home: string;
+  tools: string;
   meshy: string;
   tripo: string;
   compare: string;
+  pricing: string;
+  calculator: string;
+  submit: string;
+  advertise: string;
   about: string;
   contact: string;
   privacy: string;
@@ -39,6 +44,12 @@ export interface CalculatorCopy {
   tripoNote: string;
   apiNote: string;
   barLabel: string;
+  presetLabel: string;
+  bestFit: string;
+  bestMeshy: string;
+  bestTripo: string;
+  visitMeshy: string;
+  visitTripo: string;
 }
 
 export interface PipelineCopy {
@@ -94,11 +105,20 @@ export interface UiCopy {
   footerBlurb: string;
   guides: string;
   site: string;
+  directory: string;
+  languages: string;
+  legal: string;
   affiliateNote: string;
   openMeshy: string;
   openTripo: string;
   checkMeshy: string;
   checkTripo: string;
+  visitMeshy: string;
+  visitTripo: string;
+  tryMeshy: string;
+  tryTripo: string;
+  sponsored: string;
+  pricingBreakdown: string;
   compareCta: string;
   openCalculator: string;
   readVerdict: string;

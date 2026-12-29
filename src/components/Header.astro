@@ -9,12 +9,11 @@ interface Props {
 
 const { locale, path } = Astro.props;
 const copy = getCopy(locale);
-const links = [
-  { href: localizedPath(locale, "/"), label: copy.ui.nav.home, match: "/" },
-  { href: localizedPath(locale, "/meshy-ai-pricing"), label: copy.ui.nav.meshy, match: "/meshy-ai-pricing" },
-  { href: localizedPath(locale, "/tripo-ai-pricing"), label: copy.ui.nav.tripo, match: "/tripo-ai-pricing" },
-  { href: localizedPath(locale, "/meshy-vs-tripo"), label: copy.ui.nav.compare, match: "/meshy-vs-tripo" },
-];
+const home = localizedPath(locale, "/");
+const toolsHref = path === "/" ? "#directory" : `${home}#directory`;
+const pricingHref = path === "/" ? "#pricing" : `${home}#pricing`;
+const calculatorHref = path === "/" ? "#calculator" : `${home}#calculator`;
+const pricingOpen = path === "/meshy-ai-pricing" || path === "/tripo-ai-pricing";
 const langs = [
   { locale: "en" as const, label: "EN" },
   { locale: "ja" as const, label: "日本語" },
@@ -23,10 +22,39 @@ const langs = [
 ---
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href={localizedPath(locale, "/")}>
-      <img class="brand-mark" src="/favicon.svg" alt="" width="20" height="20" />
+    <a class="brand" href={home}>
+      <img class="brand-mark" src="/favicon.svg" alt="" width="32" height="32" />
       {copy.ui.brand}
     </a>
+    <nav class="header-nav site-nav" aria-label="Primary">
+      <button
+        class="menu-button"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+      >
+        {copy.ui.nav.menu}
+      </button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        <li><a href={toolsHref}>{copy.ui.nav.tools}</a></li>
+        <li>
+          <a
+            href={localizedPath(locale, "/meshy-vs-tripo")}
+            aria-current={path === "/meshy-vs-tripo" ? "page" : undefined}
+          >
+            {copy.ui.nav.compare}
+          </a>
+        </li>
+        <li>
+          <a href={pricingHref} aria-current={pricingOpen ? "page" : undefined}>{copy.ui.nav.pricing}</a>
+        </li>
+        <li><a href={calculatorHref}>{copy.ui.nav.calculator}</a></li>
+        <li class="menu-submit">
+          <a href={localizedPath(locale, "/submit")}>{copy.ui.nav.submit}</a>
+        </li>
+      </ul>
+    </nav>
     <div class="header-tools">
       <nav class="lang-switch" aria-label={copy.ui.nav.language}>
         {langs.map((item) => (
@@ -39,24 +67,7 @@ const langs = [
           </a>
         ))}
       </nav>
-      <nav class="site-nav" aria-label="Primary">
-        <button
-          class="menu-button"
-          type="button"
-          popovertarget="site-menu"
-          popovertargetaction="toggle"
-          aria-controls="site-menu"
-        >
-          {copy.ui.nav.menu}
-        </button>
-        <ul id="site-menu" class="site-menu" popover="auto">
-          {links.map((link) => (
-            <li>
-              <a href={link.href} aria-current={path === link.match ? "page" : undefined}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <a class="btn btn-secondary submit-btn" href={localizedPath(locale, "/submit")}>{copy.ui.nav.submit}</a>
     </div>
   </div>
 </header>

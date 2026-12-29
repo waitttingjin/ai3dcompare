@@ -9,6 +9,6 @@ interface Props {
 const { vendor, label } = Astro.props;
 const item = affiliates[vendor];
 ---
-<a class="btn" href={item.href} rel={affiliateRel} target="_blank">
+<a class:list={["btn", vendor === "tripo" ? "btn-tripo" : "btn-meshy"]} href={item.href} rel={affiliateRel} target="_blank">
   {label ?? item.label}
 </a>

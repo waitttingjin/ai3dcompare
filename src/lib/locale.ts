@@ -28,6 +28,8 @@ export const pagePaths = [
   "/contact",
   "/privacy",
   "/affiliate-disclosure",
+  "/submit",
+  "/advertise",
 ] as const;
 
 export type PagePath = (typeof pagePaths)[number];
