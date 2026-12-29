@@ -1,19 +1,17 @@
 ---
 import { getCopy } from "../i18n";
 import { localizedPath, type Locale, type PagePath } from "../lib/locale";
-import { pricing } from "../lib/pricing";
 
 interface Props {
   locale: Locale;
   path: PagePath;
   title: string;
-  lede?: string;
   crumbs?: { href?: string; label: string }[];
   icon?: string;
   cover?: boolean;
 }
 
-const { locale, title, lede, crumbs = [] } = Astro.props;
+const { locale, title, crumbs = [] } = Astro.props;
 const copy = getCopy(locale);
 const trail = [
   { href: localizedPath(locale, "/"), label: copy.ui.brand },
@@ -29,12 +27,5 @@ const trail = [
       </>
     ))}
   </nav>
-  <p class="live-pill">{copy.ui.properties.lastVerified} · {pricing.verifiedAtLabel}</p>
   <h1>{title}</h1>
-  {lede && <p class="lede">{lede}</p>}
-  <div class="meta-row">
-    <span class="meta-chip">{copy.ui.toolsCoveredValue}</span>
-    <span class="meta-chip">{copy.ui.scopeValue}</span>
-    <span class="meta-chip">{copy.ui.pricingModelValue}</span>
-  </div>
 </header>

@@ -37,7 +37,6 @@ const max = Math.max(...rows.flatMap((row) => [row.meshy, row.tripo]), 1);
 <section class="section" aria-labelledby="task-heading">
   <div class="chart-card">
     <h2 id="task-heading">{copy.taskHeading}</h2>
-    <p class="note">{copy.taskIntro}</p>
     {rows.map((row) => (
       <div class="volume-group">
         <h3>{row.label}</h3>
