@@ -1,0 +1,41 @@
+---
+const rawPath = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "");
+const path = rawPath.replace(/\/$/, "") || "/";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/meshy-ai-pricing", label: "Meshy pricing" },
+  { href: "/tripo-ai-pricing", label: "Tripo pricing" },
+  { href: "/meshy-vs-tripo", label: "Meshy vs Tripo" },
+];
+
+function current(href: string) {
+  return path === href ? "page" : undefined;
+}
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="/favicon.svg" alt="" width="29" height="29" />
+      AI 3D Compare
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <button
+        class="menu-button"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+      >
+        Menu
+      </button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        {links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={current(link.href)}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

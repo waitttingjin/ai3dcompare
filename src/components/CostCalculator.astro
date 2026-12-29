@@ -1,0 +1,141 @@
+---
+import { pricing } from "../lib/pricing";
+
+const defaults = pricing.calculator.defaults;
+---
+<section class="panel" id="calculator" aria-labelledby="calculator-heading">
+  <h2 id="calculator-heading">AI 3D model cost calculator</h2>
+  <p class="note">
+    Estimates monthly Meshy 7.5 web-app credits, Tripo H3.5 Studio credits, and Tripo H3.5 API spend.
+    Meshy paid plans default to Ultra 2K, so the mesh starts at 25 credits before texture.
+  </p>
+  <div class="grid-2">
+    <form class="calc-form" id="cost-calculator" aria-labelledby="calculator-heading">
+      <div class="field">
+        <label for="models">Models per month</label>
+        <input
+          id="models"
+          name="models"
+          type="number"
+          min="1"
+          max="5000"
+          step="1"
+          value={defaults.modelsPerMonth}
+          required
+          inputmode="numeric"
+        />
+      </div>
+      <fieldset class="field">
+        <legend>Texture resolution</legend>
+        <div class="choice-row">
+          <label>
+            <input type="radio" name="texture" value="none" />
+            Mesh only
+          </label>
+          <label>
+            <input type="radio" name="texture" value="2k4k" checked={defaults.texture === "2k4k"} />
+            2K / 4K
+          </label>
+          <label>
+            <input type="radio" name="texture" value="8k" />
+            8K
+          </label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label>
+          <input id="rigging" name="rigging" type="checkbox" checked={defaults.rigging} />
+          Include rigging for each model
+        </label>
+      </div>
+      <button class="btn" type="submit">Calculate monthly cost</button>
+    </form>
+    <div class="results" id="calculator-results" aria-live="polite">
+      <div class="result">
+        <span>Meshy 7.5 web app</span>
+        <strong id="meshy-credits">—</strong>
+        <span class="note" id="meshy-note"></span>
+      </div>
+      <div class="result">
+        <span>Tripo H3.5 Studio</span>
+        <strong id="tripo-credits">—</strong>
+        <span class="note" id="tripo-note"></span>
+      </div>
+      <div class="result">
+        <span>Tripo H3.5 API</span>
+        <strong id="tripo-api">—</strong>
+        <span class="note" id="tripo-api-note"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import snapshot from "../../data/pricing-snapshot.json";
+
+  const form = document.querySelector<HTMLFormElement>("#cost-calculator");
+  const modelsInput = document.querySelector<HTMLInputElement>("#models");
+  const riggingInput = document.querySelector<HTMLInputElement>("#rigging");
+  const meshyCredits = document.querySelector("#meshy-credits");
+  const meshyNote = document.querySelector("#meshy-note");
+  const tripoCredits = document.querySelector("#tripo-credits");
+  const tripoNote = document.querySelector("#tripo-note");
+  const tripoApi = document.querySelector("#tripo-api");
+  const tripoApiNote = document.querySelector("#tripo-api-note");
+
+  function selectedTexture(): "none" | "2k4k" | "8k" {
+    const checked = form?.querySelector<HTMLInputElement>('input[name="texture"]:checked');
+    if (checked?.value === "none" || checked?.value === "8k") return checked.value;
+    return "2k4k";
+  }
+
+  function formatCredits(value: number) {
+    return `${new Intl.NumberFormat("en-US").format(value)} credits`;
+  }
+
+  function formatUsd(value: number) {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+    }).format(value);
+  }
+
+  function calculate() {
+    if (!modelsInput || !riggingInput) return;
+    const models = Math.max(1, Number.parseInt(modelsInput.value, 10) || 1);
+    const texture = selectedTexture();
+    const rigging = riggingInput.checked;
+    const meshy = snapshot.calculator.meshy;
+    const tripo = snapshot.calculator.tripoStudio;
+    const api = snapshot.calculator.tripoApiH35;
+
+    const textureCredits =
+      texture === "none" ? 0 : texture === "8k" ? meshy.texture8kCredits : meshy.texture2k4kCredits;
+    const meshyPerModel = meshy.meshCreditsPaidDefault + textureCredits + (rigging ? meshy.riggingCredits : 0);
+    const tripoPerModel = tripo.h35Credits + (rigging ? tripo.riggingCredits : 0);
+    const apiPerModel =
+      texture === "none" ? api.untexturedUsd : texture === "8k" ? api.texture8kUsd : api.standardTextureUsd;
+
+    if (meshyCredits) meshyCredits.textContent = formatCredits(models * meshyPerModel);
+    if (meshyNote) {
+      meshyNote.textContent = `${meshyPerModel} credits per model. Web remesh, rigging, and basic animate stay at 0 credits.`;
+    }
+    if (tripoCredits) tripoCredits.textContent = formatCredits(models * tripoPerModel);
+    if (tripoNote) {
+      tripoNote.textContent = `${tripoPerModel} credits per model. H3.5 Preview is 30 credits; Studio rigging adds 20.`;
+    }
+    if (tripoApi) tripoApi.textContent = formatUsd(models * apiPerModel);
+    if (tripoApiNote) {
+      tripoApiNote.textContent = `${formatUsd(apiPerModel)} per H3.5 Text or Image-to-3D task. Studio credits and API dollars are separate meters.`;
+    }
+  }
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    calculate();
+  });
+
+  form?.addEventListener("input", calculate);
+  form?.addEventListener("change", calculate);
+  calculate();
+</script>

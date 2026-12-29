@@ -1,0 +1,135 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import VerifiedBadge from "../components/VerifiedBadge.astro";
+import AffiliateCta from "../components/AffiliateCta.astro";
+import { formatCredits, formatUsd, pricing } from "../lib/pricing";
+
+const meshy = pricing.meshy;
+const costs = meshy.webCreditCosts;
+---
+<BaseLayout
+  title="Meshy AI Pricing and Real Credit Cost"
+  description="Meshy AI pricing for Free, Pro, Premium, Ultra, and Studio, plus the real Meshy 7.5 credit cost of textured models, remesh, and free web rigging."
+  path="/meshy-ai-pricing"
+>
+  <article class="prose">
+    <VerifiedBadge />
+    <h1>Meshy AI pricing and real credit cost</h1>
+    <p class="lede">
+      Meshy 7.5 looks cheap if you stop at the 20-credit mesh. A production textured model usually lands at{" "}
+      {meshy.takeaways.productionTexturedModelCreditsMin}–{meshy.takeaways.productionTexturedModelCreditsMax} credits,
+      because paid plans default to Ultra 2K and texture is a separate charge.
+    </p>
+
+    <h2>Plans</h2>
+    <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="meshy-plans-caption">
+      <table>
+        <caption id="meshy-plans-caption">Meshy AI plans verified Dec 29, 2026</caption>
+        <thead>
+          <tr>
+            <th scope="col">Plan</th>
+            <th scope="col">Price</th>
+            <th scope="col">Monthly credits</th>
+            <th scope="col">Commercial use</th>
+            <th scope="col">API</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Free</th>
+            <td>{formatUsd(meshy.free.priceMonthlyUsd)}</td>
+            <td>{formatCredits(meshy.free.creditsPerMonth)}</td>
+            <td>CC BY 4.0 with attribution on current Meshy docs; confirm before client work</td>
+            <td>No, even with Extra Credits</td>
+          </tr>
+          {meshy.paidPlans.map((plan) => (
+            <tr>
+              <th scope="row">{plan.name}</th>
+              <td>{formatUsd(plan.priceMonthlyUsd)}/mo</td>
+              <td>
+                {formatCredits(plan.creditsPerMonth)}
+                {plan.creditsNote ? ` (${plan.creditsNote})` : ""}
+              </td>
+              <td>Yes</td>
+              <td>Yes</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Paid plans include commercial use. Monthly credits expire at month-end and do not roll over.
+      Only Extra Credits never expire. Free includes {formatCredits(meshy.free.creditsPerMonth)} credits per month
+      and no API access.
+    </p>
+
+    <h2>Web app credit costs</h2>
+    <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="meshy-costs-caption">
+      <table>
+        <caption id="meshy-costs-caption">Meshy 7.5 web credit costs</caption>
+        <thead>
+          <tr>
+            <th scope="col">Task</th>
+            <th scope="col">Credits</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Text / Image to 3D base mesh</th>
+            <td>{costs.textOrImageTo3dBaseMesh}</td>
+          </tr>
+          <tr>
+            <th scope="row">Paid default Ultra 2K mesh</th>
+            <td>{costs.paidDefaultUltra2kMesh}</td>
+          </tr>
+          <tr>
+            <th scope="row">2K / 4K texture</th>
+            <td>+{costs.texture2kOr4k}</td>
+          </tr>
+          <tr>
+            <th scope="row">8K texture</th>
+            <td>+{costs.texture8k}</td>
+          </tr>
+          <tr>
+            <th scope="row">Low-Poly</th>
+            <td>+{costs.lowPoly}</td>
+          </tr>
+          <tr>
+            <th scope="row">Model Edit</th>
+            <td>{costs.modelEdit}</td>
+          </tr>
+          <tr>
+            <th scope="row">Web remesh</th>
+            <td>{costs.webRemesh} (free)</td>
+          </tr>
+          <tr>
+            <th scope="row">Web rigging</th>
+            <td>{costs.webRigging} (free)</td>
+          </tr>
+          <tr>
+            <th scope="row">Basic animate</th>
+            <td>{costs.webBasicAnimate}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What a finished model usually costs</h2>
+    <ul>
+      <li>Paid Ultra 2K mesh: {costs.paidDefaultUltra2kMesh} credits.</li>
+      <li>Add a 2K/4K texture: {costs.paidDefaultUltra2kMesh + costs.texture2kOr4k} credits.</li>
+      <li>Add an 8K texture: {costs.paidDefaultUltra2kMesh + costs.texture8k} credits.</li>
+      <li>If you generate a 20-credit base mesh and texture later, the textured total is still 30 credits before Ultra.</li>
+    </ul>
+    <p>{meshy.takeaways.productionTexturedModelNote}</p>
+    <p>
+      API pricing is a different meter. Meshy API remesh and rigging are not free.
+      This page prices the web app, which is what most creators actually click.
+    </p>
+
+    <div class="cta-row">
+      <AffiliateCta vendor="meshy" label="Open Meshy pricing" />
+      <a class="btn btn-secondary" href="/meshy-vs-tripo">Compare with Tripo</a>
+    </div>
+  </article>
+</BaseLayout>

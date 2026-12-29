@@ -1,0 +1,14 @@
+---
+import { affiliates, affiliateRel } from "../config/affiliates";
+
+interface Props {
+  vendor: "meshy" | "tripo";
+  label?: string;
+}
+
+const { vendor, label } = Astro.props;
+const item = affiliates[vendor];
+---
+<a class="btn" href={item.href} rel={affiliateRel} target="_blank">
+  {label ?? item.label}
+</a>
