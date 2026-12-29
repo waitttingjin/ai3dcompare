@@ -172,9 +172,7 @@ const t = {
 ---
 <section class="hero">
   <div>
-    <p class="live-pill">{t.badge}</p>
     <h1>{t.title}</h1>
-    <p class="lede">{t.lede}</p>
     <div class="filter-row" role="toolbar" aria-label={t.directory}>
       <button type="button" data-filter="all" aria-pressed="true">{t.filters.all}</button>
       <button type="button" data-filter="game" aria-pressed="false">{t.filters.game}</button>
@@ -192,9 +190,7 @@ const t = {
 </section>
 
 <section class="section" id="directory" aria-labelledby="directory-heading">
-  <p class="section-kicker">{copy.ui.nav.tools}</p>
   <h2 id="directory-heading">{t.directory}</h2>
-  <p class="note">{t.directoryNote}</p>
   <div class="directory-grid">
     <article class="tool-card" data-tags="game api free">
       <div class="tool-top">
@@ -268,7 +264,6 @@ const t = {
 </section>
 
 <section class="section" id="pricing" aria-labelledby="pricing-heading">
-  <p class="section-kicker">{copy.ui.nav.pricing}</p>
   <h2 id="pricing-heading">{locale === "zh" ? "入门定价" : locale === "ja" ? "入口プランの料金" : "Starting prices"}</h2>
   <div class="split-cards">
     <article class="guide-card">
@@ -297,7 +292,6 @@ const t = {
 
 <section class="section" aria-labelledby="compare-heading">
   <h2 id="compare-heading">{t.table}</h2>
-  <p class="note">{t.tableNote}</p>
   <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="compare-caption">
     <table>
       <caption id="compare-caption">{t.caption}</caption>

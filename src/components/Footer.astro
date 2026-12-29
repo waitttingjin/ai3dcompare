@@ -1,7 +1,6 @@
 ---
 import { getCopy } from "../i18n";
 import { localizedPath, type Locale } from "../lib/locale";
-import { pricing } from "../lib/pricing";
 
 interface Props {
   locale: Locale;
@@ -10,18 +9,12 @@ interface Props {
 const { locale } = Astro.props;
 const copy = getCopy(locale);
 const home = localizedPath(locale, "/");
-const verified =
-  locale === "ja"
-    ? `最終確認：${pricing.verifiedAtLabel}`
-    : locale === "zh"
-      ? `最近核验：${pricing.verifiedAtLabel}`
-      : `Last verified: ${pricing.verifiedAtLabel}`;
 ---
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
       <strong>{copy.ui.brand}</strong>
-      <p>{copy.ui.footerBlurb} {verified}.</p>
+      <p>{copy.ui.footerBlurb}</p>
     </div>
     <div>
       <strong>{copy.ui.directory}</strong>

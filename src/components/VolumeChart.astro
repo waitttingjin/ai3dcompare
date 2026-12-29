@@ -17,7 +17,6 @@ const max = 100 * Math.max(meshyPer, tripoPer);
 <section class="section" id="breakdown" aria-labelledby="volume-heading">
   <div class="chart-card">
     <h2 id="volume-heading">{copy.volumeHeading}</h2>
-    <p class="note">{copy.volumeIntro}</p>
     {volumes.map((count) => {
       const meshy = count * meshyPer;
       const tripo = count * tripoPer;
