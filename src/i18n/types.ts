@@ -7,6 +7,11 @@ export interface NavCopy {
   tripo: string;
   studio: string;
   rodin: string;
+  meshyVsTripo: string;
+  rodinVsMeshy: string;
+  rodinVsTripo: string;
+  studioVsMeshy: string;
+  studioVsTripo: string;
   compare: string;
   pricing: string;
   calculator: string;
@@ -120,7 +125,7 @@ export interface UiCopy {
   footerBlurb: string;
   guides: string;
   site: string;
-  directory: string;
+  comparisons: string;
   languages: string;
   legal: string;
   affiliateNote: string;

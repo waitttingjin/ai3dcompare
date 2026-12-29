@@ -1424,12 +1424,46 @@ input[type="range"]::-moz-range-thumb {
 
 .footer-grid {
   display: grid;
-  gap: 1.4rem;
+  gap: 1.6rem 1.5rem;
 }
 
-@media (min-width: 56rem) {
+.footer-grid > * {
+  min-inline-size: 0;
+}
+
+.footer-brand p {
+  margin: 0.55rem 0 0;
+  max-inline-size: 22rem;
+}
+
+@media (min-width: 40rem) {
   .footer-grid {
-    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 72rem) {
+  .footer-grid {
+    grid-template-columns:
+      minmax(11rem, 1.35fr)
+      minmax(0, 1.15fr)
+      minmax(0, 1.2fr)
+      minmax(6.5rem, 0.72fr)
+      minmax(0, 1fr);
+    gap: 1.75rem 1.6rem;
+    align-items: start;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+
+  .footer-brand p {
+    max-inline-size: none;
   }
 }
 
