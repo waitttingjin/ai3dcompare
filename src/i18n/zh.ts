@@ -134,6 +134,8 @@ export const zh: SiteCopy = {
       bestForGames: "适合游戏绑定",
       bestForFidelity: "适合 H3.5 精度",
       bestForApi: "适合 API 接入",
+      bestForPrecision: "适合高精度资产",
+      bestForMultiModel: "多模型聚合与 API",
     },
     footerBlurb: "面向 AI 3D 生成器的独立导航目录和真实成本对比站。",
     guides: "指南",

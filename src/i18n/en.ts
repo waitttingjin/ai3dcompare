@@ -134,6 +134,8 @@ export const en: SiteCopy = {
       bestForGames: "Best for game rigs",
       bestForFidelity: "Best for H3.5 fidelity",
       bestForApi: "Best for API apps",
+      bestForPrecision: "Best for high-precision",
+      bestForMultiModel: "Multi-model & API",
     },
     footerBlurb: "Independent directory and real-cost hub for AI 3D generators.",
     guides: "Guides",

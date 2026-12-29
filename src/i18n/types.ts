@@ -114,6 +114,8 @@ export interface UiCopy {
     bestForGames: string;
     bestForFidelity: string;
     bestForApi: string;
+    bestForPrecision: string;
+    bestForMultiModel: string;
   };
   footerBlurb: string;
   guides: string;

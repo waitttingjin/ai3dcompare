@@ -134,6 +134,8 @@ export const ja: SiteCopy = {
       bestForGames: "ゲーム向けリギング",
       bestForFidelity: "H3.5の精細さ",
       bestForApi: "API組み込み向け",
+      bestForPrecision: "高精度モデル向け",
+      bestForMultiModel: "マルチモデル＆API",
     },
     footerBlurb: "AI 3D生成ツールの独立ディレクトリと、本当のコスト比較サイトです。",
     guides: "ガイド",
