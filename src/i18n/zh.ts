@@ -9,6 +9,8 @@ export const zh: SiteCopy = {
       tools: "工具",
       meshy: "Meshy 定价",
       tripo: "Tripo 定价",
+      studio: "3D AI Studio 定价",
+      rodin: "Hyper3D Rodin 定价",
       compare: "对比",
       pricing: "定价",
       calculator: "计算器",
@@ -28,7 +30,7 @@ export const zh: SiteCopy = {
       scope: "对比范围",
       pricingModel: "计费方式",
     },
-    toolsCoveredValue: "Meshy 7.5 · Tripo H3.1 / H3.5",
+    toolsCoveredValue: "Meshy 7.5 · Tripo H3.1 / H3.5 · 3D AI Studio · Hyper3D Rodin",
     scopeValue: "积分、贴图、绑定、API",
     pricingModelValue: "月度积分 + API 按次计费",
     jump: {
@@ -132,6 +134,8 @@ export const zh: SiteCopy = {
       bestForGames: "适合游戏绑定",
       bestForFidelity: "适合 H3.5 精度",
       bestForApi: "适合 API 接入",
+      bestForPrecision: "适合高精度资产",
+      bestForMultiModel: "多模型聚合与 API",
     },
     footerBlurb: "面向 AI 3D 生成器的独立导航目录和真实成本对比站。",
     guides: "指南",
@@ -148,6 +152,8 @@ export const zh: SiteCopy = {
     visitTripo: "访问 Tripo AI →",
     tryMeshy: "免费试用 Meshy ↗",
     tryTripo: "试用 Tripo AI ↗",
+    tryStudio: "试用 3D AI Studio ↗",
+    tryRodin: "试用 Hyper3D Rodin ↗",
     sponsored: "赞助",
     pricingBreakdown: "完整定价拆解",
     compareCta: "和另一款对比",
@@ -156,9 +162,9 @@ export const zh: SiteCopy = {
   },
   meta: {
     "/": {
-      title: "AI 3D Compare：Meshy 和 Tripo 的真实成本",
+      title: "AI 3D Compare：Meshy、Tripo、3D AI Studio、Rodin",
       description:
-        "按积分消耗、PBR 贴图、骨骼绑定和 API 按次计费，对比 Meshy AI 与 Tripo AI。含 2026 年 12 月 29 日核验的月度计算器。",
+        "按积分、贴图、绑定和 API 价格，对比 Meshy AI、Tripo AI、3D AI Studio 与 Hyper3D Rodin。核验日期 2026 年 12 月 29 日。",
     },
     "/meshy-ai-pricing": {
       title: "Meshy AI 定价与真实积分成本",
@@ -170,15 +176,45 @@ export const zh: SiteCopy = {
       description:
         "Tripo AI 免费档、Pro、Max、Team，H3.5 Studio 积分消耗，以及 H3.1 / H3.5 API 按次计费。核验日期 2026 年 12 月 29 日。",
     },
+    "/3d-ai-studio-pricing": {
+      title: "3D AI Studio 定价、积分与 API 成本",
+      description:
+        "3D AI Studio 免费档、Basic、Studio、Pro，以及 Prism、Meshy、Tripo、Rodin 网页积分和按次 API 美元价。核验日期 2026 年 12 月 29 日。",
+    },
+    "/hyper3d-rodin-pricing": {
+      title: "Hyper3D Rodin 定价、积分与 API 成本",
+      description:
+        "Hyper3D Rodin 免费档、Education、Creator、Business，Gen-2.5 积分消耗、Business API 美元价，以及 STL / 3MF 导出说明。",
+    },
     "/meshy-vs-tripo": {
       title: "Meshy vs Tripo AI（2026）：成本、贴图、绑定",
       description:
         "2026 年 Meshy 与 Tripo 对比：真实积分成本、贴图加价、Meshy 免费网页绑定 vs Tripo 20 积分绑定，以及工作流结论。",
     },
+    "/rodin-vs-meshy": {
+      title: "Rodin vs Meshy（2026）：成本、绑定、打印导出",
+      description:
+        "Hyper3D Rodin 与 Meshy 7.5 对比：Creator 积分与 Meshy 网页积分、免费绑定，以及 STL / 3MF 打印导出。",
+    },
+    "/rodin-vs-tripo": {
+      title: "Rodin vs Tripo AI（2026）：精度、积分、API",
+      description:
+        "Hyper3D Rodin 与 Tripo AI 对比：Gen-2.5 精度与打印导出、H3.5 Studio 积分，以及 Tripo API 美元价。",
+    },
+    "/3d-ai-studio-vs-meshy": {
+      title: "3D AI Studio vs Meshy（2026）：引擎、积分、API",
+      description:
+        "3D AI Studio 与 Meshy 对比：多引擎工作台积分与 Meshy 7.5 网页积分、免费绑定，以及按次计费的 Studio API。",
+    },
+    "/3d-ai-studio-vs-tripo": {
+      title: "3D AI Studio vs Tripo AI（2026）：积分、引擎、API",
+      description:
+        "3D AI Studio 与 Tripo AI 对比：聚合工作台积分和 $1 = 100 API 积分，对照 H3.5 Studio 积分与 Tripo API 美元价。",
+    },
     "/about": {
       title: "关于本站",
       description:
-        "AI 3D Compare 是独立站点，追踪 Meshy AI、Tripo AI 等重计算 3D 生成器的真实积分和 API 成本。",
+        "AI 3D Compare 是独立站点，追踪 Meshy AI、Tripo AI、3D AI Studio 与 Hyper3D Rodin 的真实积分和 API 成本。",
     },
     "/contact": {
       title: "联系我们",
@@ -191,7 +227,7 @@ export const zh: SiteCopy = {
     "/affiliate-disclosure": {
       title: "联盟披露",
       description:
-        "AI 3D Compare 可能通过 Meshy AI 与 Tripo AI 联盟链接获得佣金。成本表只依据核验定价，不看佣金高低。",
+        "AI 3D Compare 可能通过 Meshy AI、Tripo AI、3D AI Studio 与 Hyper3D Rodin 的联盟链接获得佣金。成本表只依据核验定价。",
     },
     "/submit": {
       title: "申请收录 AI 3D 工具",

@@ -9,6 +9,8 @@ export const en: SiteCopy = {
       tools: "Tools",
       meshy: "Meshy Pricing",
       tripo: "Tripo Pricing",
+      studio: "3D AI Studio Pricing",
+      rodin: "Hyper3D Rodin Pricing",
       compare: "Compare",
       pricing: "Pricing",
       calculator: "Calculator",
@@ -28,7 +30,7 @@ export const en: SiteCopy = {
       scope: "Scope",
       pricingModel: "Pricing Model",
     },
-    toolsCoveredValue: "Meshy 7.5 · Tripo H3.1 / H3.5",
+    toolsCoveredValue: "Meshy 7.5 · Tripo H3.1 / H3.5 · 3D AI Studio · Hyper3D Rodin",
     scopeValue: "Credits, textures, rigging, API",
     pricingModelValue: "Monthly credits + API pay-as-you-go",
     jump: {
@@ -132,6 +134,8 @@ export const en: SiteCopy = {
       bestForGames: "Best for game rigs",
       bestForFidelity: "Best for H3.5 fidelity",
       bestForApi: "Best for API apps",
+      bestForPrecision: "Best for high-precision",
+      bestForMultiModel: "Multi-model & API",
     },
     footerBlurb: "Independent directory and real-cost hub for AI 3D generators.",
     guides: "Guides",
@@ -148,6 +152,8 @@ export const en: SiteCopy = {
     visitTripo: "Visit Tripo AI →",
     tryMeshy: "Try Meshy Free ↗",
     tryTripo: "Try Tripo AI ↗",
+    tryStudio: "Try 3D AI Studio ↗",
+    tryRodin: "Try Hyper3D Rodin ↗",
     sponsored: "Sponsored",
     pricingBreakdown: "Full Pricing Breakdown",
     compareCta: "Compare with the other tool",
@@ -156,9 +162,9 @@ export const en: SiteCopy = {
   },
   meta: {
     "/": {
-      title: "AI 3D Compare: Meshy vs Tripo real cost",
+      title: "AI 3D Compare: Meshy, Tripo, 3D AI Studio, Rodin",
       description:
-        "Directory and cost hub for Meshy AI and Tripo AI. Compare real credits, PBR textures, rigging, and API prices. Verified Dec 29, 2026.",
+        "Directory and cost hub for Meshy AI, Tripo AI, 3D AI Studio, and Hyper3D Rodin. Compare real credits, textures, rigging, and API prices. Verified Dec 29, 2026.",
     },
     "/meshy-ai-pricing": {
       title: "Meshy AI Pricing and Real Credit Cost",
@@ -170,15 +176,45 @@ export const en: SiteCopy = {
       description:
         "Tripo AI pricing for Free, Pro, Max, and Team, plus H3.5 Studio credit costs and H3.1 / H3.5 API prices verified Dec 29, 2026.",
     },
+    "/3d-ai-studio-pricing": {
+      title: "3D AI Studio Pricing, Credits, and API Cost",
+      description:
+        "3D AI Studio pricing for Free, Basic, Studio, and Pro, plus Prism, Meshy, Tripo, and Rodin web credits and pay-as-you-go API dollars verified Dec 29, 2026.",
+    },
+    "/hyper3d-rodin-pricing": {
+      title: "Hyper3D Rodin Pricing, Credits, and API Cost",
+      description:
+        "Hyper3D Rodin pricing for Free, Education, Creator, and Business, plus Gen-2.5 credit costs, Business API dollars, and STL / 3MF export notes.",
+    },
     "/meshy-vs-tripo": {
       title: "Meshy vs Tripo AI (2026): Cost, Textures, Rigging",
       description:
         "Meshy vs Tripo AI in 2026: real credit cost, texture add-ons, free Meshy web rigging vs 20-credit Tripo rigging, and a workflow verdict.",
     },
+    "/rodin-vs-meshy": {
+      title: "Rodin vs Meshy (2026): Cost, Rigging, Print Export",
+      description:
+        "Hyper3D Rodin vs Meshy 7.5: Creator credits vs Meshy web credits, free Meshy rigging vs Rodin 0.5-credit API rigging, and STL / 3MF print export.",
+    },
+    "/rodin-vs-tripo": {
+      title: "Rodin vs Tripo AI (2026): Fidelity, Credits, API",
+      description:
+        "Hyper3D Rodin vs Tripo AI: Gen-2.5 precision and print export vs H3.5 Studio credits and Tripo API dollars, with a workflow verdict.",
+    },
+    "/3d-ai-studio-vs-meshy": {
+      title: "3D AI Studio vs Meshy (2026): Engines, Credits, API",
+      description:
+        "3D AI Studio vs Meshy: multi-model workspace credits vs native Meshy 7.5 web credits, free Meshy rigging, and pay-as-you-go Studio API dollars.",
+    },
+    "/3d-ai-studio-vs-tripo": {
+      title: "3D AI Studio vs Tripo AI (2026): Credits, Engines, API",
+      description:
+        "3D AI Studio vs Tripo AI: aggregator web credits and $1 = 100 API credits vs Tripo H3.5 Studio credits and dollar-priced Tripo API tasks.",
+    },
     "/about": {
       title: "About",
       description:
-        "AI 3D Compare is an independent site that tracks real credit and API costs for Meshy AI, Tripo AI, and later heavy-compute 3D generators.",
+        "AI 3D Compare is an independent site that tracks real credit and API costs for Meshy AI, Tripo AI, 3D AI Studio, and Hyper3D Rodin.",
     },
     "/contact": {
       title: "Contact",
@@ -192,7 +228,7 @@ export const en: SiteCopy = {
     "/affiliate-disclosure": {
       title: "Affiliate disclosure",
       description:
-        "AI 3D Compare may earn commissions from Meshy AI and Tripo AI affiliate links. Cost tables stay based on verified pricing, not payout rates.",
+        "AI 3D Compare may earn commissions from Meshy AI, Tripo AI, 3D AI Studio, and Hyper3D Rodin affiliate links. Cost tables stay based on verified pricing.",
     },
     "/submit": {
       title: "Submit an AI 3D Tool",

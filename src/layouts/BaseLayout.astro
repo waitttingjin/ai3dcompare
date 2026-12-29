@@ -140,6 +140,8 @@ const alternates = [
           var href = link.getAttribute("href") || "";
           if (href.indexOf("meshy.ai") !== -1) return "meshy";
           if (href.indexOf("tripo3d.ai") !== -1) return "tripo";
+          if (href.indexOf("3daistudio.com") !== -1) return "3dAiStudio";
+          if (href.indexOf("hyper3d.ai") !== -1) return "hyper3dRodin";
           return "unknown";
         }
 

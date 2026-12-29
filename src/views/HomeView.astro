@@ -4,6 +4,7 @@ import PipelineCard from "../components/PipelineCard.astro";
 import Pill from "../components/Pill.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
 import ToolLogo from "../components/ToolLogo.astro";
+import RelatedComparisons from "../components/RelatedComparisons.astro";
 import { getCopy } from "../i18n";
 import { localizedPath, type Locale } from "../lib/locale";
 import { formatCredits, formatUsd, pricing } from "../lib/pricing";
@@ -17,12 +18,14 @@ const { locale } = Astro.props;
 const copy = getCopy(locale);
 const meshy = pricing.meshy;
 const tripo = pricing.tripo;
+const studio = pricing.studio;
+const rodin = pricing.rodin;
 const sponsors = activeSponsors();
 const t = {
   en: {
     badge: "Updated Dec 29, 2026 · Verified Credit & API Rates",
     title: "Compare AI 3D generators by real per-model cost",
-    lede: "A directory and calculator for Meshy and Tripo: credits, textures, rigging, and API dollars.",
+    lede: "A directory and calculator for Meshy, Tripo, 3D AI Studio, and Hyper3D Rodin: credits, textures, rigging, and API dollars.",
     heroAlt: "3D robot figurine progressing from wireframe mesh to clay sculpt to PBR textured render",
     filters: {
       all: "All Tools",
@@ -32,11 +35,15 @@ const t = {
       free: "Free Tier",
     },
     directory: "AI 3D tool directory",
-    directoryNote: "Only verified meters. Meshy web credits, Tripo Studio credits, and Tripo API dollars stay separate.",
+    directoryNote: "Only verified meters. Meshy web credits, Tripo Studio credits, 3D AI Studio credits, Rodin credits, and API dollars stay separate.",
     meshyStart: `From ${formatUsd(meshy.paidPlans[0].priceMonthlyUsd, locale)}/mo`,
     tripoStart: `From ${formatUsd(tripo.plans[1].priceMonthlyUsd, locale)}/mo`,
+    studioStart: `From ${formatUsd(studio.paidPlans[0].priceMonthlyUsd, locale)}/mo`,
+    rodinStart: `From ${formatUsd(rodin.paidPlans[0].priceMonthlyUsd, locale)}/mo`,
     meshyCost: "30–35 credits / textured model",
     tripoCost: "30 Studio credits · $0.40 API",
+    studioCost: "Prism 3.1: 35 credits · API from $0.40",
+    rodinCost: "0.5 credit / standard model · Creator $30/mo",
     meshyBullets: [
       "Paid Ultra 2K default starts at 25 credits before texture.",
       "Web remesh, rigging, and basic animate stay at 0 credits.",
@@ -46,6 +53,16 @@ const t = {
       "H3.5 Preview is 30 Studio credits; rigging adds 20.",
       "Pro is $20/mo for 3,000 credits. Max is $90/mo for 25,000.",
       "API H3.5 is $0.30 untextured or $0.40 with standard texture.",
+    ],
+    studioBullets: [
+      "One workspace for Prism 3.1/3.5, Meshy 7.5, Tripo P1/P2, Rodin 2.5, Hunyuan, and TRELLIS.",
+      "Basic is $19/mo for 1,000 credits. API is pay-as-you-go at $1 = 100 credits, no subscription.",
+      "Free signup credits typically cover 3–5 models. Terms limit Free output to personal, non-commercial use.",
+    ],
+    rodinBullets: [
+      "Rodin Gen-2.5 favors high-precision game assets, quad topology, and print prep.",
+      "Creator is $30/mo for 30 credits, about 60 standard models. Business at $120/mo includes full API.",
+      "Free allows previews and legacy export. Commercial export needs a paid plan. Exports include STL and 3MF.",
     ],
     table: "Side-by-side comparison",
     tableNote: "Meshy figures are web-app credits. Tripo Studio credits and Tripo API dollars are separate products.",
@@ -72,7 +89,7 @@ const t = {
   ja: {
     badge: "2026年12月29日更新 · 確認済みクレジットとAPI料金",
     title: "本当の単価で比べるAI 3D生成ツール",
-    lede: "MeshyとTripoのディレクトリと計算機。クレジット、テクスチャ、リギング、APIのドル建てを分けて見ます。",
+    lede: "Meshy、Tripo、3D AI Studio、Hyper3D Rodinのディレクトリと計算機。クレジット、テクスチャ、リギング、APIのドル建てを分けて見ます。",
     heroAlt: "ワイヤーフレーム、クレイ、PBRテクスチャへ進む3Dロボット",
     filters: {
       all: "すべてのツール",
@@ -82,11 +99,15 @@ const t = {
       free: "無料枠",
     },
     directory: "AI 3Dツールディレクトリ",
-    directoryNote: "確認済みの料金だけを載せます。MeshyのWebクレジット、Tripo Studioクレジット、Tripo APIのドル建ては別メーターです。",
+    directoryNote: "確認済みの料金だけを載せます。MeshyのWebクレジット、Tripo Studioクレジット、3D AI Studioクレジット、Rodinクレジット、APIのドル建ては別メーターです。",
     meshyStart: `${formatUsd(meshy.paidPlans[0].priceMonthlyUsd, locale)}/月〜`,
     tripoStart: `${formatUsd(tripo.plans[1].priceMonthlyUsd, locale)}/月〜`,
+    studioStart: `${formatUsd(studio.paidPlans[0].priceMonthlyUsd, locale)}/月〜`,
+    rodinStart: `${formatUsd(rodin.paidPlans[0].priceMonthlyUsd, locale)}/月〜`,
     meshyCost: "テクスチャ付き1体 30〜35クレジット",
     tripoCost: "Studio 30クレジット · API $0.40",
+    studioCost: "Prism 3.1：35クレジット · APIは$0.40から",
+    rodinCost: "標準モデル0.5クレジット · Creator $30/月",
     meshyBullets: [
       "有料のUltra 2K初期値は、テクスチャ前で25クレジットです。",
       "Webのリメッシュ、リギング、基本アニメは0クレジットです。",
@@ -96,6 +117,16 @@ const t = {
       "H3.5 PreviewはStudio 30クレジット。リギングで+20。",
       "Proは$20/月で3,000クレジット。Maxは$90/月で25,000。",
       "API H3.5はテクスチャなし$0.30、標準テクスチャ$0.40。",
+    ],
+    studioBullets: [
+      "Prism 3.1/3.5、Meshy 7.5、Tripo P1/P2、Rodin 2.5、Hunyuan、TRELLISを同じ作業場で使えます。",
+      "Basicは$19/月で1,000クレジット。APIは$1=100クレジットの従量課金で、契約は不要です。",
+      "登録クレジットはだいたい3〜5体分。利用規約ではFree出力は個人の非商用に限られます。",
+    ],
+    rodinBullets: [
+      "Rodin Gen-2.5は高精度なゲームアセット、クワッドトポロジ、プリント準備に向きます。",
+      "Creatorは$30/月で30クレジット、標準モデル約60体。Businessの$120/月で本格APIが使えます。",
+      "Freeはプレビューとレガシー書き出し。商用書き出しは有料プランが必要です。STLと3MFに対応します。",
     ],
     table: "横並び比較",
     tableNote: "MeshyはWebアプリのクレジットです。Tripo StudioクレジットとTripo APIのドル建ては別商品です。",
@@ -122,7 +153,7 @@ const t = {
   zh: {
     badge: "更新于 2026 年 12 月 29 日 · 已核验积分与 API 价格",
     title: "按单个模型的真实成本，对比 AI 3D 生成器",
-    lede: "Meshy 和 Tripo 的工具目录与计算器：积分、贴图、绑定和 API 美元分开算。",
+    lede: "Meshy、Tripo、3D AI Studio 和 Hyper3D Rodin 的工具目录与计算器：积分、贴图、绑定和 API 美元分开算。",
     heroAlt: "从线框网格到粘土再到 PBR 贴图的 3D 机器人",
     filters: {
       all: "全部工具",
@@ -132,11 +163,15 @@ const t = {
       free: "免费档",
     },
     directory: "AI 3D 工具目录",
-    directoryNote: "只放核验过的价目。Meshy 网页积分、Tripo Studio 积分和 Tripo API 美元是三套账。",
+    directoryNote: "只放核验过的价目。Meshy 网页积分、Tripo Studio 积分、3D AI Studio 积分、Rodin 积分和 API 美元分开算。",
     meshyStart: `${formatUsd(meshy.paidPlans[0].priceMonthlyUsd, locale)}/月起`,
     tripoStart: `${formatUsd(tripo.plans[1].priceMonthlyUsd, locale)}/月起`,
+    studioStart: `${formatUsd(studio.paidPlans[0].priceMonthlyUsd, locale)}/月起`,
+    rodinStart: `${formatUsd(rodin.paidPlans[0].priceMonthlyUsd, locale)}/月起`,
     meshyCost: "贴图模型 30–35 积分",
     tripoCost: "Studio 30 积分 · API $0.40",
+    studioCost: "Prism 3.1：35 积分 · API 从 $0.40 起",
+    rodinCost: "标准模型 0.5 积分 · Creator $30/月",
     meshyBullets: [
       "付费档 Ultra 2K 默认在贴图前就是 25 积分。",
       "网页端重拓扑、绑定、基础动画都是 0 积分。",
@@ -146,6 +181,16 @@ const t = {
       "H3.5 Preview 为 Studio 30 积分，绑定再加 20。",
       "Pro 为 $20/月、3,000 积分。Max 为 $90/月、25,000。",
       "API H3.5 无贴图 $0.30，标准贴图 $0.40。",
+    ],
+    studioBullets: [
+      "同一工作台可用 Prism 3.1/3.5、Meshy 7.5、Tripo P1/P2、Rodin 2.5、Hunyuan、TRELLIS。",
+      "Basic 为 $19/月、1,000 积分。API 按 $1 = 100 积分计费，无需订阅。",
+      "注册积分通常够做 3–5 个模型。使用条款把免费档产出限制为个人非商用。",
+    ],
+    rodinBullets: [
+      "Rodin Gen-2.5 适合高精度游戏资产、四边面拓扑和打印准备。",
+      "Creator 为 $30/月、30 积分，大约 60 个标准模型。Business $120/月含完整 API。",
+      "免费档可预览和旧版导出。商用导出需要付费档。支持 STL 与 3MF。",
     ],
     table: "并排对照",
     tableNote: "Meshy 数字是网页端积分。Tripo Studio 积分和 Tripo API 美元是两套产品。",
@@ -240,6 +285,54 @@ const t = {
         <a class="text-link" href={localizedPath(locale, "/tripo-ai-pricing")}>{copy.ui.pricingBreakdown}</a>
       </div>
     </article>
+
+    <article class="tool-card" data-tags="game print api free">
+      <div class="tool-top">
+        <div>
+          <ToolLogo vendor="3dAiStudio" />
+          <h3>3D AI Studio</h3>
+          <p class="note">{t.studioStart}</p>
+        </div>
+        <Pill tone="blue">{copy.ui.pills.bestForMultiModel}</Pill>
+      </div>
+      <p class="tool-price">{t.studioCost}</p>
+      <div class="tag-row">
+        <Pill tone="blue">{copy.ui.pills.apiYes}</Pill>
+        <Pill tone="rose">{copy.ui.pills.nonCommercial}</Pill>
+        <Pill tone="gray">{copy.ui.pills.freeTier}</Pill>
+      </div>
+      <ul>
+        {t.studioBullets.map((item) => <li>{item}</li>)}
+      </ul>
+      <div class="card-actions">
+        <AffiliateCta vendor="3dAiStudio" label={copy.ui.tryStudio} />
+        <a class="text-link" href={localizedPath(locale, "/3d-ai-studio-pricing")}>{copy.ui.pricingBreakdown}</a>
+      </div>
+    </article>
+
+    <article class="tool-card" data-tags="game print api free">
+      <div class="tool-top">
+        <div>
+          <ToolLogo vendor="hyper3dRodin" />
+          <h3>Hyper3D (Rodin)</h3>
+          <p class="note">{t.rodinStart}</p>
+        </div>
+        <Pill tone="green">{copy.ui.pills.bestForPrecision}</Pill>
+      </div>
+      <p class="tool-price">{t.rodinCost}</p>
+      <div class="tag-row">
+        <Pill tone="blue">{copy.ui.pills.apiYes}</Pill>
+        <Pill tone="green">{copy.ui.pills.commercial}</Pill>
+        <Pill tone="gray">{copy.ui.pills.freeTier}</Pill>
+      </div>
+      <ul>
+        {t.rodinBullets.map((item) => <li>{item}</li>)}
+      </ul>
+      <div class="card-actions">
+        <AffiliateCta vendor="hyper3dRodin" label={copy.ui.tryRodin} />
+        <a class="text-link" href={localizedPath(locale, "/hyper3d-rodin-pricing")}>{copy.ui.pricingBreakdown}</a>
+      </div>
+    </article>
     {sponsors.map((sponsor) => (
       <article class="tool-card sponsored-card" data-tags={sponsor.tags.join(" ")}>
         <div class="tool-top">
@@ -291,8 +384,34 @@ const t = {
         <a class="text-link" href={localizedPath(locale, "/tripo-ai-pricing")}>{copy.ui.pricingBreakdown}</a>
       </div>
     </article>
+    <article class="guide-card">
+      <div class="guide-card-brand">
+        <ToolLogo vendor="3dAiStudio" size="sm" decorative />
+        <h3>3D AI Studio Basic</h3>
+      </div>
+      <p class="tool-price">{formatUsd(studio.paidPlans[0].priceMonthlyUsd, locale)}{locale === "en" ? "/mo" : "/月"}</p>
+      <p>{formatCredits(studio.paidPlans[0].creditsPerMonth, locale)} {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"}</p>
+      <div class="card-actions">
+        <AffiliateCta vendor="3dAiStudio" label={copy.ui.tryStudio} />
+        <a class="text-link" href={localizedPath(locale, "/3d-ai-studio-pricing")}>{copy.ui.pricingBreakdown}</a>
+      </div>
+    </article>
+    <article class="guide-card">
+      <div class="guide-card-brand">
+        <ToolLogo vendor="hyper3dRodin" size="sm" decorative />
+        <h3>Rodin Creator</h3>
+      </div>
+      <p class="tool-price">{formatUsd(rodin.paidPlans[1].priceMonthlyUsd, locale)}{locale === "en" ? "/mo" : "/月"}</p>
+      <p>{formatCredits(rodin.paidPlans[1].creditsPerMonth, locale)} {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"}</p>
+      <div class="card-actions">
+        <AffiliateCta vendor="hyper3dRodin" label={copy.ui.tryRodin} />
+        <a class="text-link" href={localizedPath(locale, "/hyper3d-rodin-pricing")}>{copy.ui.pricingBreakdown}</a>
+      </div>
+    </article>
   </div>
 </section>
+
+<RelatedComparisons locale={locale} />
 
 <CostCalculator locale={locale} />
 <PipelineCard locale={locale} />

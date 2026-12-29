@@ -2,7 +2,7 @@
 
 Directory and real-cost comparison hub for heavy-compute AI 3D generators, launching on [ai3dcompare.com](https://ai3dcompare.com). The public site ships in English, Japanese (`/ja/`), and Simplified Chinese (`/zh/`).
 
-The first coverage is **Meshy AI** and **Tripo AI**. Pages and the homepage calculator read from one verified snapshot: [`data/pricing-snapshot.json`](data/pricing-snapshot.json) (`Last verified: Dec 29, 2026`).
+Coverage includes **Meshy AI**, **Tripo AI**, **3D AI Studio**, and **Hyper3D (Rodin)**. Pages and the homepage calculator read from one verified snapshot: [`data/pricing-snapshot.json`](data/pricing-snapshot.json) (`Last verified: Dec 29, 2026`). The public site ships English, Japanese (`/ja/`), and Simplified Chinese (`/zh/`) for every guide.
 
 This repository is a static Astro site. `npm run build` writes HTML to `dist/` for Cloudflare Pages.
 

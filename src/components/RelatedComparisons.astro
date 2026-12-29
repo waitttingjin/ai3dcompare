@@ -1,0 +1,110 @@
+---
+import ToolLogo from "./ToolLogo.astro";
+import type { AffiliateVendor } from "../config/affiliates";
+import { comparisonPaths, localizedPath, type ComparisonPath, type Locale } from "../lib/locale";
+
+interface Props {
+  locale: Locale;
+  current?: ComparisonPath;
+}
+
+const { locale, current } = Astro.props;
+const copy = {
+  en: {
+    heading: "Head-to-Head Comparisons",
+    note: "Five pairwise pages. Each one prices the finished asset, not the sticker plan.",
+  },
+  ja: {
+    heading: "直接比較",
+    note: "5つの対戦ページ。表示価格ではなく、完成アセットの単価で見ます。",
+  },
+  zh: {
+    heading: "正面对决",
+    note: "五组两两对比。按成片资产计价，不按套餐标价。",
+  },
+}[locale];
+
+const items: {
+  path: ComparisonPath;
+  left: AffiliateVendor;
+  right: AffiliateVendor;
+  title: Record<Locale, string>;
+  blurb: Record<Locale, string>;
+}[] = [
+  {
+    path: "/meshy-vs-tripo",
+    left: "meshy",
+    right: "tripo",
+    title: { en: "Meshy vs Tripo", ja: "Meshy vs Tripo", zh: "Meshy vs Tripo" },
+    blurb: {
+      en: "Free Meshy web rigging vs H3.5 fidelity and a dollar API.",
+      ja: "Meshyの無料Webリギングと、H3.5の精細さ・ドル建てAPI。",
+      zh: "Meshy 免费网页绑定，对照 H3.5 精度和按美元计的 API。",
+    },
+  },
+  {
+    path: "/rodin-vs-meshy",
+    left: "hyper3dRodin",
+    right: "meshy",
+    title: { en: "Rodin vs Meshy", ja: "Rodin vs Meshy", zh: "Rodin vs Meshy" },
+    blurb: {
+      en: "High-precision Rodin assets vs Meshy 7.5 credits and free rigging.",
+      ja: "高精度なRodinアセットと、Meshy 7.5のクレジット・無料リギング。",
+      zh: "高精度 Rodin 资产，对照 Meshy 7.5 积分和免费绑定。",
+    },
+  },
+  {
+    path: "/rodin-vs-tripo",
+    left: "hyper3dRodin",
+    right: "tripo",
+    title: { en: "Rodin vs Tripo", ja: "Rodin vs Tripo", zh: "Rodin vs Tripo" },
+    blurb: {
+      en: "Rodin print prep and Business API vs Tripo H3.5 volume.",
+      ja: "Rodinのプリント準備とBusiness API、Tripo H3.5の量産。",
+      zh: "Rodin 打印准备和 Business API，对照 Tripo H3.5 量产。",
+    },
+  },
+  {
+    path: "/3d-ai-studio-vs-meshy",
+    left: "3dAiStudio",
+    right: "meshy",
+    title: { en: "3D AI Studio vs Meshy", ja: "3D AI Studio vs Meshy", zh: "3D AI Studio vs Meshy" },
+    blurb: {
+      en: "A multi-model workspace vs the native Meshy 7.5 meter.",
+      ja: "複数エンジンの作業場と、Meshy 7.5本体のメーター。",
+      zh: "多引擎工作台，对照 Meshy 7.5 原厂积分账。",
+    },
+  },
+  {
+    path: "/3d-ai-studio-vs-tripo",
+    left: "3dAiStudio",
+    right: "tripo",
+    title: { en: "3D AI Studio vs Tripo", ja: "3D AI Studio vs Tripo", zh: "3D AI Studio vs Tripo" },
+    blurb: {
+      en: "Aggregator credits and $1 = 100 API credits vs Tripo Studio and API.",
+      ja: "集約クレジットと$1=100 APIクレジット、Tripo StudioとAPI。",
+      zh: "聚合积分和 $1 = 100 API 积分，对照 Tripo Studio 与 API。",
+    },
+  },
+];
+---
+<section class="section" id="comparisons" aria-labelledby="comparisons-heading">
+  <h2 id="comparisons-heading">{copy.heading}</h2>
+  <p class="note">{copy.note}</p>
+  <div class="compare-strip">
+    {items.map((item) => (
+      <a
+        class="compare-chip"
+        href={localizedPath(locale, item.path)}
+        aria-current={current === item.path ? "page" : undefined}
+      >
+        <ToolLogo vendor={item.left} size="sm" decorative />
+        <ToolLogo vendor={item.right} size="sm" decorative />
+        <span>
+          <strong>{item.title[locale]}</strong>
+          <span class="note">{item.blurb[locale]}</span>
+        </span>
+      </a>
+    ))}
+  </div>
+</section>

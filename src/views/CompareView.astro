@@ -8,6 +8,7 @@ import PipelineCard from "../components/PipelineCard.astro";
 import Pill from "../components/Pill.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
 import ToolLogo from "../components/ToolLogo.astro";
+import RelatedComparisons from "../components/RelatedComparisons.astro";
 import { getCopy } from "../i18n";
 import type { Locale } from "../lib/locale";
 import { pricing } from "../lib/pricing";
@@ -202,3 +203,5 @@ const t = {
   <AffiliateCta vendor="meshy" label={copy.ui.tryMeshy} />
   <AffiliateCta vendor="tripo" label={copy.ui.tryTripo} />
 </div>
+
+<RelatedComparisons locale={locale} current="/meshy-vs-tripo" />

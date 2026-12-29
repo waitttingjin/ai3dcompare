@@ -3,7 +3,7 @@
   "verifiedAtLabel": "Dec 29, 2026",
   "currency": "USD",
   "notes": [
-    "Verified Meshy and Tripo list prices, credit meters, and license terms as of 2026-12-29."
+    "Verified Meshy, Tripo, 3D AI Studio, and Hyper3D (Rodin) list prices, credit meters, and license terms as of 2026-12-29."
   ],
   "sources": {
     "meshyPricing": "https://www.meshy.ai/pricing",
@@ -11,7 +11,11 @@
     "meshyApiCredits": "https://docs.meshy.ai/en/api/pricing",
     "tripoPricing": "https://www.tripo3d.ai/pricing",
     "tripoStudioCredits": "https://www.tripo3d.ai/product-doc/studio/getting-started/pricing-credits",
-    "tripoApiPricing": "https://developers.tripo3d.ai/en/pricing"
+    "tripoApiPricing": "https://developers.tripo3d.ai/en/pricing",
+    "studioPricing": "https://www.3daistudio.com/Pricing",
+    "studioHome": "https://www.3daistudio.com/",
+    "rodinPricing": "https://hyper3d.ai/pricing",
+    "rodinDocs": "https://docs.hyper3d.ai/en"
   },
   "meshy": {
     "product": "Meshy AI",
@@ -84,7 +88,7 @@
     "takeaways": {
       "productionTexturedModelCreditsMin": 30,
       "productionTexturedModelCreditsMax": 35,
-      "productionTexturedModelNote": "One production-ready textured model on Meshy 7.5 typically costs 30–35 credits (not 20). Free web rigging saves significantly for game/character creators."
+      "productionTexturedModelNote": "One production-ready textured model on Meshy 7.5 typically costs 30\u201335 credits (not 20). Free web rigging saves significantly for game/character creators."
     },
     "affiliate": {
       "network": "Meshy affiliate program",
@@ -93,7 +97,10 @@
   },
   "tripo": {
     "product": "Tripo AI",
-    "models": ["H3.1", "H3.5"],
+    "models": [
+      "H3.1",
+      "H3.5"
+    ],
     "homepage": "https://www.tripo3d.ai/",
     "plans": [
       {
@@ -196,6 +203,216 @@
       "untexturedUsd": 0.3,
       "standardTextureUsd": 0.4,
       "texture8kUsd": 0.6
+    }
+  },
+  "studio": {
+    "product": "3D AI Studio",
+    "homepage": "https://www.3daistudio.com/",
+    "positioning": "Multi-model aggregator with Prism 3.1/3.5 plus Meshy 7.5, Tripo P1/P2, Rodin 2.5, Hunyuan 3.1/3.6, and TRELLIS.",
+    "free": {
+      "priceMonthlyUsd": 0,
+      "signupCreditsNote": "Free signup credits typically cover 3\u20135 model generations. No card required.",
+      "commercialUse": false,
+      "storageMonths": 6
+    },
+    "paidPlans": [
+      {
+        "id": "basic",
+        "name": "Basic",
+        "priceMonthlyUsd": 19,
+        "priceYearlyUsd": 144,
+        "priceYearlyMonthlyUsd": 12,
+        "creditsPerMonth": 1000,
+        "commercialUse": true
+      },
+      {
+        "id": "studio",
+        "name": "Studio",
+        "priceMonthlyUsd": 39,
+        "firstMonthUsd": 29,
+        "priceYearlyUsd": 276,
+        "priceYearlyMonthlyUsd": 23,
+        "creditsPerMonth": 3500,
+        "commercialUse": true
+      },
+      {
+        "id": "pro",
+        "name": "Pro",
+        "priceMonthlyUsd": 149,
+        "priceYearlyUsd": 1668,
+        "priceYearlyMonthlyUsd": 139,
+        "creditsPerMonth": 18000,
+        "teamSeats": 3,
+        "commercialUse": true
+      }
+    ],
+    "creditPacks": [
+      {
+        "credits": 2000,
+        "priceUsd": 34,
+        "usdPerHundred": 1.7,
+        "validDays": 60
+      },
+      {
+        "credits": 5000,
+        "priceUsd": 69,
+        "usdPerHundred": 1.38,
+        "validDays": 60
+      },
+      {
+        "credits": 35000,
+        "priceUsd": 399,
+        "usdPerHundred": 1.14,
+        "validDays": 60
+      }
+    ],
+    "webCreditCosts": {
+      "prism31": 35,
+      "prism31MultiView": 40,
+      "prism35": 45,
+      "prism35MultiView": 50,
+      "rodin25": 30,
+      "rodin25MultiView": 35,
+      "meshy75": 40,
+      "meshy75MultiView": 45,
+      "tripoP1": 60,
+      "tripoP2": 70,
+      "hunyuan31Pro": 40,
+      "hunyuan36Min": 70,
+      "hunyuan36Max": 100,
+      "texturePbrMin": 20,
+      "texturePbrMax": 35,
+      "texture4k": 30,
+      "textureMax": 35,
+      "baseRemesh": 0,
+      "prismQuadRemesh": 3,
+      "proRemesh": 15,
+      "smartLowPolyMin": 15,
+      "smartLowPolyMax": 35,
+      "uvUnfoldMin": 5,
+      "uvUnfoldMax": 15,
+      "riggingMin": 15,
+      "riggingMax": 20,
+      "animation": 15
+    },
+    "api": {
+      "creditsPerUsd": 100,
+      "subscriptionRequired": false,
+      "purchasedCreditsValidDays": 365,
+      "prism31TextUsd": 0.4,
+      "prism31ImageUsd": 0.6,
+      "prism35Usd": 0.8,
+      "meshy75Usd": 0.6,
+      "rodinGen2Usd": 0.6,
+      "hunyuanRapidUsd": 0.35,
+      "hunyuanRapidPbrUsd": 0.55,
+      "meshyRiggingUsd": 0.1,
+      "tripoRiggingUsd": 0.25
+    },
+    "exports": [
+      "GLB",
+      "OBJ",
+      "FBX",
+      "STL",
+      "USDZ",
+      "PLY",
+      "BLEND",
+      "3MF",
+      "glTF"
+    ],
+    "creditRules": {
+      "subscriptionCreditsRollOver": false,
+      "paidStorageMonths": 12,
+      "failedGenerationsRefunded": true
+    }
+  },
+  "rodin": {
+    "product": "Hyper3D (Rodin)",
+    "homepage": "https://hyper3d.ai/",
+    "models": [
+      "Rodin Gen-1.5",
+      "Rodin Gen-2",
+      "Rodin Gen-2.5"
+    ],
+    "free": {
+      "priceMonthlyUsd": 0,
+      "privateAssets": 10,
+      "apiAccess": false,
+      "commercialExport": false
+    },
+    "paidPlans": [
+      {
+        "id": "education",
+        "name": "Education",
+        "priceMonthlyUsd": 15,
+        "priceYearlyUsd": 144,
+        "priceYearlyMonthlyUsd": 12,
+        "creditsPerMonth": 30
+      },
+      {
+        "id": "creator",
+        "name": "Creator",
+        "priceMonthlyUsd": 30,
+        "priceYearlyUsd": 288,
+        "priceYearlyMonthlyUsd": 24,
+        "creditsPerMonth": 30,
+        "approxStandardModels": 60,
+        "usdPerCreditMonthly": 1.0,
+        "usdPerCreditAnnual": 0.8,
+        "apiAccess": false,
+        "maxMonthlyUsd": 240,
+        "maxCredits": 240
+      },
+      {
+        "id": "business",
+        "name": "Business",
+        "priceMonthlyUsd": 120,
+        "priceYearlyUsd": 1152,
+        "priceYearlyMonthlyUsd": 96,
+        "creditsPerMonth": 208,
+        "usdPerCreditMonthly": 0.58,
+        "usdPerCreditAnnual": 0.46,
+        "apiAccess": true,
+        "apiRpmMin": 120,
+        "apiRpmMax": 240,
+        "maxMonthlyUsd": 1200,
+        "maxCredits": 2080
+      }
+    ],
+    "directCreditUsd": 1.5,
+    "apiCreditCosts": {
+      "gen25Base": 0.5,
+      "legacyGen15Gen2": 0.5,
+      "polyGen": 0.5,
+      "bang": 0.5,
+      "rigging": 0.5,
+      "standalonePbr": 0.5,
+      "gen25ExtremeHigh": 1.0,
+      "gen25BaseExtremeTexture": 2.5,
+      "gen25ExtremeHighExtremeTexture": 3.0
+    },
+    "apiUsd": {
+      "halfCreditBusinessMonthly": 0.29,
+      "halfCreditBusinessAnnual": 0.23,
+      "extremeHighBusinessMonthly": 0.58,
+      "extremeHighBusinessAnnual": 0.46,
+      "baseExtremeTextureBusinessMonthly": 1.44,
+      "baseExtremeTextureBusinessAnnual": 1.15,
+      "extremeHighExtremeTextureBusinessMonthly": 1.73,
+      "extremeHighExtremeTextureBusinessAnnual": 1.39
+    },
+    "exports": [
+      "GLB",
+      "FBX",
+      "OBJ",
+      "USDZ",
+      "STL",
+      "3MF"
+    ],
+    "creditRules": {
+      "subscriptionCreditsExpireAtPeriodEnd": true,
+      "directCreditsExpire": false,
+      "failedApiTasksRefunded": true
     }
   }
 }

@@ -1,0 +1,482 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import JumpNav from "../components/JumpNav.astro";
+import Callout from "../components/Callout.astro";
+import Pill from "../components/Pill.astro";
+import AffiliateCta from "../components/AffiliateCta.astro";
+import ToolLogo from "../components/ToolLogo.astro";
+import RelatedComparisons from "../components/RelatedComparisons.astro";
+import type { AffiliateVendor } from "../config/affiliates";
+import { getCopy } from "../i18n";
+import { localizedPath, type ComparisonPath, type Locale } from "../lib/locale";
+import { formatUsd, pricing } from "../lib/pricing";
+
+interface Props {
+  locale: Locale;
+  pair: Exclude<ComparisonPath, "/meshy-vs-tripo">;
+}
+
+const { locale, pair } = Astro.props;
+const copy = getCopy(locale);
+const meshy = pricing.meshy;
+const tripo = pricing.tripo;
+const studio = pricing.studio;
+const rodin = pricing.rodin;
+
+type PairCopy = {
+  title: string;
+  crumb: string;
+  verdict: string;
+  leftName: string;
+  rightName: string;
+  leftPrice: string;
+  rightPrice: string;
+  leftNote: string;
+  rightNote: string;
+  tableCaption: string;
+  rows: { item: string; left: string; right: string }[];
+  fit: { pill: string; title: string; body: string }[];
+};
+
+const pairs: Record<typeof pair, Record<Locale, PairCopy> & { left: AffiliateVendor; right: AffiliateVendor; path: ComparisonPath; leftCta: string; rightCta: string; leftPricing: string; rightPricing: string }> = {
+  "/rodin-vs-meshy": {
+    left: "hyper3dRodin",
+    right: "meshy",
+    path: "/rodin-vs-meshy",
+    leftCta: copy.ui.tryRodin,
+    rightCta: copy.ui.tryMeshy,
+    leftPricing: "/hyper3d-rodin-pricing",
+    rightPricing: "/meshy-ai-pricing",
+    en: {
+      title: "Rodin vs Meshy (2026): cost, rigging, print export",
+      crumb: "Rodin vs Meshy",
+      verdict: "Pick Meshy when free web rigging and a $20 Pro plan matter. Pick Rodin when you need high-precision game assets, quad topology, and STL plus 3MF print export.",
+      leftName: "Hyper3D (Rodin)",
+      rightName: "Meshy 7.5",
+      leftPrice: "Creator $30/mo · 0.5 credit / standard model",
+      rightPrice: "30–35 credits / textured model",
+      leftNote: "Creator is $30/mo for 30 credits, about 60 standard models at 0.5 credit each. Full API access starts on Business at $120/mo. Free allows previews and legacy export; commercial export needs a paid plan.",
+      rightNote: "A production textured Meshy 7.5 model is usually 30–35 credits. Web remesh, rigging, and basic animate stay at 0 credits. Pro is $20/mo for 1,000 credits. Free has 100 credits and no API.",
+      tableCaption: "Rodin vs Meshy per-model true cost",
+      rows: [
+        { item: "Entry paid plan", left: `Creator ${formatUsd(rodin.paidPlans[1].priceMonthlyUsd, locale)}/mo · 30 credits`, right: `Pro ${formatUsd(meshy.paidPlans[0].priceMonthlyUsd, locale)}/mo · 1,000 credits` },
+        { item: "Typical generation", left: "0.5 credit standard model · about $0.50 on Creator monthly", right: "30–35 credits for a textured model" },
+        { item: "Rigging", left: "Web tools on paid plans · API rigging 0.5 credit", right: "Web rigging 0 credits" },
+        { item: "API", left: "Business $120/mo · 0.5 credit = $0.29 monthly", right: "Paid plans include API · Free has none" },
+        { item: "Print export", left: "STL and 3MF", right: "Check the live Meshy export list before a print pipeline" },
+        { item: "Free tier", left: "Previews, legacy export, 10 private assets", right: "100 credits, no API" },
+      ],
+      fit: [
+        { pill: copy.ui.pills.bestForGames, title: "Game characters with frequent rigging", body: "Start with Meshy. Web rigging stays at 0 credits, so character volume stays cheaper than a 0.5-credit Rodin rig." },
+        { pill: copy.ui.pills.bestForFidelity, title: "High-precision assets and print prep", body: "Start with Rodin. Gen-2.5, Smart Low-Poly, and STL plus 3MF are the print and hero-asset path." },
+        { pill: copy.ui.pills.bestForApi, title: "API generation", body: "Meshy API sits on paid plans. Rodin API starts on Business at $120/mo, with 0.5-credit base tasks at $0.29 monthly." },
+      ],
+    },
+    ja: {
+      title: "Rodin vs Meshy（2026）：コスト、リギング、プリント書き出し",
+      crumb: "Rodin vs Meshy",
+      verdict: "無料のWebリギングと$20のProが効くならMeshy。高精度なゲームアセット、クワッドトポロジ、STLと3MFならRodinです。",
+      leftName: "Hyper3D (Rodin)",
+      rightName: "Meshy 7.5",
+      leftPrice: "Creator $30/月 · 標準モデル0.5クレジット",
+      rightPrice: "テクスチャ付き1体 30〜35クレジット",
+      leftNote: "Creatorは$30/月で30クレジット、標準モデル約60体（1体0.5クレジット）。本格APIはBusinessの$120/月から。Freeはプレビューとレガシー書き出しで、商用書き出しは有料プランが必要です。",
+      rightNote: "本番のテクスチャ付きMeshy 7.5はたいてい30〜35クレジット。Webのリメッシュ、リギング、基本アニメは0クレジット。Proは$20/月で1,000クレジット。Freeは100クレジットでAPIなし。",
+      tableCaption: "RodinとMeshyの1体あたり実コスト",
+      rows: [
+        { item: "有料の入口プラン", left: `Creator ${formatUsd(rodin.paidPlans[1].priceMonthlyUsd, locale)}/月 · 30クレジット`, right: `Pro ${formatUsd(meshy.paidPlans[0].priceMonthlyUsd, locale)}/月 · 1,000クレジット` },
+        { item: "標準的な生成", left: "標準モデル0.5クレジット · Creator月払いで約$0.50", right: "テクスチャ付きモデル30〜35クレジット" },
+        { item: "リギング", left: "有料プランのWeb機能 · APIリギング0.5クレジット", right: "Webリギング0クレジット" },
+        { item: "API", left: "Business $120/月 · 0.5クレジットは月払い$0.29", right: "有料プランはAPIあり · Freeはなし" },
+        { item: "プリント書き出し", left: "STLと3MF", right: "プリント工程の前に最新のMeshy書き出し一覧を確認" },
+        { item: "無料枠", left: "プレビュー、レガシー書き出し、非公開アセット10件", right: "100クレジット、APIなし" },
+      ],
+      fit: [
+        { pill: copy.ui.pills.bestForGames, title: "頻繁にリギングするゲームキャラ", body: "まずMeshy。Webリギングが0クレジットなので、0.5クレジットのRodinリギングよりキャラ量産が安くなります。" },
+        { pill: copy.ui.pills.bestForFidelity, title: "高精度アセットとプリント準備", body: "まずRodin。Gen-2.5、Smart Low-Poly、STLと3MFがプリントとヒーローアセットの経路です。" },
+        { pill: copy.ui.pills.bestForApi, title: "APIでの生成", body: "Meshy APIは有料プラン。Rodin APIはBusinessの$120/月からで、基本タスク0.5クレジットは月払い$0.29です。" },
+      ],
+    },
+    zh: {
+      title: "Rodin vs Meshy（2026）：成本、绑定、打印导出",
+      crumb: "Rodin vs Meshy",
+      verdict: "看重免费网页绑定和 $20 的 Pro，就选 Meshy。要高精度游戏资产、四边面拓扑，以及 STL 加 3MF 打印导出，就选 Rodin。",
+      leftName: "Hyper3D (Rodin)",
+      rightName: "Meshy 7.5",
+      leftPrice: "Creator $30/月 · 标准模型 0.5 积分",
+      rightPrice: "贴图模型 30–35 积分",
+      leftNote: "Creator 为 $30/月、30 积分，大约 60 个标准模型（每个 0.5 积分）。完整 API 从 Business 的 $120/月开始。免费档可预览和旧版导出，商用导出需要付费档。",
+      rightNote: "能交货的 Meshy 7.5 贴图模型通常 30–35 积分。网页端重拓扑、绑定、基础动画都是 0 积分。Pro 为 $20/月、1,000 积分。免费档 100 积分、无 API。",
+      tableCaption: "Rodin 与 Meshy 单模型真实成本",
+      rows: [
+        { item: "入门付费档", left: `Creator ${formatUsd(rodin.paidPlans[1].priceMonthlyUsd, locale)}/月 · 30 积分`, right: `Pro ${formatUsd(meshy.paidPlans[0].priceMonthlyUsd, locale)}/月 · 1,000 积分` },
+        { item: "常见生成", left: "标准模型 0.5 积分 · Creator 月付约 $0.50", right: "贴图模型 30–35 积分" },
+        { item: "骨骼绑定", left: "付费档网页工具 · API 绑定 0.5 积分", right: "网页端绑定 0 积分" },
+        { item: "API", left: "Business $120/月 · 0.5 积分月付 $0.29", right: "付费档含 API · 免费档没有" },
+        { item: "打印导出", left: "STL 与 3MF", right: "做打印流程前先核对 Meshy 最新导出列表" },
+        { item: "免费档", left: "预览、旧版导出、10 个私有资产", right: "100 积分，无 API" },
+      ],
+      fit: [
+        { pill: copy.ui.pills.bestForGames, title: "经常绑定的游戏角色", body: "先看 Meshy。网页端绑定是 0 积分，角色量产会比 Rodin 每次 0.5 积分更省。" },
+        { pill: copy.ui.pills.bestForFidelity, title: "高精度资产和打印准备", body: "先看 Rodin。Gen-2.5、Smart Low-Poly，以及 STL 加 3MF，是打印和主视觉资产的路径。" },
+        { pill: copy.ui.pills.bestForApi, title: "用 API 生成", body: "Meshy API 在付费档。Rodin API 从 Business 的 $120/月开始，基础任务 0.5 积分月付 $0.29。" },
+      ],
+    },
+  },
+  "/rodin-vs-tripo": {
+    left: "hyper3dRodin",
+    right: "tripo",
+    path: "/rodin-vs-tripo",
+    leftCta: copy.ui.tryRodin,
+    rightCta: copy.ui.tryTripo,
+    leftPricing: "/hyper3d-rodin-pricing",
+    rightPricing: "/tripo-ai-pricing",
+    en: {
+      title: "Rodin vs Tripo AI (2026): fidelity, credits, API",
+      crumb: "Rodin vs Tripo",
+      verdict: "Pick Tripo when you want H3.5 volume on Studio credits or a dollar API from $0.30. Pick Rodin when you want high-precision Gen-2.5 assets, rigging/PolyGen, and STL plus 3MF.",
+      leftName: "Hyper3D (Rodin)",
+      rightName: "Tripo AI · H3.5",
+      leftPrice: "Creator $30/mo · 0.5 credit / standard model",
+      rightPrice: "30 Studio credits · $0.40 API",
+      leftNote: "Creator is $30/mo for 30 credits and has no API. Business is $120/mo for 208 credits and full API access. Direct credits are $1.50 each and do not expire.",
+      rightNote: "H3.5 Preview is 30 Studio credits; rigging adds 20. Pro is $20/mo for 3,000 credits. API H3.5 is $0.30 untextured or $0.40 with standard texture. Free export is H2.5 only.",
+      tableCaption: "Rodin vs Tripo per-model true cost",
+      rows: [
+        { item: "Entry paid plan", left: `Creator ${formatUsd(rodin.paidPlans[1].priceMonthlyUsd, locale)}/mo · 30 credits`, right: `Pro ${formatUsd(tripo.plans[1].priceMonthlyUsd, locale)}/mo · 3,000 credits` },
+        { item: "Typical generation", left: "0.5 credit standard model", right: "H3.5 Preview: 30 Studio credits" },
+        { item: "Rigging", left: "API rigging 0.5 credit · $0.29 on Business monthly", right: "Studio rigging 20 credits" },
+        { item: "API", left: "Business $120/mo · 120–240 RPM", right: "Pay-as-you-go from $1 · H3.5 $0.40 with texture" },
+        { item: "Print export", left: "STL and 3MF", right: "Free export is H2.5 only" },
+        { item: "Free tier", left: "Previews and legacy export", right: "200 credits, public, non-commercial" },
+      ],
+      fit: [
+        { pill: copy.ui.pills.bestForFidelity, title: "High-detail hero assets", body: "Start with Rodin Gen-2.5 when silhouette fidelity and print prep matter more than credit volume." },
+        { pill: copy.ui.pills.bestForGames, title: "High monthly model volume", body: "Start with Tripo Pro. 3,000 Studio credits cover far more H3.5 generations than Rodin Creator’s 30 credits." },
+        { pill: copy.ui.pills.bestForApi, title: "Dollar-priced API", body: "Tripo API is pay-as-you-go from $1. Rodin API needs Business at $120/mo." },
+      ],
+    },
+    ja: {
+      title: "Rodin vs Tripo AI（2026）：精細さ、クレジット、API",
+      crumb: "Rodin vs Tripo",
+      verdict: "H3.5の量産や$0.30からのドル建てAPIならTripo。高精度なGen-2.5、リギング/PolyGen、STLと3MFならRodinです。",
+      leftName: "Hyper3D (Rodin)",
+      rightName: "Tripo AI · H3.5",
+      leftPrice: "Creator $30/月 · 標準モデル0.5クレジット",
+      rightPrice: "Studio 30クレジット · API $0.40",
+      leftNote: "Creatorは$30/月で30クレジット、APIなし。Businessは$120/月で208クレジットと本格API。直接購入クレジットは1つ$1.50で期限なし。",
+      rightNote: "H3.5 PreviewはStudio 30クレジット、リギングで+20。Proは$20/月で3,000クレジット。API H3.5はテクスチャなし$0.30、標準テクスチャ$0.40。Freeの書き出しはH2.5のみ。",
+      tableCaption: "RodinとTripoの1体あたり実コスト",
+      rows: [
+        { item: "有料の入口プラン", left: `Creator ${formatUsd(rodin.paidPlans[1].priceMonthlyUsd, locale)}/月 · 30クレジット`, right: `Pro ${formatUsd(tripo.plans[1].priceMonthlyUsd, locale)}/月 · 3,000クレジット` },
+        { item: "標準的な生成", left: "標準モデル0.5クレジット", right: "H3.5 Preview：Studio 30クレジット" },
+        { item: "リギング", left: "APIリギング0.5クレジット · Business月払い$0.29", right: "Studioリギング20クレジット" },
+        { item: "API", left: "Business $120/月 · 120〜240 RPM", right: "$1からの従量課金 · テクスチャ付きH3.5は$0.40" },
+        { item: "プリント書き出し", left: "STLと3MF", right: "Freeの書き出しはH2.5のみ" },
+        { item: "無料枠", left: "プレビューとレガシー書き出し", right: "200クレジット、公開、非商用" },
+      ],
+      fit: [
+        { pill: copy.ui.pills.bestForFidelity, title: "高精細なヒーローアセット", body: "シルエットの精度とプリント準備がクレジット量より大事なら、まずRodin Gen-2.5。" },
+        { pill: copy.ui.pills.bestForGames, title: "月間の生成量が多いとき", body: "まずTripo Pro。Studio 3,000クレジットは、Rodin Creatorの30クレジットより多くのH3.5生成をまかなえます。" },
+        { pill: copy.ui.pills.bestForApi, title: "ドル建てのAPI", body: "Tripo APIは$1からの従量課金。Rodin APIはBusinessの$120/月が必要です。" },
+      ],
+    },
+    zh: {
+      title: "Rodin vs Tripo AI（2026）：精度、积分、API",
+      crumb: "Rodin vs Tripo",
+      verdict: "要 H3.5 量产或从 $0.30 起的美元 API，就选 Tripo。要高精度 Gen-2.5、绑定/PolyGen，以及 STL 加 3MF，就选 Rodin。",
+      leftName: "Hyper3D (Rodin)",
+      rightName: "Tripo AI · H3.5",
+      leftPrice: "Creator $30/月 · 标准模型 0.5 积分",
+      rightPrice: "Studio 30 积分 · API $0.40",
+      leftNote: "Creator 为 $30/月、30 积分，不含 API。Business 为 $120/月、208 积分，含完整 API。直接购买的积分每个 $1.50，不过期。",
+      rightNote: "H3.5 Preview 为 Studio 30 积分，绑定再加 20。Pro 为 $20/月、3,000 积分。API H3.5 无贴图 $0.30，标准贴图 $0.40。免费档只能导出 H2.5。",
+      tableCaption: "Rodin 与 Tripo 单模型真实成本",
+      rows: [
+        { item: "入门付费档", left: `Creator ${formatUsd(rodin.paidPlans[1].priceMonthlyUsd, locale)}/月 · 30 积分`, right: `Pro ${formatUsd(tripo.plans[1].priceMonthlyUsd, locale)}/月 · 3,000 积分` },
+        { item: "常见生成", left: "标准模型 0.5 积分", right: "H3.5 Preview：Studio 30 积分" },
+        { item: "骨骼绑定", left: "API 绑定 0.5 积分 · Business 月付 $0.29", right: "Studio 绑定 20 积分" },
+        { item: "API", left: "Business $120/月 · 120–240 RPM", right: "从 $1 起按次计费 · 含贴图 H3.5 为 $0.40" },
+        { item: "打印导出", left: "STL 与 3MF", right: "免费档只能导出 H2.5" },
+        { item: "免费档", left: "预览与旧版导出", right: "200 积分、公开、不可商用" },
+      ],
+      fit: [
+        { pill: copy.ui.pills.bestForFidelity, title: "高细节主视觉资产", body: "轮廓精度和打印准备比积分量更重要时，先看 Rodin Gen-2.5。" },
+        { pill: copy.ui.pills.bestForGames, title: "每月模型量很大", body: "先看 Tripo Pro。Studio 3,000 积分能覆盖的 H3.5 次数，远多于 Rodin Creator 的 30 积分。" },
+        { pill: copy.ui.pills.bestForApi, title: "按美元计的 API", body: "Tripo API 从 $1 起按次计费。Rodin API 需要 Business 的 $120/月。" },
+      ],
+    },
+  },
+  "/3d-ai-studio-vs-meshy": {
+    left: "3dAiStudio",
+    right: "meshy",
+    path: "/3d-ai-studio-vs-meshy",
+    leftCta: copy.ui.tryStudio,
+    rightCta: copy.ui.tryMeshy,
+    leftPricing: "/3d-ai-studio-pricing",
+    rightPricing: "/meshy-ai-pricing",
+    en: {
+      title: "3D AI Studio vs Meshy (2026): engines, credits, API",
+      crumb: "3D AI Studio vs Meshy",
+      verdict: "Pick Meshy when you want the native 7.5 workspace and free web rigging. Pick 3D AI Studio when you want Prism plus Meshy, Tripo, Rodin, and Hunyuan in one credit meter, or a pay-as-you-go API with no subscription.",
+      leftName: "3D AI Studio",
+      rightName: "Meshy 7.5",
+      leftPrice: "Basic $19/mo · Meshy 7.5 costs 40 credits here",
+      rightPrice: "30–35 credits / textured model",
+      leftNote: "Basic is $19/mo for 1,000 credits. Meshy 7.5 inside 3D AI Studio costs 40 web credits, or 45 for multi-view. API Meshy 7.5 is $0.60. Free signup credits are personal, non-commercial.",
+      rightNote: "Native Meshy 7.5 usually lands at 30–35 credits once textured. Web rigging stays at 0. Pro is $20/mo for 1,000 credits. Free has 100 credits and no API.",
+      tableCaption: "3D AI Studio vs Meshy per-model true cost",
+      rows: [
+        { item: "Entry paid plan", left: `Basic ${formatUsd(studio.paidPlans[0].priceMonthlyUsd, locale)}/mo · 1,000 credits`, right: `Pro ${formatUsd(meshy.paidPlans[0].priceMonthlyUsd, locale)}/mo · 1,000 credits` },
+        { item: "Meshy 7.5 generation", left: "40 web credits · 45 multi-view", right: "30–35 credits textured" },
+        { item: "Rigging", left: "15–20 web credits · API Meshy rigging $0.10", right: "Web rigging 0 credits" },
+        { item: "API", left: "$1 = 100 credits · no subscription · Meshy 7.5 $0.60", right: "Paid plans include API" },
+        { item: "Engines", left: "Prism, Meshy, Tripo, Rodin, Hunyuan, TRELLIS", right: "Meshy 7.5 native workspace" },
+        { item: "Free tier", left: "About 3–5 models · non-commercial", right: "100 credits · no API" },
+      ],
+      fit: [
+        { pill: copy.ui.pills.bestForGames, title: "Native Meshy rigging loop", body: "Stay on Meshy. Free web rigging is the cheaper character loop." },
+        { pill: copy.ui.pills.bestForFidelity, title: "Switch engines per asset", body: "Use 3D AI Studio when one brief needs Prism, Rodin, or Hunyuan beside Meshy." },
+        { pill: copy.ui.pills.bestForApi, title: "API without a subscription", body: "3D AI Studio API is pay-as-you-go at $1 = 100 credits. Meshy API needs a paid Meshy plan." },
+      ],
+    },
+    ja: {
+      title: "3D AI Studio vs Meshy（2026）：エンジン、クレジット、API",
+      crumb: "3D AI Studio vs Meshy",
+      verdict: "Meshy 7.5本体と無料WebリギングならMeshy。Prismに加えてMeshy、Tripo、Rodin、Hunyuanを同じクレジットで使う、または契約なしの従量APIなら3D AI Studioです。",
+      leftName: "3D AI Studio",
+      rightName: "Meshy 7.5",
+      leftPrice: "Basic $19/月 · ここでのMeshy 7.5は40クレジット",
+      rightPrice: "テクスチャ付き1体 30〜35クレジット",
+      leftNote: "Basicは$19/月で1,000クレジット。3D AI Studio内のMeshy 7.5はWeb 40クレジット、マルチビューは45。APIのMeshy 7.5は$0.60。登録クレジットは個人の非商用です。",
+      rightNote: "Meshy本体の7.5はテクスチャ込みでたいてい30〜35クレジット。Webリギングは0。Proは$20/月で1,000クレジット。Freeは100クレジットでAPIなし。",
+      tableCaption: "3D AI StudioとMeshyの1体あたり実コスト",
+      rows: [
+        { item: "有料の入口プラン", left: `Basic ${formatUsd(studio.paidPlans[0].priceMonthlyUsd, locale)}/月 · 1,000クレジット`, right: `Pro ${formatUsd(meshy.paidPlans[0].priceMonthlyUsd, locale)}/月 · 1,000クレジット` },
+        { item: "Meshy 7.5の生成", left: "Web 40クレジット · マルチビュー45", right: "テクスチャ付き30〜35クレジット" },
+        { item: "リギング", left: "Web 15〜20クレジット · APIのMeshyリギング$0.10", right: "Webリギング0クレジット" },
+        { item: "API", left: "$1=100クレジット · 契約不要 · Meshy 7.5は$0.60", right: "有料プランはAPIあり" },
+        { item: "エンジン", left: "Prism、Meshy、Tripo、Rodin、Hunyuan、TRELLIS", right: "Meshy 7.5本体の作業場" },
+        { item: "無料枠", left: "約3〜5体 · 非商用", right: "100クレジット · APIなし" },
+      ],
+      fit: [
+        { pill: copy.ui.pills.bestForGames, title: "Meshy本体のリギング循環", body: "Meshyのまま。無料Webリギングの方がキャラ制作は安いです。" },
+        { pill: copy.ui.pills.bestForFidelity, title: "アセットごとにエンジンを替える", body: "1つの案件でPrism、Rodin、HunyuanもMeshyと並べたいなら3D AI Studio。" },
+        { pill: copy.ui.pills.bestForApi, title: "契約なしのAPI", body: "3D AI Studio APIは$1=100クレジットの従量課金。Meshy APIは有料プランが必要です。" },
+      ],
+    },
+    zh: {
+      title: "3D AI Studio vs Meshy（2026）：引擎、积分、API",
+      crumb: "3D AI Studio vs Meshy",
+      verdict: "要 Meshy 7.5 原厂工作台和免费网页绑定，就选 Meshy。要在同一套积分里切换 Prism、Meshy、Tripo、Rodin、Hunyuan，或不用订阅的按次 API，就选 3D AI Studio。",
+      leftName: "3D AI Studio",
+      rightName: "Meshy 7.5",
+      leftPrice: "Basic $19/月 · 这里的 Meshy 7.5 要 40 积分",
+      rightPrice: "贴图模型 30–35 积分",
+      leftNote: "Basic 为 $19/月、1,000 积分。3D AI Studio 里的 Meshy 7.5 网页端 40 积分，多视图 45。API 的 Meshy 7.5 为 $0.60。注册积分仅限个人非商用。",
+      rightNote: "Meshy 原厂 7.5 贴图后通常 30–35 积分。网页端绑定是 0。Pro 为 $20/月、1,000 积分。免费档 100 积分、无 API。",
+      tableCaption: "3D AI Studio 与 Meshy 单模型真实成本",
+      rows: [
+        { item: "入门付费档", left: `Basic ${formatUsd(studio.paidPlans[0].priceMonthlyUsd, locale)}/月 · 1,000 积分`, right: `Pro ${formatUsd(meshy.paidPlans[0].priceMonthlyUsd, locale)}/月 · 1,000 积分` },
+        { item: "Meshy 7.5 生成", left: "网页 40 积分 · 多视图 45", right: "贴图后 30–35 积分" },
+        { item: "骨骼绑定", left: "网页 15–20 积分 · API 的 Meshy 绑定 $0.10", right: "网页端绑定 0 积分" },
+        { item: "API", left: "$1 = 100 积分 · 无需订阅 · Meshy 7.5 为 $0.60", right: "付费档含 API" },
+        { item: "引擎", left: "Prism、Meshy、Tripo、Rodin、Hunyuan、TRELLIS", right: "Meshy 7.5 原厂工作台" },
+        { item: "免费档", left: "约 3–5 个模型 · 不可商用", right: "100 积分 · 无 API" },
+      ],
+      fit: [
+        { pill: copy.ui.pills.bestForGames, title: "Meshy 原厂绑定循环", body: "继续用 Meshy。免费网页绑定做角色更省。" },
+        { pill: copy.ui.pills.bestForFidelity, title: "按资产切换引擎", body: "同一需求还要并排用 Prism、Rodin 或 Hunyuan 时，用 3D AI Studio。" },
+        { pill: copy.ui.pills.bestForApi, title: "不用订阅的 API", body: "3D AI Studio API 按 $1 = 100 积分计费。Meshy API 需要付费档。" },
+      ],
+    },
+  },
+  "/3d-ai-studio-vs-tripo": {
+    left: "3dAiStudio",
+    right: "tripo",
+    path: "/3d-ai-studio-vs-tripo",
+    leftCta: copy.ui.tryStudio,
+    rightCta: copy.ui.tryTripo,
+    leftPricing: "/3d-ai-studio-pricing",
+    rightPricing: "/tripo-ai-pricing",
+    en: {
+      title: "3D AI Studio vs Tripo AI (2026): credits, engines, API",
+      crumb: "3D AI Studio vs Tripo",
+      verdict: "Pick Tripo when you want native H3.5 Studio credits or the Tripo dollar API. Pick 3D AI Studio when you want several engines in one workspace, including Tripo P1/P2, or a $1 = 100 credits API with no subscription.",
+      leftName: "3D AI Studio",
+      rightName: "Tripo AI · H3.5",
+      leftPrice: "Basic $19/mo · Tripo P1 60 / P2 70 credits",
+      rightPrice: "30 Studio credits · $0.40 API",
+      leftNote: "Basic is $19/mo for 1,000 credits. Tripo P1 costs 60 web credits and P2 costs 70 inside 3D AI Studio. API access is pay-as-you-go. Free output is non-commercial.",
+      rightNote: "H3.5 Preview is 30 Studio credits. Pro is $20/mo for 3,000 credits. API H3.5 with standard texture is $0.40. Free is 200 credits, public models, and H2.5 export only.",
+      tableCaption: "3D AI Studio vs Tripo per-model true cost",
+      rows: [
+        { item: "Entry paid plan", left: `Basic ${formatUsd(studio.paidPlans[0].priceMonthlyUsd, locale)}/mo · 1,000 credits`, right: `Pro ${formatUsd(tripo.plans[1].priceMonthlyUsd, locale)}/mo · 3,000 credits` },
+        { item: "Typical generation", left: "Prism 3.1: 35 credits · Tripo P1: 60 · P2: 70", right: "H3.5 Preview: 30 Studio credits" },
+        { item: "Rigging", left: "15–20 web credits · API Tripo rigging $0.25", right: "Studio rigging 20 credits" },
+        { item: "API", left: "$1 = 100 credits · no subscription", right: "H3.5 $0.30 untextured · $0.40 with texture" },
+        { item: "Engines", left: "Prism plus Tripo P1/P2 and other engines", right: "Native Tripo H3.1 / H3.5" },
+        { item: "Free tier", left: "About 3–5 models · non-commercial", right: "200 credits · H2.5 export only" },
+      ],
+      fit: [
+        { pill: copy.ui.pills.bestForFidelity, title: "Native H3.5 volume", body: "Stay on Tripo Studio. 3,000 Pro credits and a 30-credit H3.5 meter beat aggregator Tripo P1/P2 costs." },
+        { pill: copy.ui.pills.bestForGames, title: "Mix engines in one brief", body: "Use 3D AI Studio when the same project also needs Prism, Rodin, or Hunyuan." },
+        { pill: copy.ui.pills.bestForApi, title: "API billing", body: "Tripo API prices each H3.5 task in dollars. 3D AI Studio API sells credits at $1 = 100 with no subscription." },
+      ],
+    },
+    ja: {
+      title: "3D AI Studio vs Tripo AI（2026）：クレジット、エンジン、API",
+      crumb: "3D AI Studio vs Tripo",
+      verdict: "Tripo本体のH3.5 Studioクレジットやドル建てAPIならTripo。Tripo P1/P2を含む複数エンジンを同じ作業場で使う、または契約なしの$1=100クレジットAPIなら3D AI Studioです。",
+      leftName: "3D AI Studio",
+      rightName: "Tripo AI · H3.5",
+      leftPrice: "Basic $19/月 · Tripo P1 60 / P2 70クレジット",
+      rightPrice: "Studio 30クレジット · API $0.40",
+      leftNote: "Basicは$19/月で1,000クレジット。3D AI Studio内のTripo P1はWeb 60、P2は70クレジット。APIは従量課金。Free出力は非商用です。",
+      rightNote: "H3.5 PreviewはStudio 30クレジット。Proは$20/月で3,000クレジット。API H3.5の標準テクスチャ込みは$0.40。Freeは200クレジット、公開モデル、書き出しはH2.5のみ。",
+      tableCaption: "3D AI StudioとTripoの1体あたり実コスト",
+      rows: [
+        { item: "有料の入口プラン", left: `Basic ${formatUsd(studio.paidPlans[0].priceMonthlyUsd, locale)}/月 · 1,000クレジット`, right: `Pro ${formatUsd(tripo.plans[1].priceMonthlyUsd, locale)}/月 · 3,000クレジット` },
+        { item: "標準的な生成", left: "Prism 3.1：35クレジット · Tripo P1：60 · P2：70", right: "H3.5 Preview：Studio 30クレジット" },
+        { item: "リギング", left: "Web 15〜20クレジット · APIのTripoリギング$0.25", right: "Studioリギング20クレジット" },
+        { item: "API", left: "$1=100クレジット · 契約不要", right: "H3.5テクスチャなし$0.30 · 標準テクスチャ$0.40" },
+        { item: "エンジン", left: "Prismに加えTripo P1/P2など", right: "Tripo H3.1 / H3.5本体" },
+        { item: "無料枠", left: "約3〜5体 · 非商用", right: "200クレジット · 書き出しはH2.5のみ" },
+      ],
+      fit: [
+        { pill: copy.ui.pills.bestForFidelity, title: "H3.5本体の量産", body: "Tripo Studioのまま。Proの3,000クレジットとH3.5の30クレジットは、集約側のTripo P1/P2より有利です。" },
+        { pill: copy.ui.pills.bestForGames, title: "同じ案件でエンジンを混ぜる", body: "同じ制作でPrism、Rodin、Hunyuanも使うなら3D AI Studio。" },
+        { pill: copy.ui.pills.bestForApi, title: "APIの課金", body: "Tripo APIはH3.5をドル建て。3D AI Studio APIは契約なしで$1=100クレジットです。" },
+      ],
+    },
+    zh: {
+      title: "3D AI Studio vs Tripo AI（2026）：积分、引擎、API",
+      crumb: "3D AI Studio vs Tripo",
+      verdict: "要 Tripo 原厂 H3.5 Studio 积分或按美元计的 Tripo API，就选 Tripo。要在同一工作台切换包括 Tripo P1/P2 在内的多个引擎，或不用订阅的 $1 = 100 积分 API，就选 3D AI Studio。",
+      leftName: "3D AI Studio",
+      rightName: "Tripo AI · H3.5",
+      leftPrice: "Basic $19/月 · Tripo P1 60 / P2 70 积分",
+      rightPrice: "Studio 30 积分 · API $0.40",
+      leftNote: "Basic 为 $19/月、1,000 积分。3D AI Studio 里 Tripo P1 网页端 60 积分，P2 为 70。API 按次计费。免费档产出不可商用。",
+      rightNote: "H3.5 Preview 为 Studio 30 积分。Pro 为 $20/月、3,000 积分。API H3.5 含标准贴图每次 $0.40。免费档 200 积分、模型公开、只能导出 H2.5。",
+      tableCaption: "3D AI Studio 与 Tripo 单模型真实成本",
+      rows: [
+        { item: "入门付费档", left: `Basic ${formatUsd(studio.paidPlans[0].priceMonthlyUsd, locale)}/月 · 1,000 积分`, right: `Pro ${formatUsd(tripo.plans[1].priceMonthlyUsd, locale)}/月 · 3,000 积分` },
+        { item: "常见生成", left: "Prism 3.1：35 积分 · Tripo P1：60 · P2：70", right: "H3.5 Preview：Studio 30 积分" },
+        { item: "骨骼绑定", left: "网页 15–20 积分 · API 的 Tripo 绑定 $0.25", right: "Studio 绑定 20 积分" },
+        { item: "API", left: "$1 = 100 积分 · 无需订阅", right: "H3.5 无贴图 $0.30 · 含贴图 $0.40" },
+        { item: "引擎", left: "Prism 加上 Tripo P1/P2 等引擎", right: "Tripo H3.1 / H3.5 原厂" },
+        { item: "免费档", left: "约 3–5 个模型 · 不可商用", right: "200 积分 · 只能导出 H2.5" },
+      ],
+      fit: [
+        { pill: copy.ui.pills.bestForFidelity, title: "H3.5 原厂量产", body: "继续用 Tripo Studio。Pro 的 3,000 积分和 H3.5 的 30 积分，比聚合站里的 Tripo P1/P2 更划算。" },
+        { pill: copy.ui.pills.bestForGames, title: "同一需求混用引擎", body: "同一项目还要用 Prism、Rodin 或 Hunyuan 时，用 3D AI Studio。" },
+        { pill: copy.ui.pills.bestForApi, title: "API 计费", body: "Tripo API 按美元给每次 H3.5 计价。3D AI Studio API 无需订阅，$1 = 100 积分。" },
+      ],
+    },
+  },
+};
+
+const config = pairs[pair];
+const t = config[locale];
+const itemLabel = locale === "zh" ? "项目" : locale === "ja" ? "項目" : "Cost item";
+const verdictLabel = locale === "zh" ? "核心结论" : locale === "ja" ? "結論" : "Core verdict";
+const h2hLabel = locale === "zh" ? "正面对决" : locale === "ja" ? "直接比較" : "Head-to-head";
+const costLabel = locale === "zh" ? "单模型真实成本" : locale === "ja" ? "1体あたりの実コスト" : "Per-model true cost";
+const fitLabel = locale === "zh" ? "适用场景" : locale === "ja" ? "向いている用途" : "Use-case fit";
+---
+<PageHeader
+  locale={locale}
+  path={config.path}
+  title={t.title}
+  cover
+  tools={[config.left, config.right]}
+  crumbs={[{ label: t.crumb }]}
+/>
+<JumpNav
+  items={[
+    { href: "#verdict", label: copy.ui.jump.verdict },
+    { href: "#cost", label: copy.ui.jump.breakdown },
+    { href: "#fit", label: locale === "zh" ? "场景" : locale === "ja" ? "用途" : "Fit" },
+  ]}
+/>
+
+<section class="section" id="verdict" aria-labelledby="verdict-heading">
+  <h2 id="verdict-heading">{verdictLabel}</h2>
+  <Callout icon="✅"><p>{t.verdict}</p></Callout>
+</section>
+
+<section class="section" aria-labelledby="head-to-head-heading">
+  <h2 id="head-to-head-heading">{h2hLabel}</h2>
+  <div class="battle-grid">
+    <article class="tool-card">
+      <div class="tool-top">
+        <div>
+          <ToolLogo vendor={config.left} />
+          <h3>{t.leftName}</h3>
+        </div>
+      </div>
+      <p class="tool-price">{t.leftPrice}</p>
+      <p class="note">{t.leftNote}</p>
+      <div class="card-actions">
+        <AffiliateCta vendor={config.left} label={config.leftCta} />
+        <a class="text-link" href={localizedPath(locale, config.leftPricing)}>{copy.ui.pricingBreakdown}</a>
+      </div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-top">
+        <div>
+          <ToolLogo vendor={config.right} />
+          <h3>{t.rightName}</h3>
+        </div>
+      </div>
+      <p class="tool-price">{t.rightPrice}</p>
+      <p class="note">{t.rightNote}</p>
+      <div class="card-actions">
+        <AffiliateCta vendor={config.right} label={config.rightCta} />
+        <a class="text-link" href={localizedPath(locale, config.rightPricing)}>{copy.ui.pricingBreakdown}</a>
+      </div>
+    </article>
+  </div>
+  <p class="note disclosure-line">{copy.ui.affiliateNote}</p>
+</section>
+
+<section class="section" id="cost" aria-labelledby="cost-heading">
+  <h2 id="cost-heading">{costLabel}</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="pair-cost-caption">
+    <table>
+      <caption id="pair-cost-caption">{t.tableCaption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{itemLabel}</th>
+          <th scope="col">{t.leftName}</th>
+          <th scope="col">{t.rightName}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {t.rows.map((row) => (
+          <tr>
+            <th scope="row">{row.item}</th>
+            <td>{row.left}</td>
+            <td>{row.right}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="fit" aria-labelledby="fit-heading">
+  <h2 id="fit-heading">{fitLabel}</h2>
+  <div class="verdict-grid">
+    {t.fit.map((card) => (
+      <article class="verdict-card">
+        <Pill tone="blue">{card.pill}</Pill>
+        <h3>{card.title}</h3>
+        <p>{card.body}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<RelatedComparisons locale={locale} current={config.path} />
