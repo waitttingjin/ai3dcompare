@@ -8,11 +8,30 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = getCopy(locale).ui.pipeline;
+const pills = [
+  [
+    { tone: "blue", label: locale === "zh" ? "Meshy 20–25 积分" : locale === "ja" ? "Meshy 20–25" : "Meshy 20–25 cr" },
+    { tone: "amber", label: locale === "zh" ? "Tripo 30 积分" : locale === "ja" ? "Tripo 30" : "Tripo 30 cr" },
+  ],
+  [
+    { tone: "green", label: locale === "zh" ? "Meshy 0 积分" : locale === "ja" ? "Meshy 0" : "Meshy 0 cr" },
+    { tone: "amber", label: locale === "zh" ? "Tripo 20 / 100 积分" : locale === "ja" ? "Tripo 20 / 100" : "Tripo 20 / 100 cr" },
+  ],
+  [
+    { tone: "amber", label: locale === "zh" ? "Meshy +10 / +15" : locale === "ja" ? "Meshy +10 / +15" : "Meshy +10 / +15 cr" },
+    { tone: "green", label: "API $0.40" },
+  ],
+  [
+    { tone: "green", label: locale === "zh" ? "Meshy 0 积分" : locale === "ja" ? "Meshy 0" : "Meshy 0 cr" },
+    { tone: "amber", label: locale === "zh" ? "Tripo 20 积分" : locale === "ja" ? "Tripo 20" : "Tripo 20 cr" },
+  ],
+];
 ---
 <section class="section" id="pipeline" aria-labelledby="pipeline-heading">
+  <p class="section-kicker">{locale === "zh" ? "成本流程" : locale === "ja" ? "コスト工程" : "Cost pipeline"}</p>
   <h2 id="pipeline-heading">{copy.heading}</h2>
   <p class="note">{copy.intro}</p>
-  <figure class="pipeline-card">
+  <figure class="pipeline-frame">
     <picture>
       <source srcset="/images/pipeline-stages.webp" type="image/webp" />
       <img
@@ -23,14 +42,20 @@ const copy = getCopy(locale).ui.pipeline;
         loading="lazy"
       />
     </picture>
-    <div class="stage-grid">
-      {copy.stages.map((stage) => (
-        <article class="stage">
-          <h3>{stage.title}</h3>
-          <p>Meshy: {stage.meshy}</p>
-          <p>Tripo: {stage.tripo}</p>
-        </article>
-      ))}
-    </div>
   </figure>
+  <div class="stage-grid">
+    {copy.stages.map((stage, index) => (
+      <article class="stage">
+        <div class="stage-index">0{index + 1}</div>
+        <h3>{stage.title}</h3>
+        <p>Meshy: {stage.meshy}</p>
+        <p>Tripo: {stage.tripo}</p>
+        <div class="credit-pills">
+          {pills[index].map((pill) => (
+            <span class:list={["pill", pill.tone]}>{pill.label}</span>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
 </section>

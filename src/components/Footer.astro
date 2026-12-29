@@ -9,6 +9,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = getCopy(locale);
+const home = localizedPath(locale, "/");
 const verified =
   locale === "ja"
     ? `最終確認：${pricing.verifiedAtLabel}`
@@ -23,15 +24,25 @@ const verified =
       <p>{copy.ui.footerBlurb} {verified}.</p>
     </div>
     <div>
-      <strong>{copy.ui.guides}</strong>
+      <strong>{copy.ui.directory}</strong>
       <ul>
+        <li><a href={`${home}#directory`}>{copy.ui.nav.tools}</a></li>
+        <li><a href={localizedPath(locale, "/meshy-vs-tripo")}>{copy.ui.nav.compare}</a></li>
         <li><a href={localizedPath(locale, "/meshy-ai-pricing")}>{copy.ui.nav.meshy}</a></li>
         <li><a href={localizedPath(locale, "/tripo-ai-pricing")}>{copy.ui.nav.tripo}</a></li>
-        <li><a href={localizedPath(locale, "/meshy-vs-tripo")}>{copy.ui.nav.compare}</a></li>
+        <li><a href={`${home}#calculator`}>{copy.ui.nav.calculator}</a></li>
       </ul>
     </div>
     <div>
-      <strong>{copy.ui.site}</strong>
+      <strong>{copy.ui.languages}</strong>
+      <ul>
+        <li><a href={localizedPath("en", "/")} hreflang="en">English</a></li>
+        <li><a href={localizedPath("ja", "/")} hreflang="ja">日本語</a></li>
+        <li><a href={localizedPath("zh", "/")} hreflang="zh-Hans">简体中文</a></li>
+      </ul>
+    </div>
+    <div>
+      <strong>{copy.ui.legal}</strong>
       <ul>
         <li><a href={localizedPath(locale, "/about")}>{copy.ui.nav.about}</a></li>
         <li><a href={localizedPath(locale, "/contact")}>{copy.ui.nav.contact}</a></li>

@@ -1,7 +1,6 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import CoverBanner from "../components/CoverBanner.astro";
 import { getCopy } from "../i18n";
 import {
   absoluteUrl,
@@ -17,10 +16,9 @@ import "../styles/global.css";
 interface Props {
   locale: Locale;
   path: PagePath;
-  cover?: boolean;
 }
 
-const { locale, path, cover = false } = Astro.props;
+const { locale, path } = Astro.props;
 const copy = getCopy(locale);
 const meta = copy.meta[path];
 const canonicalPath = localizedPath(locale, path);
@@ -39,6 +37,7 @@ const alternates = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="text-scale" content="scale" />
+    <meta name="theme-color" content="#F8FAFC" />
     <title>{fullTitle}</title>
     <meta name="description" content={meta.description} />
     <link rel="canonical" href={canonical} />
@@ -58,7 +57,6 @@ const alternates = [
   <body>
     <a class="skip-link" href="#content">{copy.ui.nav.skip}</a>
     <Header locale={locale} path={path} />
-    {cover && <CoverBanner locale={locale} />}
     <main id="content" tabindex="-1">
       <div class="wrap">
         <slot />

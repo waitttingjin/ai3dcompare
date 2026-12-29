@@ -2,6 +2,7 @@
 import { getCopy } from "../i18n";
 import type { Locale } from "../lib/locale";
 import { pricing } from "../lib/pricing";
+import { affiliates, affiliateRel } from "../config/affiliates";
 
 interface Props {
   locale: Locale;
@@ -13,27 +14,37 @@ const defaults = pricing.calculator.defaults;
 ---
 <section class="section" id="calculator" aria-labelledby="calculator-heading">
   <div class="calc-widget">
+    <p class="section-kicker">{copy.heading}</p>
     <h2 id="calculator-heading">{copy.heading}</h2>
     <p class="note">{copy.note}</p>
     <div class="calc-grid">
       <form class="calc-form" id="cost-calculator" aria-labelledby="calculator-heading" data-locale={locale}>
         <div class="field">
-          <label for="models">{copy.models}</label>
+          <div class="slider-head">
+            <label for="models">{copy.models}</label>
+            <div class="slider-value" id="models-readout">{defaults.modelsPerMonth}</div>
+          </div>
           <input
             id="models"
             name="models"
-            type="number"
-            min="1"
-            max="5000"
+            type="range"
+            min="5"
+            max="200"
             step="1"
             value={defaults.modelsPerMonth}
-            required
-            inputmode="numeric"
           />
+        </div>
+        <div class="field">
+          <span class="note">{copy.presetLabel}</span>
+          <div class="preset-row">
+            <button type="button" data-preset="20" aria-pressed="true">20</button>
+            <button type="button" data-preset="50" aria-pressed="false">50</button>
+            <button type="button" data-preset="100" aria-pressed="false">100</button>
+          </div>
         </div>
         <fieldset class="field">
           <legend>{copy.texture}</legend>
-          <div class="choice-row">
+          <div class="seg-row">
             <label>
               <input type="radio" name="texture" value="none" />
               {copy.meshOnly}
@@ -48,55 +59,56 @@ const defaults = pricing.calculator.defaults;
             </label>
           </div>
         </fieldset>
-        <div class="field">
-          <label class="check-label">
-            <input id="rigging" name="rigging" type="checkbox" checked={defaults.rigging} />
-            {copy.rigging}
-          </label>
-        </div>
-        <button class="btn" type="submit">{copy.calculate}</button>
+        <label class="switch">
+          <span>{copy.rigging}</span>
+          <input id="rigging" name="rigging" type="checkbox" checked={defaults.rigging} />
+        </label>
       </form>
       <div class="results" id="calculator-results" aria-live="polite">
         <div class="result">
           <span>{copy.meshy}</span>
           <strong id="meshy-credits">—</strong>
+          <span class="bar-track" aria-hidden="true"><span class="bar-fill meshy" id="meshy-bar"></span></span>
           <span class="note" id="meshy-note"></span>
         </div>
         <div class="result">
           <span>{copy.tripo}</span>
           <strong id="tripo-credits">—</strong>
+          <span class="bar-track" aria-hidden="true"><span class="bar-fill tripo" id="tripo-bar"></span></span>
           <span class="note" id="tripo-note"></span>
         </div>
         <div class="result">
           <span>{copy.api}</span>
           <strong id="tripo-api">—</strong>
+          <span class="bar-track" aria-hidden="true"><span class="bar-fill api" id="api-bar"></span></span>
           <span class="note" id="tripo-api-note"></span>
         </div>
-        <div>
-          <p class="note">{copy.barLabel}</p>
-          <div class="bar-row">
-            <span class="bar-label">Meshy</span>
-            <span class="bar-track" aria-hidden="true"><span class="bar-fill meshy" id="meshy-bar"></span></span>
-            <span class="bar-value" id="meshy-bar-value">—</span>
+        <div class="best-fit">
+          <div>
+            <strong>{copy.bestFit}</strong>
+            <p class="note" id="best-fit-copy">{copy.bestTripo}</p>
           </div>
-          <div class="bar-row">
-            <span class="bar-label">Tripo</span>
-            <span class="bar-track" aria-hidden="true"><span class="bar-fill tripo" id="tripo-bar"></span></span>
-            <span class="bar-value" id="tripo-bar-value">—</span>
-          </div>
+          <a class="btn btn-meshy" id="best-fit-cta" href={affiliates.tripo.href} rel={affiliateRel} target="_blank">
+            {copy.visitTripo}
+          </a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<script type="application/json" id="calculator-copy" set:html={JSON.stringify(copy)} />
+<script type="application/json" id="calculator-copy" set:html={JSON.stringify({
+  ...copy,
+  meshyHref: affiliates.meshy.href,
+  tripoHref: affiliates.tripo.href,
+})} />
 
 <script>
   import snapshot from "../../data/pricing-snapshot.json";
 
   const form = document.querySelector<HTMLFormElement>("#cost-calculator");
   const modelsInput = document.querySelector<HTMLInputElement>("#models");
+  const modelsReadout = document.querySelector("#models-readout");
   const riggingInput = document.querySelector<HTMLInputElement>("#rigging");
   const copyNode = document.querySelector("#calculator-copy");
   const copy = copyNode ? JSON.parse(copyNode.textContent || "{}") : {};
@@ -110,8 +122,10 @@ const defaults = pricing.calculator.defaults;
   const tripoApiNote = document.querySelector("#tripo-api-note");
   const meshyBar = document.querySelector<HTMLElement>("#meshy-bar");
   const tripoBar = document.querySelector<HTMLElement>("#tripo-bar");
-  const meshyBarValue = document.querySelector("#meshy-bar-value");
-  const tripoBarValue = document.querySelector("#tripo-bar-value");
+  const apiBar = document.querySelector<HTMLElement>("#api-bar");
+  const bestFitCopy = document.querySelector("#best-fit-copy");
+  const bestFitCta = document.querySelector<HTMLAnchorElement>("#best-fit-cta");
+  const presets = document.querySelectorAll<HTMLButtonElement>("[data-preset]");
 
   function selectedTexture(): "none" | "2k4k" | "8k" {
     const checked = form?.querySelector<HTMLInputElement>('input[name="texture"]:checked');
@@ -131,9 +145,22 @@ const defaults = pricing.calculator.defaults;
     return template.replace("{per}", per);
   }
 
+  function syncSliderFill() {
+    if (!modelsInput) return;
+    const min = Number(modelsInput.min || 5);
+    const max = Number(modelsInput.max || 200);
+    const value = Number(modelsInput.value);
+    const progress = ((value - min) / (max - min)) * 100;
+    modelsInput.style.setProperty("--slider-progress", `${progress}%`);
+    if (modelsReadout) modelsReadout.textContent = String(value);
+    presets.forEach((button) => {
+      button.setAttribute("aria-pressed", button.dataset.preset === String(value) ? "true" : "false");
+    });
+  }
+
   function calculate() {
     if (!modelsInput || !riggingInput) return;
-    const models = Math.max(1, Number.parseInt(modelsInput.value, 10) || 1);
+    const models = Math.min(200, Math.max(5, Number.parseInt(modelsInput.value, 10) || 20));
     const texture = selectedTexture();
     const rigging = riggingInput.checked;
     const meshy = snapshot.calculator.meshy;
@@ -148,19 +175,37 @@ const defaults = pricing.calculator.defaults;
       texture === "none" ? api.untexturedUsd : texture === "8k" ? api.texture8kUsd : api.standardTextureUsd;
     const meshyTotal = models * meshyPerModel;
     const tripoTotal = models * tripoPerModel;
-    const max = Math.max(meshyTotal, tripoTotal, 1);
+    const apiTotal = models * apiPerModel;
+    const creditMax = Math.max(meshyTotal, tripoTotal, 1);
+    const apiMax = Math.max(apiTotal, models * api.texture8kUsd, 1);
+    const meshyWins = meshyTotal <= tripoTotal;
 
     if (meshyCredits) meshyCredits.textContent = formatCredits(meshyTotal);
     if (meshyNote) meshyNote.textContent = fill(copy.meshyNote ?? "", String(meshyPerModel));
     if (tripoCredits) tripoCredits.textContent = formatCredits(tripoTotal);
     if (tripoNote) tripoNote.textContent = fill(copy.tripoNote ?? "", String(tripoPerModel));
-    if (tripoApi) tripoApi.textContent = formatUsd(models * apiPerModel);
+    if (tripoApi) tripoApi.textContent = formatUsd(apiTotal);
     if (tripoApiNote) tripoApiNote.textContent = fill(copy.apiNote ?? "", formatUsd(apiPerModel));
-    if (meshyBar) meshyBar.style.width = `${(meshyTotal / max) * 100}%`;
-    if (tripoBar) tripoBar.style.width = `${(tripoTotal / max) * 100}%`;
-    if (meshyBarValue) meshyBarValue.textContent = formatCredits(meshyTotal);
-    if (tripoBarValue) tripoBarValue.textContent = formatCredits(tripoTotal);
+    if (meshyBar) meshyBar.style.width = `${(meshyTotal / creditMax) * 100}%`;
+    if (tripoBar) tripoBar.style.width = `${(tripoTotal / creditMax) * 100}%`;
+    if (apiBar) apiBar.style.width = `${(apiTotal / apiMax) * 100}%`;
+    if (bestFitCopy) bestFitCopy.textContent = meshyWins ? copy.bestMeshy : copy.bestTripo;
+    if (bestFitCta) {
+      bestFitCta.href = meshyWins ? copy.meshyHref : copy.tripoHref;
+      bestFitCta.textContent = meshyWins ? copy.visitMeshy : copy.visitTripo;
+      bestFitCta.classList.toggle("btn-meshy", meshyWins);
+      bestFitCta.classList.toggle("btn-tripo", !meshyWins);
+    }
+    syncSliderFill();
   }
+
+  presets.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!modelsInput) return;
+      modelsInput.value = button.dataset.preset ?? "20";
+      calculate();
+    });
+  });
 
   form?.addEventListener("submit", (event) => {
     event.preventDefault();

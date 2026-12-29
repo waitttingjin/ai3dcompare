@@ -9,11 +9,15 @@ interface Props {
 
 const { locale, path } = Astro.props;
 const copy = getCopy(locale);
+const home = localizedPath(locale, "/");
+const toolsHref = path === "/" ? "#directory" : `${home}#directory`;
+const calculatorHref = path === "/" ? "#calculator" : `${home}#calculator`;
 const links = [
-  { href: localizedPath(locale, "/"), label: copy.ui.nav.home, match: "/" },
-  { href: localizedPath(locale, "/meshy-ai-pricing"), label: copy.ui.nav.meshy, match: "/meshy-ai-pricing" },
-  { href: localizedPath(locale, "/tripo-ai-pricing"), label: copy.ui.nav.tripo, match: "/tripo-ai-pricing" },
-  { href: localizedPath(locale, "/meshy-vs-tripo"), label: copy.ui.nav.compare, match: "/meshy-vs-tripo" },
+  { href: toolsHref, label: copy.ui.nav.tools, current: false },
+  { href: localizedPath(locale, "/meshy-vs-tripo"), label: copy.ui.nav.compare, current: path === "/meshy-vs-tripo" },
+  { href: localizedPath(locale, "/meshy-ai-pricing"), label: copy.ui.nav.meshy, current: path === "/meshy-ai-pricing" },
+  { href: localizedPath(locale, "/tripo-ai-pricing"), label: copy.ui.nav.tripo, current: path === "/tripo-ai-pricing" },
+  { href: calculatorHref, label: copy.ui.nav.calculator, current: false },
 ];
 const langs = [
   { locale: "en" as const, label: "EN" },
@@ -23,10 +27,28 @@ const langs = [
 ---
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href={localizedPath(locale, "/")}>
-      <img class="brand-mark" src="/favicon.svg" alt="" width="20" height="20" />
+    <a class="brand" href={home}>
+      <img class="brand-mark" src="/favicon.svg" alt="" width="32" height="32" />
       {copy.ui.brand}
     </a>
+    <nav class="header-nav site-nav" aria-label="Primary">
+      <button
+        class="menu-button"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+      >
+        {copy.ui.nav.menu}
+      </button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        {links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={link.current ? "page" : undefined}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
     <div class="header-tools">
       <nav class="lang-switch" aria-label={copy.ui.nav.language}>
         {langs.map((item) => (
@@ -38,24 +60,6 @@ const langs = [
             {item.label}
           </a>
         ))}
-      </nav>
-      <nav class="site-nav" aria-label="Primary">
-        <button
-          class="menu-button"
-          type="button"
-          popovertarget="site-menu"
-          popovertargetaction="toggle"
-          aria-controls="site-menu"
-        >
-          {copy.ui.nav.menu}
-        </button>
-        <ul id="site-menu" class="site-menu" popover="auto">
-          {links.map((link) => (
-            <li>
-              <a href={link.href} aria-current={path === link.match ? "page" : undefined}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
       </nav>
     </div>
   </div>
