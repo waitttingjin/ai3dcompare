@@ -16,7 +16,7 @@ export const affiliates = {
   },
   "3dAiStudio": {
     name: "3D AI Studio",
-    href: "https://www.3daistudio.com/",
+    href: "https://go.3daistudio.com/partner-t38pz",
     label: "Open 3D AI Studio",
   },
   hyper3dRodin: {
@@ -29,3 +29,4 @@ export const affiliates = {
 export type AffiliateVendor = keyof typeof affiliates;
 
 export const affiliateRel = "sponsored noopener";
+export const studioAffiliateRel = "sponsored noopener noreferrer";

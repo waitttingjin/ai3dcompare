@@ -1,0 +1,15 @@
+---
+import { getCopy } from "../i18n";
+import type { Locale } from "../lib/locale";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const [before, after] = copy.ui.studioPromo.split("{code}");
+---
+<p class="studio-promo">
+  {before}<code class="promo-code">{copy.ui.studioPromoCode}</code>{after}
+</p>

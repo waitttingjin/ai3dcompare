@@ -4,6 +4,7 @@ import JumpNav from "../components/JumpNav.astro";
 import Callout from "../components/Callout.astro";
 import Pill from "../components/Pill.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
+import StudioPromoNote from "../components/StudioPromoNote.astro";
 import ToolLogo from "../components/ToolLogo.astro";
 import { getCopy } from "../i18n";
 import { localizedPath, type Locale } from "../lib/locale";
@@ -126,6 +127,7 @@ const t = {
   <AffiliateCta vendor="3dAiStudio" label={copy.ui.tryStudio} />
   <a class="btn btn-secondary" href={localizedPath(locale, "/3d-ai-studio-vs-meshy")}>{copy.ui.compareCta}</a>
 </div>
+<StudioPromoNote locale={locale} />
 <p class="note disclosure-line">{copy.ui.affiliateNote}</p>
 
 <section class="section" id="plans" aria-labelledby="plans-heading">
