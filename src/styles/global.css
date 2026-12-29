@@ -1437,13 +1437,47 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .site-footer {
-  border-top: 1px solid var(--line);
-  padding: 2.3rem 0 2.6rem;
-  color: var(--muted);
-  background: #fff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  overflow: clip;
+  border-top: 1px solid rgba(79, 70, 229, 0.18);
+  padding: 2.45rem 0 2.75rem;
+  color: #475569;
+  background:
+    radial-gradient(720px 280px at 8% -10%, rgba(56, 189, 248, 0.16), transparent 58%),
+    radial-gradient(680px 300px at 96% 110%, rgba(99, 102, 241, 0.16), transparent 56%),
+    linear-gradient(180deg, #f4f6fc 0%, #eef2ff 54%, #f8fafc 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.footer-mesh,
+.footer-polyhedron {
+  position: absolute;
+  pointer-events: none;
+  max-width: none;
+}
+
+.footer-mesh {
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.2;
+}
+
+.footer-polyhedron {
+  z-index: 0;
+  inset-inline-end: -1.4rem;
+  inset-block-end: -1.8rem;
+  width: 11.5rem;
+  height: 11.5rem;
+  opacity: 0.16;
 }
 
 .footer-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 1.6rem 1.5rem;
 }
@@ -1452,8 +1486,29 @@ input[type="range"]::-moz-range-thumb {
   min-inline-size: 0;
 }
 
+.footer-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.footer-brand-lockup .brand-mark {
+  display: block;
+  flex-shrink: 0;
+}
+
+.site-footer .footer-brand-lockup,
+.site-footer .footer-brand-lockup:hover {
+  color: var(--ink);
+}
+
 .footer-brand p {
-  margin: 0.55rem 0 0;
+  margin: 0.7rem 0 0;
   max-inline-size: 22rem;
 }
 
@@ -1488,12 +1543,24 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
+@media (max-width: 39.99rem) {
+  .footer-polyhedron {
+    width: 8.25rem;
+    height: 8.25rem;
+    opacity: 0.1;
+  }
+
+  .footer-mesh {
+    opacity: 0.14;
+  }
+}
+
 .site-footer strong {
   color: var(--ink);
 }
 
 .site-footer a {
-  color: var(--muted);
+  color: #475569;
   text-decoration: none;
 }
 

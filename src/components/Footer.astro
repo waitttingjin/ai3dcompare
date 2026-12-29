@@ -11,9 +11,50 @@ const copy = getCopy(locale);
 const home = localizedPath(locale, "/");
 ---
 <footer class="site-footer">
+  <svg class="footer-mesh" width="100%" height="100%" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="footer-iso-mesh" width="72" height="41.57" patternUnits="userSpaceOnUse">
+        <path
+          d="M0 20.785 36 0 72 20.785 36 41.57Z M36 0v41.57 M0 20.785h72"
+          fill="none"
+          stroke="#4f46e5"
+          stroke-width="0.7"
+        ></path>
+        <path
+          d="M18 10.392 54 31.177 M54 10.392 18 31.177"
+          fill="none"
+          stroke="#0ea5e9"
+          stroke-width="0.45"
+        ></path>
+      </pattern>
+      <linearGradient id="footer-mesh-fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff" stop-opacity="0.15"></stop>
+        <stop offset="38%" stop-color="#fff" stop-opacity="0.85"></stop>
+        <stop offset="100%" stop-color="#fff" stop-opacity="0.35"></stop>
+      </linearGradient>
+      <mask id="footer-mesh-mask">
+        <rect width="100%" height="100%" fill="url(#footer-mesh-fade)"></rect>
+      </mask>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#footer-iso-mesh)" mask="url(#footer-mesh-mask)"></rect>
+  </svg>
+  <svg class="footer-polyhedron" viewBox="0 0 180 180" aria-hidden="true" focusable="false">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M90 18 154 54 90 90 26 54Z" stroke="#38bdf8" stroke-width="1.4"></path>
+      <path d="M26 54 90 90 90 154 26 118Z" stroke="#4f46e5" stroke-width="1.4"></path>
+      <path d="M90 90 154 54 154 118 90 154Z" stroke="#059669" stroke-width="1.4"></path>
+      <path d="M90 18 122 36 90 54 58 36Z" stroke="#7dd3fc" stroke-width="1.1"></path>
+      <path d="M58 86 90 104 90 136 58 118Z" stroke="#6366f1" stroke-width="1"></path>
+      <path d="M90 104 122 86 122 118 90 136Z" stroke="#10b981" stroke-width="1"></path>
+      <path d="M42 63v28 M138 63v28 M90 90v28" stroke="#64748b" stroke-width="0.9"></path>
+    </g>
+  </svg>
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <strong>{copy.ui.brand}</strong>
+      <a class="footer-brand-lockup" href={home}>
+        <img class="brand-mark" src="/favicon.svg" alt="" width="32" height="32" />
+        <strong>{copy.ui.brand}</strong>
+      </a>
       <p>{copy.ui.footerBlurb}</p>
     </div>
     <div>
