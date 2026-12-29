@@ -52,7 +52,7 @@ const currentLang = langs.find((item) => item.locale === locale) ?? langs[0];
         </li>
         <li><a href={calculatorHref}>{copy.ui.nav.calculator}</a></li>
         <li class="menu-submit">
-          <a href={localizedPath(locale, "/submit")}>{copy.ui.nav.submit}</a>
+          <a href={localizedPath(locale, "/submit")} data-track-nav="submit">{copy.ui.nav.submit}</a>
         </li>
       </ul>
     </nav>
@@ -90,7 +90,7 @@ const currentLang = langs.find((item) => item.locale === locale) ?? langs[0];
           ))}
         </nav>
       </div>
-      <a class="btn btn-secondary submit-btn" href={localizedPath(locale, "/submit")}>{copy.ui.nav.submit}</a>
+      <a class="btn btn-secondary submit-btn" href={localizedPath(locale, "/submit")} data-track-nav="submit">{copy.ui.nav.submit}</a>
     </div>
   </div>
 </header>

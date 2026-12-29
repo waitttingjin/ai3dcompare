@@ -11,6 +11,7 @@ import {
   type Locale,
   type PagePath,
 } from "../lib/locale";
+import { CLOUDFLARE_BEACON_TOKEN, GA4_MEASUREMENT_ID } from "../config/analytics";
 import "../styles/global.css";
 
 interface Props {
@@ -53,6 +54,19 @@ const alternates = [
     <meta property="og:locale" content={ogLocale[locale]} />
     <meta property="og:image" content="https://ai3dcompare.com/images/hero-cover.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    {GA4_MEASUREMENT_ID ? (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`}></script>
+        <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config",${JSON.stringify(GA4_MEASUREMENT_ID)});`} />
+      </>
+    ) : null}
+    {CLOUDFLARE_BEACON_TOKEN ? (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: CLOUDFLARE_BEACON_TOKEN })}
+      ></script>
+    ) : null}
     <script is:inline>
       (function () {
         try {
@@ -68,7 +82,7 @@ const alternates = [
       })();
     </script>
   </head>
-  <body>
+  <body data-locale={locale} data-page-path={canonicalPath}>
     <a class="skip-link" href="#content">{copy.ui.nav.skip}</a>
     <Header locale={locale} path={path} />
     <main id="content" tabindex="-1">
@@ -116,6 +130,95 @@ const alternates = [
             localStorage.setItem("ai3d_lang_pref", link.getAttribute("data-lang-pref") || "en");
           } catch (error) {}
         });
+      })();
+    </script>
+    <script is:inline>
+      (function () {
+        function track(name, params) {
+          if (typeof window.gtag !== "function") return;
+          window.gtag("event", name, params);
+        }
+
+        function pagePath() {
+          return document.body.getAttribute("data-page-path") || location.pathname;
+        }
+
+        function locale() {
+          return document.body.getAttribute("data-locale") || "en";
+        }
+
+        function placementFor(link) {
+          var tagged = link.closest("[data-placement]");
+          if (tagged && tagged.getAttribute("data-placement")) return tagged.getAttribute("data-placement");
+          var region = link.closest("section[id], .hero, .site-header, .site-footer, .cta-row, article, .tool-card, .guide-card");
+          if (!region) return "page";
+          return region.id || (region.className && String(region.className).split(" ")[0]) || "page";
+        }
+
+        function toolFor(link) {
+          var tagged = link.getAttribute("data-affiliate-tool");
+          if (tagged) return tagged;
+          var href = link.getAttribute("href") || "";
+          if (href.indexOf("meshy.ai") !== -1) return "meshy";
+          if (href.indexOf("tripo3d.ai") !== -1) return "tripo";
+          return "unknown";
+        }
+
+        document.addEventListener("click", function (event) {
+          var target = event.target;
+          if (!target || !target.closest) return;
+
+          var affiliate = target.closest('a[rel*="sponsored"], a[data-affiliate-tool]');
+          if (affiliate) {
+            track("affiliate_click", {
+              tool: toolFor(affiliate),
+              placement: placementFor(affiliate),
+              locale: locale(),
+              page_path: pagePath(),
+            });
+          }
+
+          var navLink = target.closest("a[data-track-nav]");
+          if (navLink) {
+            track("submit_tool_click", {
+              target: navLink.getAttribute("data-track-nav") || "submit",
+              locale: locale(),
+              page_path: pagePath(),
+            });
+          }
+
+          var langLink = target.closest("#lang-menu a[data-lang-pref]");
+          if (langLink) {
+            track("language_switch", {
+              from_locale: locale(),
+              to_locale: langLink.getAttribute("data-lang-pref") || "en",
+            });
+          }
+        });
+
+        var calculator = document.getElementById("cost-calculator");
+        if (calculator) {
+          var timer = 0;
+          function emitCalculator() {
+            var modelsInput = document.getElementById("models");
+            var models = modelsInput ? Number(modelsInput.value) || 0 : 0;
+            track("calculator_interact", {
+              models_per_month: models,
+              locale: locale(),
+              page_path: pagePath(),
+            });
+          }
+          function scheduleCalculator() {
+            window.clearTimeout(timer);
+            timer = window.setTimeout(emitCalculator, 600);
+          }
+          calculator.addEventListener("input", scheduleCalculator);
+          calculator.addEventListener("change", scheduleCalculator);
+          calculator.addEventListener("click", function (event) {
+            var button = event.target && event.target.closest ? event.target.closest("[data-preset]") : null;
+            if (button) scheduleCalculator();
+          });
+        }
       })();
     </script>
   </body>
