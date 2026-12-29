@@ -6,6 +6,7 @@ import AffiliateCta from "../components/AffiliateCta.astro";
 import { getCopy } from "../i18n";
 import { localizedPath, type Locale } from "../lib/locale";
 import { formatCredits, formatUsd, pricing } from "../lib/pricing";
+import { activeSponsors } from "../config/sponsors";
 
 interface Props {
   locale: Locale;
@@ -15,6 +16,7 @@ const { locale } = Astro.props;
 const copy = getCopy(locale);
 const meshy = pricing.meshy;
 const tripo = pricing.tripo;
+const sponsors = activeSponsors();
 const t = {
   en: {
     badge: "Updated Dec 29, 2026 · Verified Credit & API Rates",
@@ -213,7 +215,7 @@ const t = {
         {t.meshyBullets.map((item) => <li>{item}</li>)}
       </ul>
       <div class="card-actions">
-        <AffiliateCta vendor="meshy" label={copy.ui.visitMeshy} />
+        <AffiliateCta vendor="meshy" label={copy.ui.tryMeshy} />
         <a class="text-link" href={localizedPath(locale, "/meshy-ai-pricing")}>{copy.ui.pricingBreakdown}</a>
       </div>
     </article>
@@ -237,7 +239,53 @@ const t = {
         {t.tripoBullets.map((item) => <li>{item}</li>)}
       </ul>
       <div class="card-actions">
-        <AffiliateCta vendor="tripo" label={copy.ui.visitTripo} />
+        <AffiliateCta vendor="tripo" label={copy.ui.tryTripo} />
+        <a class="text-link" href={localizedPath(locale, "/tripo-ai-pricing")}>{copy.ui.pricingBreakdown}</a>
+      </div>
+    </article>
+    {sponsors.map((sponsor) => (
+      <article class="tool-card sponsored-card" data-tags={sponsor.tags.join(" ")}>
+        <div class="tool-top">
+          <div>
+            <div class="tool-icon">{sponsor.name.slice(0, 1)}</div>
+            <h3>{sponsor.name}</h3>
+            <p class="note">{sponsor.startingPrice}</p>
+          </div>
+          <Pill tone="amber">{copy.ui.sponsored}</Pill>
+        </div>
+        <p class="tool-price">{sponsor.costLine}</p>
+        <ul>
+          {sponsor.highlights[locale].map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="card-actions">
+          <a class="btn" href={sponsor.href} rel="sponsored noopener" target="_blank">
+            {sponsor.name} ↗
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="section" id="pricing" aria-labelledby="pricing-heading">
+  <p class="section-kicker">{copy.ui.nav.pricing}</p>
+  <h2 id="pricing-heading">{locale === "zh" ? "入门定价" : locale === "ja" ? "入口プランの料金" : "Starting prices"}</h2>
+  <div class="split-cards">
+    <article class="guide-card">
+      <h3>Meshy Pro</h3>
+      <p class="tool-price">{formatUsd(meshy.paidPlans[0].priceMonthlyUsd, locale)}{locale === "en" ? "/mo" : "/月"}</p>
+      <p>{formatCredits(meshy.paidPlans[0].creditsPerMonth, locale)} {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"}</p>
+      <div class="card-actions">
+        <AffiliateCta vendor="meshy" label={copy.ui.tryMeshy} />
+        <a class="text-link" href={localizedPath(locale, "/meshy-ai-pricing")}>{copy.ui.pricingBreakdown}</a>
+      </div>
+    </article>
+    <article class="guide-card">
+      <h3>Tripo Pro</h3>
+      <p class="tool-price">{formatUsd(tripo.plans[1].priceMonthlyUsd, locale)}{locale === "en" ? "/mo" : "/月"}</p>
+      <p>{formatCredits(tripo.plans[1].creditsPerMonth, locale)} {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"}</p>
+      <div class="card-actions">
+        <AffiliateCta vendor="tripo" label={copy.ui.tryTripo} />
         <a class="text-link" href={localizedPath(locale, "/tripo-ai-pricing")}>{copy.ui.pricingBreakdown}</a>
       </div>
     </article>
@@ -294,6 +342,7 @@ const t = {
       </tbody>
     </table>
   </div>
+  <p class="note disclosure-line">{copy.ui.affiliateNote}</p>
 </section>
 
 <section class="section accordion" aria-labelledby="faq-heading">

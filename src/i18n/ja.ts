@@ -9,8 +9,11 @@ export const ja: SiteCopy = {
       tools: "ツール",
       meshy: "Meshyの料金",
       tripo: "Tripoの料金",
-      compare: "Meshy vs Tripo",
+      compare: "比較",
+      pricing: "料金",
       calculator: "計算機",
+      submit: "ツールを掲載申請",
+      advertise: "広告 / スポンサー",
       about: "このサイトについて",
       contact: "お問い合わせ",
       privacy: "プライバシー",
@@ -61,8 +64,8 @@ export const ja: SiteCopy = {
       bestFit: "この条件でのおすすめ",
       bestMeshy: "この条件ではMeshy 7.5のWebクレジットが有利です。リギングするなら差が開きます。",
       bestTripo: "この条件では、テクスチャ付きの量産ならTripo H3.5のStudioクレジットが有利です。",
-      visitMeshy: "Meshyを見る →",
-      visitTripo: "Tripo AIを見る →",
+      visitMeshy: "Meshyを無料で試す ↗",
+      visitTripo: "Tripo AIを試す ↗",
     },
     pipeline: {
       heading: "どの工程でクレジットが減るか",
@@ -132,6 +135,9 @@ export const ja: SiteCopy = {
     checkTripo: "Tripo AIを見る",
     visitMeshy: "Meshyを見る →",
     visitTripo: "Tripo AIを見る →",
+    tryMeshy: "Meshyを無料で試す ↗",
+    tryTripo: "Tripo AIを試す ↗",
+    sponsored: "スポンサー",
     pricingBreakdown: "料金の詳細",
     compareCta: "もう一方と比較する",
     openCalculator: "計算機を開く",
@@ -176,6 +182,16 @@ export const ja: SiteCopy = {
       title: "アフィリエイト開示",
       description:
         "AI 3D CompareはMeshy AIとTripo AIのアフィリエイト報酬を得る場合があります。料金表は確認済み価格に基づき、報酬率では変えません。",
+    },
+    "/submit": {
+      title: "AI 3Dツールの掲載申請",
+      description:
+        "公開料金と書き出し仕様を確認できるAI 3D生成ツールをディレクトリ審査に申請できます。通常掲載は無料です。",
+    },
+    "/advertise": {
+      title: "広告とスポンサー掲載",
+      description:
+        "スポンサー表記つきカード、注目枠、ニュースレター枠でAI 3D Compareに掲載できます。広告は順位や計算機の計算を変えません。",
     },
   },
 };

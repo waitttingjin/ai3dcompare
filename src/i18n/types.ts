@@ -6,7 +6,10 @@ export interface NavCopy {
   meshy: string;
   tripo: string;
   compare: string;
+  pricing: string;
   calculator: string;
+  submit: string;
+  advertise: string;
   about: string;
   contact: string;
   privacy: string;
@@ -112,6 +115,9 @@ export interface UiCopy {
   checkTripo: string;
   visitMeshy: string;
   visitTripo: string;
+  tryMeshy: string;
+  tryTripo: string;
+  sponsored: string;
   pricingBreakdown: string;
   compareCta: string;
   openCalculator: string;

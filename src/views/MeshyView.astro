@@ -168,9 +168,30 @@ const t = {
 />
 <Callout icon="✅"><p>{copy.ui.calloutTakeaway}</p></Callout>
 <Callout icon="⚠️" tone="warn"><p>{copy.ui.calloutWarning}</p></Callout>
+<div class="cta-row">
+  <AffiliateCta vendor="meshy" label={copy.ui.tryMeshy} />
+  <a class="btn btn-secondary" href={localizedPath(locale, "/meshy-vs-tripo")}>{copy.ui.compareCta}</a>
+</div>
+<p class="note disclosure-line">{copy.ui.affiliateNote}</p>
 
 <section class="section" id="plans" aria-labelledby="plans-heading">
   <h2 id="plans-heading">{t.plans}</h2>
+  <div class="plan-grid">
+    <article class="guide-card">
+      <h3>Free</h3>
+      <p class="tool-price">{formatUsd(meshy.free.priceMonthlyUsd, locale)}</p>
+      <p>{formatCredits(meshy.free.creditsPerMonth, locale)} {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"}</p>
+      <AffiliateCta vendor="meshy" label={copy.ui.tryMeshy} />
+    </article>
+    {meshy.paidPlans.map((plan) => (
+      <article class="guide-card">
+        <h3>{plan.name}</h3>
+        <p class="tool-price">{formatUsd(plan.priceMonthlyUsd, locale)}{locale === "en" ? "/mo" : "/月"}</p>
+        <p>{formatCredits(plan.creditsPerMonth, locale)} {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"}</p>
+        <AffiliateCta vendor="meshy" label={copy.ui.tryMeshy} />
+      </article>
+    ))}
+  </div>
   <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="meshy-plans-caption">
     <table>
       <caption id="meshy-plans-caption">{t.caption}</caption>
@@ -263,6 +284,6 @@ const t = {
 </section>
 
 <div class="cta-row">
-  <AffiliateCta vendor="meshy" label={copy.ui.openMeshy} />
+  <AffiliateCta vendor="meshy" label={copy.ui.tryMeshy} />
   <a class="btn btn-secondary" href={localizedPath(locale, "/meshy-vs-tripo")}>{copy.ui.compareCta}</a>
 </div>

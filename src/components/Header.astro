@@ -11,14 +11,9 @@ const { locale, path } = Astro.props;
 const copy = getCopy(locale);
 const home = localizedPath(locale, "/");
 const toolsHref = path === "/" ? "#directory" : `${home}#directory`;
+const pricingHref = path === "/" ? "#pricing" : `${home}#pricing`;
 const calculatorHref = path === "/" ? "#calculator" : `${home}#calculator`;
-const links = [
-  { href: toolsHref, label: copy.ui.nav.tools, current: false },
-  { href: localizedPath(locale, "/meshy-vs-tripo"), label: copy.ui.nav.compare, current: path === "/meshy-vs-tripo" },
-  { href: localizedPath(locale, "/meshy-ai-pricing"), label: copy.ui.nav.meshy, current: path === "/meshy-ai-pricing" },
-  { href: localizedPath(locale, "/tripo-ai-pricing"), label: copy.ui.nav.tripo, current: path === "/tripo-ai-pricing" },
-  { href: calculatorHref, label: copy.ui.nav.calculator, current: false },
-];
+const pricingOpen = path === "/meshy-ai-pricing" || path === "/tripo-ai-pricing";
 const langs = [
   { locale: "en" as const, label: "EN" },
   { locale: "ja" as const, label: "日本語" },
@@ -42,11 +37,22 @@ const langs = [
         {copy.ui.nav.menu}
       </button>
       <ul id="site-menu" class="site-menu" popover="auto">
-        {links.map((link) => (
-          <li>
-            <a href={link.href} aria-current={link.current ? "page" : undefined}>{link.label}</a>
-          </li>
-        ))}
+        <li><a href={toolsHref}>{copy.ui.nav.tools}</a></li>
+        <li>
+          <a
+            href={localizedPath(locale, "/meshy-vs-tripo")}
+            aria-current={path === "/meshy-vs-tripo" ? "page" : undefined}
+          >
+            {copy.ui.nav.compare}
+          </a>
+        </li>
+        <li>
+          <a href={pricingHref} aria-current={pricingOpen ? "page" : undefined}>{copy.ui.nav.pricing}</a>
+        </li>
+        <li><a href={calculatorHref}>{copy.ui.nav.calculator}</a></li>
+        <li class="menu-submit">
+          <a href={localizedPath(locale, "/submit")}>{copy.ui.nav.submit}</a>
+        </li>
       </ul>
     </nav>
     <div class="header-tools">
@@ -61,6 +67,7 @@ const langs = [
           </a>
         ))}
       </nav>
+      <a class="btn btn-secondary submit-btn" href={localizedPath(locale, "/submit")}>{copy.ui.nav.submit}</a>
     </div>
   </div>
 </header>

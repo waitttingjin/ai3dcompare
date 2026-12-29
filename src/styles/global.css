@@ -121,6 +121,7 @@ a:hover {
 
 .section,
 #directory,
+#pricing,
 #calculator,
 #pipeline,
 #compare-heading,
@@ -270,6 +271,65 @@ a:hover {
     color: var(--ink);
     background: transparent;
   }
+
+  .menu-submit {
+    display: none;
+  }
+
+  .pricing-menu {
+    position: relative;
+  }
+
+  .pricing-menu summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.4rem 0.65rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .pricing-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .pricing-menu[open] summary,
+  .pricing-menu summary[aria-current="page"] {
+    color: var(--ink);
+  }
+
+  .pricing-panel {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    z-index: 40;
+    min-width: 12rem;
+    padding: 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background: #fff;
+    box-shadow: var(--shadow-hover);
+  }
+
+  .pricing-panel a {
+    display: block;
+  }
+}
+
+.submit-btn {
+  min-height: 2.35rem;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.82rem;
+  box-shadow: none;
+}
+
+.pricing-menu summary {
+  font-weight: 650;
+}
+
+@media (max-width: 67.99rem) {
+  .btn.submit-btn {
+    display: none;
+  }
 }
 
 @media (max-width: 67.99rem) {
@@ -281,7 +341,6 @@ a:hover {
 
   .brand {
     font-size: 0.88rem;
-    min-width: 0;
   }
 
   .header-nav,
@@ -1187,4 +1246,46 @@ input[type="range"]::-moz-range-thumb {
   margin-bottom: 0.35rem;
   font-size: 0.88rem;
   font-weight: 700;
+}
+
+.plan-grid,
+.split-cards {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .plan-grid,
+  .split-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 72rem) {
+  .plan-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.plan-grid .guide-card,
+.split-cards .glass-card {
+  padding: 1.15rem 1.2rem;
+}
+
+.check-list {
+  margin: 0.6rem 0 1rem;
+  padding-left: 1.2rem;
+}
+
+.check-list li + li {
+  margin-top: 0.4rem;
+}
+
+.disclosure-line {
+  margin-top: 0.8rem;
+}
+
+.sponsored-card {
+  border-color: rgba(217, 119, 6, 0.22);
 }

@@ -1,0 +1,99 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import Callout from "../components/Callout.astro";
+import Pill from "../components/Pill.astro";
+import type { Locale } from "../lib/locale";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = {
+  en: {
+    title: "Advertise & Sponsor",
+    lede: "Three labeled sponsorship formats. No traffic numbers are published here.",
+    crumb: "Advertise / Sponsor",
+    formats: [
+      {
+        title: "Native Sponsored directory card",
+        body: "A homepage directory card marked Sponsored, using the same tactile layout as editorial listings.",
+      },
+      {
+        title: "Featured category / comparison slot",
+        body: "A Featured slot on comparison or category pages for AI 3D tools, printers, Blender add-ons, or game-asset platforms.",
+      },
+      {
+        title: "Newsletter or banner sponsorship",
+        body: "Exclusive newsletter or banner placement for the same adjacent categories.",
+      },
+    ],
+    rules: "Sponsorships are labeled Sponsored. They never alter editorial rankings or cost-calculator math.",
+    price: "Inquire for weekly/monthly availability",
+    mail: "Ask about sponsorship",
+  },
+  ja: {
+    title: "広告とスポンサー掲載",
+    lede: "表示つきの掲載枠は3種類です。ここではアクセス数を出しません。",
+    crumb: "広告 / スポンサー",
+    formats: [
+      {
+        title: "ディレクトリのスポンサードカード",
+        body: "ホームページのディレクトリに、編集掲載と同じカードデザインでSponsored表示を付けます。",
+      },
+      {
+        title: "比較・カテゴリの注目枠",
+        body: "比較ページやカテゴリに、AI 3Dツール、3Dプリンター、Blenderアドオン、ゲームアセット向けの注目枠を置けます。",
+      },
+      {
+        title: "ニュースレター / バナー",
+        body: "同じ隣接カテゴリ向けの独占ニュースレター、またはバナー枠です。",
+      },
+    ],
+    rules: "スポンサー掲載にはSponsored表示を付けます。編集上の順位や計算機の計算は変えません。",
+    price: "週次・月次の空き状況はお問い合わせください",
+    mail: "スポンサーについて問い合わせる",
+  },
+  zh: {
+    title: "广告与赞助",
+    lede: "三种带标记的赞助形式。这里不公布流量数字。",
+    crumb: "广告 / 赞助",
+    formats: [
+      {
+        title: "目录里的赞助卡片",
+        body: "首页目录使用和编辑收录相同的卡片，并标明 Sponsored。",
+      },
+      {
+        title: "对比页 / 分类精选位",
+        body: "可在对比或分类页放精选位，面向 AI 3D 工具、3D 打印机、Blender 插件或游戏资产平台。",
+      },
+      {
+        title: "邮件或横幅赞助",
+        body: "面向同一批相邻品类的独家邮件或横幅位置。",
+      },
+    ],
+    rules: "赞助内容会标明 Sponsored。不会改编辑排名，也不会改成本计算器的算法。",
+    price: "周更 / 月更档期请询价",
+    mail: "咨询赞助档期",
+  },
+}[locale];
+---
+<PageHeader locale={locale} path="/advertise" title={t.title} lede={t.lede} crumbs={[{ label: t.crumb }]} />
+<div class="guide-grid">
+  {t.formats.map((item) => (
+    <article class="guide-card">
+      <Pill tone="amber">{locale === "zh" ? "赞助" : locale === "ja" ? "スポンサー" : "Sponsored"}</Pill>
+      <h2>{item.title}</h2>
+      <p>{item.body}</p>
+    </article>
+  ))}
+</div>
+<section class="section">
+  <Callout>
+    <p>{t.rules}</p>
+  </Callout>
+  <p class="tool-price">{t.price}</p>
+  <div class="cta-row">
+    <a class="btn" href="mailto:hello@ai3dcompare.com?subject=AI%203D%20Compare%20sponsorship">{t.mail}</a>
+  </div>
+</section>

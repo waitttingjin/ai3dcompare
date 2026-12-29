@@ -9,8 +9,11 @@ export const en: SiteCopy = {
       tools: "Tools",
       meshy: "Meshy Pricing",
       tripo: "Tripo Pricing",
-      compare: "Meshy vs Tripo",
+      compare: "Compare",
+      pricing: "Pricing",
       calculator: "Calculator",
+      submit: "Submit a Tool",
+      advertise: "Advertise / Sponsor",
       about: "About",
       contact: "Contact",
       privacy: "Privacy",
@@ -61,8 +64,8 @@ export const en: SiteCopy = {
       bestFit: "Best fit for this workload",
       bestMeshy: "Meshy 7.5 wins this run on web credits, especially if you rig.",
       bestTripo: "Tripo H3.5 wins this run on Studio credits for textured volume.",
-      visitMeshy: "Visit Meshy →",
-      visitTripo: "Visit Tripo AI →",
+      visitMeshy: "Try Meshy Free ↗",
+      visitTripo: "Try Tripo AI ↗",
     },
     pipeline: {
       heading: "Where credits get charged",
@@ -132,6 +135,9 @@ export const en: SiteCopy = {
     checkTripo: "Check Tripo AI",
     visitMeshy: "Visit Meshy →",
     visitTripo: "Visit Tripo AI →",
+    tryMeshy: "Try Meshy Free ↗",
+    tryTripo: "Try Tripo AI ↗",
+    sponsored: "Sponsored",
     pricingBreakdown: "Full Pricing Breakdown",
     compareCta: "Compare with the other tool",
     openCalculator: "Open the calculator",
@@ -176,6 +182,16 @@ export const en: SiteCopy = {
       title: "Affiliate disclosure",
       description:
         "AI 3D Compare may earn commissions from Meshy AI and Tripo AI affiliate links. Cost tables stay based on verified pricing, not payout rates.",
+    },
+    "/submit": {
+      title: "Submit an AI 3D Tool",
+      description:
+        "Submit an AI 3D generator for directory review. Standard listings are free when public pricing and export specs can be verified.",
+    },
+    "/advertise": {
+      title: "Advertise and Sponsor",
+      description:
+        "Sponsor AI 3D Compare with a labeled Sponsored card, featured slot, or newsletter placement. Sponsorship never changes rankings or calculator math.",
     },
   },
 };

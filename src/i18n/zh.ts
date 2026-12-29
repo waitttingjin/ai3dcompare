@@ -9,8 +9,11 @@ export const zh: SiteCopy = {
       tools: "工具",
       meshy: "Meshy 定价",
       tripo: "Tripo 定价",
-      compare: "Meshy vs Tripo",
+      compare: "对比",
+      pricing: "定价",
       calculator: "计算器",
+      submit: "提交工具",
+      advertise: "广告 / 赞助",
       about: "关于本站",
       contact: "联系我们",
       privacy: "隐私政策",
@@ -61,8 +64,8 @@ export const zh: SiteCopy = {
       bestFit: "当前用量更合适的选择",
       bestMeshy: "这组条件下 Meshy 7.5 网页积分更合适，尤其是要做绑定的时候。",
       bestTripo: "这组条件下，贴图量产更适合 Tripo H3.5 的 Studio 积分。",
-      visitMeshy: "访问 Meshy →",
-      visitTripo: "访问 Tripo AI →",
+      visitMeshy: "免费试用 Meshy ↗",
+      visitTripo: "试用 Tripo AI ↗",
     },
     pipeline: {
       heading: "积分扣在哪一步",
@@ -132,6 +135,9 @@ export const zh: SiteCopy = {
     checkTripo: "查看 Tripo AI",
     visitMeshy: "访问 Meshy →",
     visitTripo: "访问 Tripo AI →",
+    tryMeshy: "免费试用 Meshy ↗",
+    tryTripo: "试用 Tripo AI ↗",
+    sponsored: "赞助",
     pricingBreakdown: "完整定价拆解",
     compareCta: "和另一款对比",
     openCalculator: "打开计算器",
@@ -175,6 +181,14 @@ export const zh: SiteCopy = {
       title: "联盟披露",
       description:
         "AI 3D Compare 可能通过 Meshy AI 与 Tripo AI 联盟链接获得佣金。成本表只依据核验定价，不看佣金高低。",
+    },
+    "/submit": {
+      title: "提交 AI 3D 工具",
+      description: "提交可核验公开定价和导出规格的 AI 3D 生成器。标准收录免费审核。",
+    },
+    "/advertise": {
+      title: "广告与赞助",
+      description: "可用带赞助标记的卡片、精选位或邮件赞助出现在 AI 3D Compare。赞助不会改排名或计算器算法。",
     },
   },
 };
