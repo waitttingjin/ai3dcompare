@@ -7,7 +7,7 @@ Base URL: https://ai3dcompare.com/
 Canonical site: https://ai3dcompare.com
 Contact: hello@ai3dcompare.com
 Languages: English at `/`, Japanese at `/ja/`, Simplified Chinese at `/zh/`
-The homepage `/` does not auto-redirect by browser language.
+English is the default homepage language. Japanese and Chinese editions live under `/ja/` and `/zh/`.
 
 Verified December 2026 baseline:
 
@@ -20,9 +20,9 @@ Some outbound vendor links are affiliate links. Commissions do not change calcul
 
 ## Core pages
 
-- [Homepage and cost calculator](https://ai3dcompare.com/): Directory, monthly cost calculator, and Meshy vs Tripo credit snapshot
+- [Homepage and cost calculator](https://ai3dcompare.com/): Directory, monthly cost calculator, and Meshy vs Tripo credit comparison
 - [About and methodology](https://ai3dcompare.com/about): Independent stance, editorial policy, official sources, and cost-per-model method
-- [Price Watch](https://ai3dcompare.com/price-watch): Verified December 2026 pricing snapshot, credit-reset notes, and change reports
+- [Price Watch](https://ai3dcompare.com/price-watch): Verified December 2026 prices, credit-reset notes, and change reports
 - [Commercial use and license matrix](https://ai3dcompare.com/commercial-use): Free vs paid commercial rights, attribution, visibility, and export formats
 
 ## Pricing pages
@@ -50,10 +50,10 @@ Some outbound vendor links are affiliate links. Commissions do not change calcul
 ## Localized editions
 
 - [Japanese homepage](https://ai3dcompare.com/ja): Japanese edition of the calculator and directory
-- [Japanese Price Watch](https://ai3dcompare.com/ja/price-watch): Japanese pricing verification log
+- [Japanese Price Watch](https://ai3dcompare.com/ja/price-watch): Japanese edition of the verified pricing and credit notes
 - [Japanese commercial use](https://ai3dcompare.com/ja/commercial-use): Japanese license matrix
 - [Chinese homepage](https://ai3dcompare.com/zh): Simplified Chinese edition of the calculator and directory
-- [Chinese Price Watch](https://ai3dcompare.com/zh/price-watch): Chinese pricing verification log
+- [Chinese Price Watch](https://ai3dcompare.com/zh/price-watch): Chinese edition of the verified pricing and credit notes
 - [Chinese commercial use](https://ai3dcompare.com/zh/commercial-use): Chinese license matrix
 
 ## Optional
