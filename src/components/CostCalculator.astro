@@ -1,74 +1,96 @@
 ---
+import { getCopy } from "../i18n";
+import type { Locale } from "../lib/locale";
 import { pricing } from "../lib/pricing";
 
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale).ui.calculator;
 const defaults = pricing.calculator.defaults;
 ---
-<section class="panel" id="calculator" aria-labelledby="calculator-heading">
-  <h2 id="calculator-heading">AI 3D model cost calculator</h2>
-  <p class="note">
-    Estimates monthly Meshy 7.5 web-app credits, Tripo H3.5 Studio credits, and Tripo H3.5 API spend.
-    Meshy paid plans default to Ultra 2K, so the mesh starts at 25 credits before texture.
-  </p>
-  <div class="grid-2">
-    <form class="calc-form" id="cost-calculator" aria-labelledby="calculator-heading">
-      <div class="field">
-        <label for="models">Models per month</label>
-        <input
-          id="models"
-          name="models"
-          type="number"
-          min="1"
-          max="5000"
-          step="1"
-          value={defaults.modelsPerMonth}
-          required
-          inputmode="numeric"
-        />
-      </div>
-      <fieldset class="field">
-        <legend>Texture resolution</legend>
-        <div class="choice-row">
-          <label>
-            <input type="radio" name="texture" value="none" />
-            Mesh only
-          </label>
-          <label>
-            <input type="radio" name="texture" value="2k4k" checked={defaults.texture === "2k4k"} />
-            2K / 4K
-          </label>
-          <label>
-            <input type="radio" name="texture" value="8k" />
-            8K
+<section class="section" id="calculator" aria-labelledby="calculator-heading">
+  <div class="calc-widget">
+    <h2 id="calculator-heading">{copy.heading}</h2>
+    <p class="note">{copy.note}</p>
+    <div class="calc-grid">
+      <form class="calc-form" id="cost-calculator" aria-labelledby="calculator-heading" data-locale={locale}>
+        <div class="field">
+          <label for="models">{copy.models}</label>
+          <input
+            id="models"
+            name="models"
+            type="number"
+            min="1"
+            max="5000"
+            step="1"
+            value={defaults.modelsPerMonth}
+            required
+            inputmode="numeric"
+          />
+        </div>
+        <fieldset class="field">
+          <legend>{copy.texture}</legend>
+          <div class="choice-row">
+            <label>
+              <input type="radio" name="texture" value="none" />
+              {copy.meshOnly}
+            </label>
+            <label>
+              <input type="radio" name="texture" value="2k4k" checked={defaults.texture === "2k4k"} />
+              {copy.texture2k}
+            </label>
+            <label>
+              <input type="radio" name="texture" value="8k" />
+              {copy.texture8k}
+            </label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label class="check-label">
+            <input id="rigging" name="rigging" type="checkbox" checked={defaults.rigging} />
+            {copy.rigging}
           </label>
         </div>
-      </fieldset>
-      <div class="field">
-        <label>
-          <input id="rigging" name="rigging" type="checkbox" checked={defaults.rigging} />
-          Include rigging for each model
-        </label>
-      </div>
-      <button class="btn" type="submit">Calculate monthly cost</button>
-    </form>
-    <div class="results" id="calculator-results" aria-live="polite">
-      <div class="result">
-        <span>Meshy 7.5 web app</span>
-        <strong id="meshy-credits">—</strong>
-        <span class="note" id="meshy-note"></span>
-      </div>
-      <div class="result">
-        <span>Tripo H3.5 Studio</span>
-        <strong id="tripo-credits">—</strong>
-        <span class="note" id="tripo-note"></span>
-      </div>
-      <div class="result">
-        <span>Tripo H3.5 API</span>
-        <strong id="tripo-api">—</strong>
-        <span class="note" id="tripo-api-note"></span>
+        <button class="btn" type="submit">{copy.calculate}</button>
+      </form>
+      <div class="results" id="calculator-results" aria-live="polite">
+        <div class="result">
+          <span>{copy.meshy}</span>
+          <strong id="meshy-credits">—</strong>
+          <span class="note" id="meshy-note"></span>
+        </div>
+        <div class="result">
+          <span>{copy.tripo}</span>
+          <strong id="tripo-credits">—</strong>
+          <span class="note" id="tripo-note"></span>
+        </div>
+        <div class="result">
+          <span>{copy.api}</span>
+          <strong id="tripo-api">—</strong>
+          <span class="note" id="tripo-api-note"></span>
+        </div>
+        <div>
+          <p class="note">{copy.barLabel}</p>
+          <div class="bar-row">
+            <span class="bar-label">Meshy</span>
+            <span class="bar-track" aria-hidden="true"><span class="bar-fill meshy" id="meshy-bar"></span></span>
+            <span class="bar-value" id="meshy-bar-value">—</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Tripo</span>
+            <span class="bar-track" aria-hidden="true"><span class="bar-fill tripo" id="tripo-bar"></span></span>
+            <span class="bar-value" id="tripo-bar-value">—</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<script type="application/json" id="calculator-copy" set:html={JSON.stringify(copy)} />
 
 <script>
   import snapshot from "../../data/pricing-snapshot.json";
@@ -76,12 +98,20 @@ const defaults = pricing.calculator.defaults;
   const form = document.querySelector<HTMLFormElement>("#cost-calculator");
   const modelsInput = document.querySelector<HTMLInputElement>("#models");
   const riggingInput = document.querySelector<HTMLInputElement>("#rigging");
+  const copyNode = document.querySelector("#calculator-copy");
+  const copy = copyNode ? JSON.parse(copyNode.textContent || "{}") : {};
+  const locale = form?.dataset.locale === "ja" ? "ja-JP" : form?.dataset.locale === "zh" ? "zh-CN" : "en-US";
+
   const meshyCredits = document.querySelector("#meshy-credits");
   const meshyNote = document.querySelector("#meshy-note");
   const tripoCredits = document.querySelector("#tripo-credits");
   const tripoNote = document.querySelector("#tripo-note");
   const tripoApi = document.querySelector("#tripo-api");
   const tripoApiNote = document.querySelector("#tripo-api-note");
+  const meshyBar = document.querySelector<HTMLElement>("#meshy-bar");
+  const tripoBar = document.querySelector<HTMLElement>("#tripo-bar");
+  const meshyBarValue = document.querySelector("#meshy-bar-value");
+  const tripoBarValue = document.querySelector("#tripo-bar-value");
 
   function selectedTexture(): "none" | "2k4k" | "8k" {
     const checked = form?.querySelector<HTMLInputElement>('input[name="texture"]:checked');
@@ -90,14 +120,15 @@ const defaults = pricing.calculator.defaults;
   }
 
   function formatCredits(value: number) {
-    return `${new Intl.NumberFormat("en-US").format(value)} credits`;
+    return `${new Intl.NumberFormat(locale).format(value)} ${copy.creditsUnit ?? "credits"}`;
   }
 
   function formatUsd(value: number) {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-    }).format(value);
+    return new Intl.NumberFormat(locale, { style: "currency", currency: "USD" }).format(value);
+  }
+
+  function fill(template: string, per: string) {
+    return template.replace("{per}", per);
   }
 
   function calculate() {
@@ -115,19 +146,20 @@ const defaults = pricing.calculator.defaults;
     const tripoPerModel = tripo.h35Credits + (rigging ? tripo.riggingCredits : 0);
     const apiPerModel =
       texture === "none" ? api.untexturedUsd : texture === "8k" ? api.texture8kUsd : api.standardTextureUsd;
+    const meshyTotal = models * meshyPerModel;
+    const tripoTotal = models * tripoPerModel;
+    const max = Math.max(meshyTotal, tripoTotal, 1);
 
-    if (meshyCredits) meshyCredits.textContent = formatCredits(models * meshyPerModel);
-    if (meshyNote) {
-      meshyNote.textContent = `${meshyPerModel} credits per model. Web remesh, rigging, and basic animate stay at 0 credits.`;
-    }
-    if (tripoCredits) tripoCredits.textContent = formatCredits(models * tripoPerModel);
-    if (tripoNote) {
-      tripoNote.textContent = `${tripoPerModel} credits per model. H3.5 Preview is 30 credits; Studio rigging adds 20.`;
-    }
+    if (meshyCredits) meshyCredits.textContent = formatCredits(meshyTotal);
+    if (meshyNote) meshyNote.textContent = fill(copy.meshyNote ?? "", String(meshyPerModel));
+    if (tripoCredits) tripoCredits.textContent = formatCredits(tripoTotal);
+    if (tripoNote) tripoNote.textContent = fill(copy.tripoNote ?? "", String(tripoPerModel));
     if (tripoApi) tripoApi.textContent = formatUsd(models * apiPerModel);
-    if (tripoApiNote) {
-      tripoApiNote.textContent = `${formatUsd(apiPerModel)} per H3.5 Text or Image-to-3D task. Studio credits and API dollars are separate meters.`;
-    }
+    if (tripoApiNote) tripoApiNote.textContent = fill(copy.apiNote ?? "", formatUsd(apiPerModel));
+    if (meshyBar) meshyBar.style.width = `${(meshyTotal / max) * 100}%`;
+    if (tripoBar) tripoBar.style.width = `${(tripoTotal / max) * 100}%`;
+    if (meshyBarValue) meshyBarValue.textContent = formatCredits(meshyTotal);
+    if (tripoBarValue) tripoBarValue.textContent = formatCredits(tripoTotal);
   }
 
   form?.addEventListener("submit", (event) => {

@@ -1,0 +1,61 @@
+---
+import { getCopy } from "../i18n";
+import type { Locale } from "../lib/locale";
+import { pricing } from "../lib/pricing";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale).ui.charts;
+const rows = [
+  {
+    label: copy.mesh,
+    meshy: pricing.meshy.webCreditCosts.paidDefaultUltra2kMesh,
+    tripo: pricing.tripo.studioCreditCosts.h35Preview,
+  },
+  {
+    label: copy.texture,
+    meshy: pricing.meshy.webCreditCosts.texture2kOr4k,
+    tripo: 0,
+    tripoNote: locale === "ja" ? "Studioは工程による" : locale === "zh" ? "Studio 视工序而定" : "Studio varies",
+  },
+  {
+    label: copy.rigging,
+    meshy: pricing.meshy.webCreditCosts.webRigging,
+    tripo: pricing.tripo.studioCreditCosts.rigging,
+  },
+  {
+    label: copy.remesh,
+    meshy: pricing.meshy.webCreditCosts.webRemesh,
+    tripo: pricing.tripo.studioCreditCosts.smartUv,
+  },
+];
+const max = Math.max(...rows.flatMap((row) => [row.meshy, row.tripo]), 1);
+---
+<section class="section" aria-labelledby="task-heading">
+  <div class="chart-card">
+    <h2 id="task-heading">{copy.taskHeading}</h2>
+    <p class="note">{copy.taskIntro}</p>
+    {rows.map((row) => (
+      <div class="volume-group">
+        <h3>{row.label}</h3>
+        <div class="bar-row">
+          <span class="bar-label">{copy.meshy}</span>
+          <span class="bar-track" aria-hidden="true">
+            <span class="bar-fill meshy" style={`width:${(row.meshy / max) * 100}%`}></span>
+          </span>
+          <span class="bar-value">{row.meshy}</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">{copy.tripo}</span>
+          <span class="bar-track" aria-hidden="true">
+            <span class="bar-fill tripo" style={`width:${(row.tripo / max) * 100}%`}></span>
+          </span>
+          <span class="bar-value">{row.tripoNote ?? row.tripo}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

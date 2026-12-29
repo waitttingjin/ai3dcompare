@@ -1,31 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { pricing } from "../lib/pricing";
+import AffiliateView from "../views/AffiliateView.astro";
 ---
-<BaseLayout
-  title="Affiliate disclosure"
-  description="AI 3D Compare may earn commissions from Meshy AI and Tripo AI affiliate links. Cost tables stay based on verified pricing, not payout rates."
-  path="/affiliate-disclosure"
->
-  <article class="prose">
-    <h1>Affiliate disclosure</h1>
-    <p>
-      Some buttons on this site are affiliate links. If you click through and later subscribe or buy credits,
-      AI 3D Compare may earn a commission at no extra cost to you.
-    </p>
-    <h2>Current programs</h2>
-    <ul>
-      <li>Tripo AI via Impact: {pricing.tripo.affiliate.commission}.</li>
-      <li>Meshy AI: {pricing.meshy.affiliate.commission}. {pricing.meshy.affiliate.payoutNote}</li>
-    </ul>
-    <h2>How recommendations work</h2>
-    <p>
-      Guides rank tools by verified credits, plan limits, and workflow cost.
-      A higher commission does not buy a better verdict.
-      Tracking links live in one config file so destinations can be updated without rewriting page copy.
-    </p>
-    <p>
-      Questions: <a href="mailto:hello@ai3dcompare.com">hello@ai3dcompare.com</a>.
-    </p>
-  </article>
+<BaseLayout locale="en" path="/affiliate-disclosure">
+  <AffiliateView locale="en" />
 </BaseLayout>

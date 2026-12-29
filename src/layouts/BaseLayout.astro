@@ -1,43 +1,69 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import CoverBanner from "../components/CoverBanner.astro";
+import { getCopy } from "../i18n";
+import {
+  absoluteUrl,
+  htmlLang,
+  hreflang,
+  localizedPath,
+  ogLocale,
+  type Locale,
+  type PagePath,
+} from "../lib/locale";
 import "../styles/global.css";
 
 interface Props {
-  title: string;
-  description: string;
-  path: string;
+  locale: Locale;
+  path: PagePath;
+  cover?: boolean;
 }
 
-const { title, description, path } = Astro.props;
-const canonical = new URL(path === "/" ? "/" : path, "https://ai3dcompare.com").href;
-const fullTitle = title.includes("AI 3D Compare") ? title : `${title} | AI 3D Compare`;
+const { locale, path, cover = false } = Astro.props;
+const copy = getCopy(locale);
+const meta = copy.meta[path];
+const canonicalPath = localizedPath(locale, path);
+const canonical = absoluteUrl(canonicalPath);
+const fullTitle = meta.title.includes("AI 3D Compare") ? meta.title : `${meta.title} | AI 3D Compare`;
+const alternates = [
+  { lang: hreflang.en, href: absoluteUrl(localizedPath("en", path)) },
+  { lang: hreflang.ja, href: absoluteUrl(localizedPath("ja", path)) },
+  { lang: hreflang.zh, href: absoluteUrl(localizedPath("zh", path)) },
+  { lang: "x-default", href: absoluteUrl(localizedPath("en", path)) },
+];
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang={htmlLang[locale]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="text-scale" content="scale" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={meta.description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((item) => (
+      <link rel="alternate" hreflang={item.lang} href={item.href} />
+    ))}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={meta.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    <meta property="og:image" content="https://ai3dcompare.com/images/hero-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <a class="skip-link" href="#content">Skip to main content</a>
-    <Header />
+    <a class="skip-link" href="#content">{copy.ui.nav.skip}</a>
+    <Header locale={locale} path={path} />
+    {cover && <CoverBanner locale={locale} />}
     <main id="content" tabindex="-1">
       <div class="wrap">
         <slot />
       </div>
     </main>
-    <Footer />
+    <Footer locale={locale} />
   </body>
 </html>

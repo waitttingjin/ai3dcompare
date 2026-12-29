@@ -1,0 +1,115 @@
+import type { Locale, PagePath } from "../lib/locale";
+
+export interface NavCopy {
+  home: string;
+  meshy: string;
+  tripo: string;
+  compare: string;
+  about: string;
+  contact: string;
+  privacy: string;
+  affiliate: string;
+  menu: string;
+  skip: string;
+  language: string;
+}
+
+export interface PropertyCopy {
+  lastVerified: string;
+  toolsCovered: string;
+  scope: string;
+  pricingModel: string;
+}
+
+export interface CalculatorCopy {
+  heading: string;
+  note: string;
+  models: string;
+  texture: string;
+  meshOnly: string;
+  texture2k: string;
+  texture8k: string;
+  rigging: string;
+  calculate: string;
+  meshy: string;
+  tripo: string;
+  api: string;
+  creditsUnit: string;
+  meshyNote: string;
+  tripoNote: string;
+  apiNote: string;
+  barLabel: string;
+}
+
+export interface PipelineCopy {
+  heading: string;
+  intro: string;
+  alt: string;
+  stages: { title: string; meshy: string; tripo: string }[];
+}
+
+export interface ChartCopy {
+  volumeHeading: string;
+  volumeIntro: string;
+  volumeCaption: string;
+  modelsLabel: string;
+  meshy: string;
+  tripo: string;
+  taskHeading: string;
+  taskIntro: string;
+  mesh: string;
+  texture: string;
+  rigging: string;
+  remesh: string;
+}
+
+export interface UiCopy {
+  locale: Locale;
+  brand: string;
+  nav: NavCopy;
+  properties: PropertyCopy;
+  toolsCoveredValue: string;
+  scopeValue: string;
+  pricingModelValue: string;
+  jump: { calculator: string; table: string; breakdown: string; verdict: string; pipeline: string };
+  calloutTakeaway: string;
+  calloutWarning: string;
+  calculator: CalculatorCopy;
+  pipeline: PipelineCopy;
+  charts: ChartCopy;
+  pills: {
+    commercial: string;
+    attribution: string;
+    nonCommercial: string;
+    apiYes: string;
+    apiNo: string;
+    freeTier: string;
+    noRollover: string;
+    extraNeverExpire: string;
+    zeroCredits: string;
+    bestForGames: string;
+    bestForFidelity: string;
+    bestForApi: string;
+  };
+  footerBlurb: string;
+  guides: string;
+  site: string;
+  affiliateNote: string;
+  openMeshy: string;
+  openTripo: string;
+  checkMeshy: string;
+  checkTripo: string;
+  compareCta: string;
+  openCalculator: string;
+  readVerdict: string;
+}
+
+export interface PageMeta {
+  title: string;
+  description: string;
+}
+
+export interface SiteCopy {
+  ui: UiCopy;
+  meta: Record<PagePath, PageMeta>;
+}

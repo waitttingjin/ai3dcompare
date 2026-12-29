@@ -1,0 +1,54 @@
+---
+import { getCopy } from "../i18n";
+import { localizedPath, type Locale, type PagePath } from "../lib/locale";
+import { pricing } from "../lib/pricing";
+
+interface Props {
+  locale: Locale;
+  path: PagePath;
+  icon: string;
+  title: string;
+  lede?: string;
+  cover?: boolean;
+  crumbs?: { href?: string; label: string }[];
+}
+
+const { locale, path, icon, title, lede, cover = false, crumbs = [] } = Astro.props;
+const copy = getCopy(locale);
+const homeLabel = copy.ui.brand;
+const trail = [
+  { href: localizedPath(locale, "/"), label: homeLabel },
+  ...crumbs,
+];
+---
+<header class:list={["page-header", { "no-cover": !cover }]}>
+  <nav class="note" aria-label="Breadcrumb">
+    {trail.map((item, index) => (
+      <>
+        {index > 0 && <span> / </span>}
+        {item.href ? <a href={item.href}>{item.label}</a> : <span>{item.label}</span>}
+      </>
+    ))}
+  </nav>
+  <div class="page-icon" aria-hidden="true">{icon}</div>
+  <h1>{title}</h1>
+  {lede && <p class="lede">{lede}</p>}
+  <dl class="props">
+    <div class="prop">
+      <dt>{copy.ui.properties.lastVerified}</dt>
+      <dd class="mono">{pricing.verifiedAtLabel}</dd>
+    </div>
+    <div class="prop">
+      <dt>{copy.ui.properties.toolsCovered}</dt>
+      <dd>{copy.ui.toolsCoveredValue}</dd>
+    </div>
+    <div class="prop">
+      <dt>{copy.ui.properties.scope}</dt>
+      <dd>{copy.ui.scopeValue}</dd>
+    </div>
+    <div class="prop">
+      <dt>{copy.ui.properties.pricingModel}</dt>
+      <dd>{copy.ui.pricingModelValue}</dd>
+    </div>
+  </dl>
+</header>

@@ -1,0 +1,38 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import Callout from "../components/Callout.astro";
+import type { Locale } from "../lib/locale";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = {
+  en: {
+    title: "Contact",
+    lede: "Corrections, partnership questions, and privacy requests.",
+    crumb: "Contact",
+    body: "Use that address for pricing corrections, broken calculator math, partnership questions, and privacy requests. Include the page URL and the vendor plan or credit table you want rechecked.",
+  },
+  ja: {
+    title: "お問い合わせ",
+    lede: "料金の訂正、提携、プライバシーの連絡先です。",
+    crumb: "お問い合わせ",
+    body: "料金の訂正、計算機の誤り、提携、プライバシーの依頼に使ってください。ページURLと、再確認してほしいプランやクレジット表を書いてください。",
+  },
+  zh: {
+    title: "联系我们",
+    lede: "定价更正、合作和隐私请求。",
+    crumb: "联系我们",
+    body: "定价更正、计算器算错、合作和隐私请求都发这个邮箱。请附上页面链接，以及需要复核的套餐或积分表。",
+  },
+}[locale];
+---
+<PageHeader locale={locale} path="/contact" icon="✉️" title={t.title} lede={t.lede} crumbs={[{ label: t.crumb }]} />
+<Callout icon="📬">
+  <p>
+    <a href="mailto:hello@ai3dcompare.com">hello@ai3dcompare.com</a>
+  </p>
+</Callout>
+<p>{t.body}</p>

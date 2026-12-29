@@ -1,6 +1,6 @@
 # AI 3D Compare
 
-English cost and comparison site for heavy-compute AI 3D generators, launching on [ai3dcompare.com](https://ai3dcompare.com).
+Cost and comparison site for heavy-compute AI 3D generators, launching on [ai3dcompare.com](https://ai3dcompare.com). The public site ships in English, Japanese (`/ja/`), and Simplified Chinese (`/zh/`).
 
 The first coverage is **Meshy AI** and **Tripo AI**. Pages and the homepage calculator read from one verified snapshot: [`data/pricing-snapshot.json`](data/pricing-snapshot.json) (`Last verified: Dec 29, 2026`).
 

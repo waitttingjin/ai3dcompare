@@ -1,0 +1,273 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import JumpNav from "../components/JumpNav.astro";
+import Callout from "../components/Callout.astro";
+import PipelineCard from "../components/PipelineCard.astro";
+import Pill from "../components/Pill.astro";
+import AffiliateCta from "../components/AffiliateCta.astro";
+import { getCopy } from "../i18n";
+import { localizedPath, type Locale } from "../lib/locale";
+import { formatCredits, formatUsd, pricing } from "../lib/pricing";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const tripo = pricing.tripo;
+const free = tripo.plans[0];
+const pro = tripo.plans[1];
+const max = tripo.plans[2];
+const team = tripo.plans[3];
+const studio = tripo.studioCreditCosts;
+const api = tripo.api;
+const t = {
+  en: {
+    title: "Tripo AI plans, credits, and API pricing",
+    lede: `Tripo Studio and the Tripo API are two meters. Studio spends monthly credits. The API is pay-as-you-go from ${formatUsd(api.payAsYouGoFromUsd, locale)}.`,
+    crumb: "Tripo pricing",
+    plans: "Studio plans",
+    caption: "Tripo AI Studio plans verified Dec 29, 2026",
+    plan: "Plan",
+    price: "Price",
+    credits: "Credits",
+    notes: "Notes",
+    freeNotes: "Public models, non-commercial, H2.5 export only, 1-day edit history",
+    studio: "Studio credit costs",
+    studioCaption: "Tripo Studio credit costs per task",
+    task: "Task",
+    stack: "A character pipeline is rarely just the H3.5 mesh. Smart UV, rigging, and segmentation stack on top of the 30-credit generation.",
+    apiTitle: "API pricing",
+    apiCaption: "Tripo API pay-as-you-go prices",
+    none: "No texture",
+    std: "Standard texture",
+    addons: [
+      `HD Texture: +${formatUsd(api.addons.hdTextureUsd, locale)}`,
+      `8K Ultra Texture: +${formatUsd(api.addons.ultra8kTextureUsd, locale)}`,
+      `HD Geometry: +${formatUsd(api.addons.hdGeometryUsdMin, locale)}–${formatUsd(api.addons.hdGeometryUsdMax, locale)}`,
+    ],
+    faq: "Studio vs API",
+    faq1: "Can I mix Studio credits and API dollars?",
+    faq1b: "No. Studio monthly credits and API pay-as-you-go dollars are separate meters. Price the path you will actually ship.",
+    faq2: "What does Free actually allow?",
+    faq2b: "200 credits, about 13 basic models, public models, non-commercial use, H2.5 export only, and 1-day edit history.",
+  },
+  ja: {
+    title: "Tripo AIのプラン、クレジット、API料金",
+    lede: `Tripo StudioとTripo APIは別メーターです。Studioは月額クレジット、APIは${formatUsd(api.payAsYouGoFromUsd, locale)}からの従量課金です。`,
+    crumb: "Tripoの料金",
+    plans: "Studioプラン",
+    caption: "2026年12月29日確認のTripo AI Studioプラン",
+    plan: "プラン",
+    price: "価格",
+    credits: "クレジット",
+    notes: "メモ",
+    freeNotes: "公開モデル、非商用、書き出しはH2.5のみ、編集履歴は1日",
+    studio: "Studioのクレジット消費",
+    studioCaption: "Tripo Studioのタスク別クレジット",
+    task: "タスク",
+    stack: "キャラ制作はH3.5メッシュだけでは終わりません。Smart UV、リギング、セグメンテーションが30クレジットの生成に積み上がります。",
+    apiTitle: "API料金",
+    apiCaption: "Tripo APIの従量課金",
+    none: "テクスチャなし",
+    std: "標準テクスチャ",
+    addons: [
+      `HD Texture：+${formatUsd(api.addons.hdTextureUsd, locale)}`,
+      `8K Ultra Texture：+${formatUsd(api.addons.ultra8kTextureUsd, locale)}`,
+      `HD Geometry：+${formatUsd(api.addons.hdGeometryUsdMin, locale)}–${formatUsd(api.addons.hdGeometryUsdMax, locale)}`,
+    ],
+    faq: "StudioとAPI",
+    faq1: "StudioクレジットとAPIドルは合算できますか？",
+    faq1b: "できません。Studioの月額クレジットとAPIの従量課金は別メーターです。実際に使う経路で計算してください。",
+    faq2: "Freeでできることは？",
+    faq2b: "200クレジット、基本モデル約13体、公開モデル、非商用、書き出しはH2.5のみ、編集履歴は1日です。",
+  },
+  zh: {
+    title: "Tripo AI 套餐、积分与 API 定价",
+    lede: `Tripo Studio 和 Tripo API 是两套账。Studio 花月度积分。API 按次计费，最低 ${formatUsd(api.payAsYouGoFromUsd, locale)}。`,
+    crumb: "Tripo 定价",
+    plans: "Studio 套餐",
+    caption: "2026 年 12 月 29 日核验的 Tripo AI Studio 套餐",
+    plan: "套餐",
+    price: "价格",
+    credits: "积分",
+    notes: "说明",
+    freeNotes: "模型公开、不可商用、只能导出 H2.5、编辑记录保留 1 天",
+    studio: "Studio 积分消耗",
+    studioCaption: "Tripo Studio 分任务积分",
+    task: "任务",
+    stack: "角色流程很少停在 H3.5 白模。Smart UV、骨骼绑定、分割会叠在 30 积分生成之上。",
+    apiTitle: "API 定价",
+    apiCaption: "Tripo API 按次计费",
+    none: "无贴图",
+    std: "标准贴图",
+    addons: [
+      `HD Texture：+${formatUsd(api.addons.hdTextureUsd, locale)}`,
+      `8K Ultra Texture：+${formatUsd(api.addons.ultra8kTextureUsd, locale)}`,
+      `HD Geometry：+${formatUsd(api.addons.hdGeometryUsdMin, locale)}–${formatUsd(api.addons.hdGeometryUsdMax, locale)}`,
+    ],
+    faq: "Studio 和 API",
+    faq1: "Studio 积分和 API 美元能混算吗？",
+    faq1b: "不能。Studio 月度积分和 API 按次计费是两套账。按你真正要走的路径计价。",
+    faq2: "免费档实际能做什么？",
+    faq2b: "200 积分，大约 13 个基础模型，模型公开，不可商用，只能导出 H2.5，编辑记录保留 1 天。",
+  },
+}[locale];
+---
+<PageHeader
+  locale={locale}
+  path="/tripo-ai-pricing"
+  icon="📐"
+  title={t.title}
+  lede={t.lede}
+  cover
+  crumbs={[{ label: t.crumb }]}
+/>
+<JumpNav
+  items={[
+    { href: "#plans", label: copy.ui.jump.table },
+    { href: "#pipeline", label: copy.ui.jump.pipeline },
+    { href: "#api", label: "API" },
+  ]}
+/>
+<Callout icon="💡">
+  <p>
+    {locale === "en" && "H3.5 Preview is 30 Studio credits. Rigging adds 20. API H3.5 with standard texture is $0.40 per task."}
+    {locale === "ja" && "H3.5 PreviewはStudio 30クレジット。リギングで+20。API H3.5の標準テクスチャ込みは1回$0.40です。"}
+    {locale === "zh" && "H3.5 Preview 是 Studio 30 积分。绑定再加 20。API H3.5 含标准贴图每次 $0.40。"}
+  </p>
+</Callout>
+
+<section class="section" id="plans" aria-labelledby="plans-heading">
+  <h2 id="plans-heading">{t.plans}</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tripo-plans-caption">
+    <table>
+      <caption id="tripo-plans-caption">{t.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.plan}</th>
+          <th scope="col">{t.price}</th>
+          <th scope="col">{t.credits}</th>
+          <th scope="col">{t.notes}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Free</th>
+          <td class="num">{formatUsd(free.priceMonthlyUsd, locale)}{locale === "en" ? "/mo" : "/月"}</td>
+          <td class="num">{formatCredits(free.creditsPerMonth, locale)} (~{free.approxBasicModels})</td>
+          <td>
+            <Pill tone="rose">{copy.ui.pills.nonCommercial}</Pill>
+            <div class="note">{t.freeNotes}</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Pro</th>
+          <td class="num">{formatUsd(pro.priceMonthlyUsd, locale)}{locale === "en" ? "/mo" : "/月"} ({formatUsd(pro.priceYearlyUsd, locale)}{locale === "en" ? "/yr" : "/年"})</td>
+          <td class="num">{formatCredits(pro.creditsPerMonth, locale)} (~{pro.approxBasicModels})</td>
+          <td>
+            <Pill tone="green">{copy.ui.pills.commercial}</Pill>
+            <span class="note"> · {pro.concurrentTasks} {locale === "ja" ? "同時タスク" : locale === "zh" ? "个并发任务" : "concurrent tasks"}</span>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Max</th>
+          <td class="num">{formatUsd(max.priceMonthlyUsd, locale)}{locale === "en" ? "/mo" : "/月"} ({formatUsd(max.priceYearlyUsd, locale)}{locale === "en" ? "/yr" : "/年"})</td>
+          <td class="num">{formatCredits(max.creditsPerMonth, locale)} (~{max.approxBasicModels})</td>
+          <td class="num">{max.concurrentTasks} {locale === "ja" ? "同時タスク" : locale === "zh" ? "个并发任务" : "concurrent tasks"}</td>
+        </tr>
+        <tr>
+          <th scope="row">Team</th>
+          <td class="num">
+            {locale === "en" && `${formatUsd(team.pricePerSeatMonthlyBilledAnnuallyUsd, locale)}/seat/mo billed annually; ${formatUsd(team.pricePerSeatMonthlyUsd, locale)}/seat/mo monthly`}
+            {locale === "ja" && `年払い ${formatUsd(team.pricePerSeatMonthlyBilledAnnuallyUsd, locale)}/席/月、月払い ${formatUsd(team.pricePerSeatMonthlyUsd, locale)}/席/月`}
+            {locale === "zh" && `年付 ${formatUsd(team.pricePerSeatMonthlyBilledAnnuallyUsd, locale)}/席/月；月付 ${formatUsd(team.pricePerSeatMonthlyUsd, locale)}/席/月`}
+          </td>
+          <td class="num">{formatCredits(team.creditsPerSeat, locale)} / seat</td>
+          <td><Pill tone="green">{copy.ui.pills.commercial}</Pill></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="studio-heading">
+  <h2 id="studio-heading">{t.studio}</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tripo-credits-caption">
+    <table>
+      <caption id="tripo-credits-caption">{t.studioCaption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.task}</th>
+          <th scope="col">{t.credits}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">H3.1 / H3.0 / H2.5</th><td class="num">{studio.h31h30h25}</td></tr>
+        <tr><th scope="row">H3.5 Preview</th><td class="num">{studio.h35Preview}</td></tr>
+        <tr><th scope="row">Smart Mesh P2.0</th><td class="num">{studio.smartMeshP20}</td></tr>
+        <tr><th scope="row">Smart UV</th><td class="num">{studio.smartUv}</td></tr>
+        <tr><th scope="row">{locale === "zh" ? "骨骼绑定" : locale === "ja" ? "リギング" : "Rigging"}</th><td class="num">{studio.rigging}</td></tr>
+        <tr><th scope="row">Text-to-Animation</th><td class="num">{studio.textToAnimation}</td></tr>
+        <tr><th scope="row">Segmentation</th><td class="num">{studio.segmentation}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">{t.stack}</p>
+</section>
+
+<PipelineCard locale={locale} />
+
+<section class="section" id="api" aria-labelledby="api-heading">
+  <h2 id="api-heading">{t.apiTitle}</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tripo-api-caption">
+    <table>
+      <caption id="tripo-api-caption">{t.apiCaption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.task}</th>
+          <th scope="col">{t.none}</th>
+          <th scope="col">{t.std}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">H3.1 Text-to-3D</th>
+          <td class="num">{formatUsd(api.h31.textTo3dUsd, locale)}</td>
+          <td class="num">{formatUsd(api.h31.textTo3dWithStandardTextureUsd, locale)}</td>
+        </tr>
+        <tr>
+          <th scope="row">H3.1 Image-to-3D</th>
+          <td class="num">{formatUsd(api.h31.imageTo3dUsd, locale)}</td>
+          <td class="num">{formatUsd(api.h31.imageTo3dWithStandardTextureUsd, locale)}</td>
+        </tr>
+        <tr>
+          <th scope="row">H3.5 Text / Image-to-3D</th>
+          <td class="num">{formatUsd(api.h35.textOrImageTo3dUsd, locale)}</td>
+          <td class="num">{formatUsd(api.h35.textOrImageTo3dWithStandardTextureUsd, locale)}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    {t.addons.map((item) => <li>{item}</li>)}
+  </ul>
+</section>
+
+<section class="section">
+  <h2>{t.faq}</h2>
+  <details class="toggle">
+    <summary>{t.faq1}</summary>
+    <div class="toggle-body"><p>{t.faq1b}</p></div>
+  </details>
+  <details class="toggle">
+    <summary>{t.faq2}</summary>
+    <div class="toggle-body"><p>{t.faq2b}</p></div>
+  </details>
+</section>
+
+<div class="cta-row">
+  <AffiliateCta vendor="tripo" label={copy.ui.openTripo} />
+  <a class="btn btn-secondary" href={localizedPath(locale, "/meshy-vs-tripo")}>{copy.ui.compareCta}</a>
+</div>

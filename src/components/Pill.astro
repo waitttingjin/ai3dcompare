@@ -1,0 +1,8 @@
+---
+interface Props {
+  tone?: "green" | "blue" | "amber" | "rose" | "gray";
+}
+
+const { tone = "gray" } = Astro.props;
+---
+<span class:list={["pill", tone]}><slot /></span>

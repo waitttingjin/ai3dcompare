@@ -1,0 +1,14 @@
+---
+interface Props {
+  icon?: string;
+  tone?: "default" | "warn";
+}
+
+const { icon = "💡", tone = "default" } = Astro.props;
+---
+<aside class:list={["callout", { warn: tone === "warn" }]}>
+  <span class="callout-icon" aria-hidden="true">{icon}</span>
+  <div>
+    <slot />
+  </div>
+</aside>

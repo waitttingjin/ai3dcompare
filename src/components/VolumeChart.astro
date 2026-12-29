@@ -1,0 +1,64 @@
+---
+import { getCopy } from "../i18n";
+import type { Locale } from "../lib/locale";
+import { formatCredits, meshyCreditsPerModel, tripoCreditsPerModel } from "../lib/pricing";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale).ui.charts;
+const volumes = [20, 50, 100];
+const meshyPer = meshyCreditsPerModel();
+const tripoPer = tripoCreditsPerModel();
+const max = 100 * Math.max(meshyPer, tripoPer);
+---
+<section class="section" id="breakdown" aria-labelledby="volume-heading">
+  <div class="chart-card">
+    <h2 id="volume-heading">{copy.volumeHeading}</h2>
+    <p class="note">{copy.volumeIntro}</p>
+    {volumes.map((count) => {
+      const meshy = count * meshyPer;
+      const tripo = count * tripoPer;
+      return (
+        <div class="volume-group">
+          <h3>{count} {copy.modelsLabel}</h3>
+          <div class="bar-row">
+            <span class="bar-label">{copy.meshy}</span>
+            <span class="bar-track" aria-hidden="true">
+              <span class="bar-fill meshy" style={`width:${(meshy / max) * 100}%`}></span>
+            </span>
+            <span class="bar-value">{formatCredits(meshy, locale)}</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">{copy.tripo}</span>
+            <span class="bar-track" aria-hidden="true">
+              <span class="bar-fill tripo" style={`width:${(tripo / max) * 100}%`}></span>
+            </span>
+            <span class="bar-value">{formatCredits(tripo, locale)}</span>
+          </div>
+        </div>
+      );
+    })}
+    <table class="sr-only">
+      <caption>{copy.volumeCaption}</caption>
+      <thead>
+        <tr>
+          <th>{copy.modelsLabel}</th>
+          <th>{copy.meshy}</th>
+          <th>{copy.tripo}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {volumes.map((count) => (
+          <tr>
+            <td>{count}</td>
+            <td>{count * meshyPer}</td>
+            <td>{count * tripoPer}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import type { Locale } from "../lib/locale";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = {
+  en: {
+    title: "Privacy policy",
+    lede: "Last updated: Dec 29, 2026.",
+    crumb: "Privacy",
+    intro: "AI 3D Compare is a static website. The cost calculator runs in your browser. We do not require an account and we do not store the numbers you type into the calculator.",
+    hosting: "Hosting and logs",
+    hostingBody: "The site is intended to be served by Cloudflare Pages. Cloudflare may process IP addresses, request URLs, and basic technical logs to deliver and secure the site.",
+    affiliate: "Affiliate links",
+    affiliateBody: "Outbound buttons to Meshy AI and Tripo AI may include affiliate tracking after those programs are connected. Those vendors and networks have their own privacy policies.",
+    email: "Email",
+    emailBody: "If you write to hello@ai3dcompare.com, we use the message only to reply and to fix the site.",
+    contact: "Contact",
+  },
+  ja: {
+    title: "プライバシーポリシー",
+    lede: "最終更新：2026年12月29日。",
+    crumb: "プライバシー",
+    intro: "AI 3D Compareは静的サイトです。コスト計算機はブラウザ内で動きます。アカウントは不要で、入力した数字も保存しません。",
+    hosting: "ホスティングとログ",
+    hostingBody: "配信はCloudflare Pagesを想定しています。Cloudflareはサイトの配信と保護のため、IPアドレス、リクエストURL、基本的な技術ログを処理する場合があります。",
+    affiliate: "アフィリエイトリンク",
+    affiliateBody: "Meshy AIとTripo AIへのボタンは、各プログラム接続後にアフィリエイト計測を含む場合があります。各社とネットワークには独自のプライバシーポリシーがあります。",
+    email: "メール",
+    emailBody: "hello@ai3dcompare.com への連絡は、返信とサイト修正のためだけに使います。",
+    contact: "連絡先",
+  },
+  zh: {
+    title: "隐私政策",
+    lede: "最近更新：2026 年 12 月 29 日。",
+    crumb: "隐私政策",
+    intro: "AI 3D Compare 是静态网站。成本计算器在浏览器里运行。我们不要求注册，也不保存你输入的数字。",
+    hosting: "托管与日志",
+    hostingBody: "站点计划由 Cloudflare Pages 托管。Cloudflare 可能处理 IP 地址、请求 URL 和基础技术日志，用于分发和保护站点。",
+    affiliate: "联盟链接",
+    affiliateBody: "通往 Meshy AI 和 Tripo AI 的按钮，在对应计划接通后可能带联盟追踪。这些厂商和网络有各自的隐私政策。",
+    email: "邮件",
+    emailBody: "你写到 hello@ai3dcompare.com 的内容，只用于回复和修正站点。",
+    contact: "联系方式",
+  },
+}[locale];
+---
+<PageHeader locale={locale} path="/privacy" icon="🔒" title={t.title} lede={t.lede} crumbs={[{ label: t.crumb }]} />
+<article class="prose">
+  <p>{t.intro}</p>
+  <h2>{t.hosting}</h2>
+  <p>{t.hostingBody}</p>
+  <h2>{t.affiliate}</h2>
+  <p>{t.affiliateBody}</p>
+  <h2>{t.email}</h2>
+  <p>{t.emailBody}</p>
+  <h2>{t.contact}</h2>
+  <p>
+    <a href="mailto:hello@ai3dcompare.com">hello@ai3dcompare.com</a>
+  </p>
+</article>

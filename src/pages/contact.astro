@@ -1,19 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactView from "../views/ContactView.astro";
 ---
-<BaseLayout
-  title="Contact"
-  description="Contact AI 3D Compare at hello@ai3dcompare.com for corrections, partnership questions, or pricing updates."
-  path="/contact"
->
-  <article class="prose">
-    <h1>Contact</h1>
-    <p>
-      Email <a href="mailto:hello@ai3dcompare.com">hello@ai3dcompare.com</a>.
-    </p>
-    <p>
-      Use that address for pricing corrections, broken calculator math, partnership questions, and privacy requests.
-      Include the page URL and the vendor plan or credit table you want rechecked.
-    </p>
-  </article>
+<BaseLayout locale="en" path="/contact">
+  <ContactView locale="en" />
 </BaseLayout>
