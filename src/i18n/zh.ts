@@ -12,7 +12,7 @@ export const zh: SiteCopy = {
       compare: "对比",
       pricing: "定价",
       calculator: "计算器",
-      submit: "提交工具",
+      submit: "申请收录",
       advertise: "广告 / 赞助",
       about: "关于本站",
       contact: "联系我们",
@@ -183,8 +183,8 @@ export const zh: SiteCopy = {
         "AI 3D Compare 可能通过 Meshy AI 与 Tripo AI 联盟链接获得佣金。成本表只依据核验定价，不看佣金高低。",
     },
     "/submit": {
-      title: "提交 AI 3D 工具",
-      description: "提交可核验公开定价和导出规格的 AI 3D 生成器。标准收录免费审核。",
+      title: "申请收录 AI 3D 工具",
+      description: "申请收录可核验公开定价和导出规格的 AI 3D 生成器。标准收录免费审核。",
     },
     "/advertise": {
       title: "广告与赞助",
