@@ -3,6 +3,7 @@ import CostCalculator from "../components/CostCalculator.astro";
 import PipelineCard from "../components/PipelineCard.astro";
 import Pill from "../components/Pill.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
+import ToolLogo from "../components/ToolLogo.astro";
 import { getCopy } from "../i18n";
 import { localizedPath, type Locale } from "../lib/locale";
 import { formatCredits, formatUsd, pricing } from "../lib/pricing";
@@ -195,7 +196,7 @@ const t = {
     <article class="tool-card" data-tags="game api free">
       <div class="tool-top">
         <div>
-          <div class="tool-icon meshy">M</div>
+          <ToolLogo vendor="meshy" />
           <h3>Meshy 7.5</h3>
           <p class="note">{t.meshyStart}</p>
         </div>
@@ -219,7 +220,7 @@ const t = {
     <article class="tool-card" data-tags="print api free">
       <div class="tool-top">
         <div>
-          <div class="tool-icon tripo">T</div>
+          <ToolLogo vendor="tripo" />
           <h3>Tripo AI · H3.1 / H3.5</h3>
           <p class="note">{t.tripoStart}</p>
         </div>
@@ -267,7 +268,10 @@ const t = {
   <h2 id="pricing-heading">{locale === "zh" ? "入门定价" : locale === "ja" ? "入口プランの料金" : "Starting prices"}</h2>
   <div class="split-cards">
     <article class="guide-card">
-      <h3>Meshy Pro</h3>
+      <div class="guide-card-brand">
+        <ToolLogo vendor="meshy" size="sm" decorative />
+        <h3>Meshy Pro</h3>
+      </div>
       <p class="tool-price">{formatUsd(meshy.paidPlans[0].priceMonthlyUsd, locale)}{locale === "en" ? "/mo" : "/月"}</p>
       <p>{formatCredits(meshy.paidPlans[0].creditsPerMonth, locale)} {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"}</p>
       <div class="card-actions">
@@ -276,7 +280,10 @@ const t = {
       </div>
     </article>
     <article class="guide-card">
-      <h3>Tripo Pro</h3>
+      <div class="guide-card-brand">
+        <ToolLogo vendor="tripo" size="sm" decorative />
+        <h3>Tripo Pro</h3>
+      </div>
       <p class="tool-price">{formatUsd(tripo.plans[1].priceMonthlyUsd, locale)}{locale === "en" ? "/mo" : "/月"}</p>
       <p>{formatCredits(tripo.plans[1].creditsPerMonth, locale)} {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"}</p>
       <div class="card-actions">

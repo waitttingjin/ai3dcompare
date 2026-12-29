@@ -1,0 +1,21 @@
+---
+interface Props {
+  vendor: "meshy" | "tripo";
+  size?: "sm" | "md" | "lg";
+  decorative?: boolean;
+}
+
+const { vendor, size = "md", decorative = false } = Astro.props;
+const src = vendor === "meshy" ? "/logos/meshy.svg" : "/logos/tripo.svg";
+const label = vendor === "meshy" ? "Meshy AI" : "Tripo AI";
+const px = size === "sm" ? 28 : size === "lg" ? 56 : 44;
+---
+<span class:list={["tool-logo", vendor, size]}>
+  <img
+    src={src}
+    alt={decorative ? "" : label}
+    width={px}
+    height={px}
+    decoding="async"
+  />
+</span>

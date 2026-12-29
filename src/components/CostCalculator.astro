@@ -3,6 +3,7 @@ import { getCopy } from "../i18n";
 import type { Locale } from "../lib/locale";
 import { pricing } from "../lib/pricing";
 import { affiliates, affiliateRel } from "../config/affiliates";
+import ToolLogo from "./ToolLogo.astro";
 
 interface Props {
   locale: Locale;
@@ -73,19 +74,28 @@ const defaults = pricing.calculator.defaults;
       </form>
       <div class="results" id="calculator-results" aria-live="polite">
         <div class="result">
-          <span>{copy.meshy}</span>
+          <div class="result-head">
+            <ToolLogo vendor="meshy" size="sm" decorative />
+            <span>{copy.meshy}</span>
+          </div>
           <strong id="meshy-credits">—</strong>
           <span class="bar-track" aria-hidden="true"><span class="bar-fill meshy" id="meshy-bar"></span></span>
           <span class="note" id="meshy-note"></span>
         </div>
         <div class="result">
-          <span>{copy.tripo}</span>
+          <div class="result-head">
+            <ToolLogo vendor="tripo" size="sm" decorative />
+            <span>{copy.tripo}</span>
+          </div>
           <strong id="tripo-credits">—</strong>
           <span class="bar-track" aria-hidden="true"><span class="bar-fill tripo" id="tripo-bar"></span></span>
           <span class="note" id="tripo-note"></span>
         </div>
         <div class="result">
-          <span>{copy.api}</span>
+          <div class="result-head">
+            <ToolLogo vendor="tripo" size="sm" decorative />
+            <span>{copy.api}</span>
+          </div>
           <strong id="tripo-api">—</strong>
           <span class="bar-track" aria-hidden="true"><span class="bar-fill api" id="api-bar"></span></span>
           <span class="note" id="tripo-api-note"></span>

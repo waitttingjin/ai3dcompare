@@ -7,6 +7,7 @@ import TaskBars from "../components/TaskBars.astro";
 import PipelineCard from "../components/PipelineCard.astro";
 import Pill from "../components/Pill.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
+import ToolLogo from "../components/ToolLogo.astro";
 import { getCopy } from "../i18n";
 import type { Locale } from "../lib/locale";
 import { pricing } from "../lib/pricing";
@@ -109,6 +110,7 @@ const t = {
   icon="⚖️"
   title={t.title}
   cover
+  tools={["meshy", "tripo"]}
   crumbs={[{ label: t.crumb }]}
 />
 <JumpNav
@@ -126,7 +128,7 @@ const t = {
     <article class="tool-card">
       <div class="tool-top">
         <div>
-          <div class="tool-icon meshy">M</div>
+          <ToolLogo vendor="meshy" />
           <h3>Meshy 7.5</h3>
         </div>
         <Pill tone="blue">{copy.ui.pills.bestForGames}</Pill>
@@ -140,7 +142,7 @@ const t = {
     <article class="tool-card">
       <div class="tool-top">
         <div>
-          <div class="tool-icon tripo">T</div>
+          <ToolLogo vendor="tripo" />
           <h3>Tripo H3.5</h3>
         </div>
         <Pill tone="green">{copy.ui.pills.bestForFidelity}</Pill>
