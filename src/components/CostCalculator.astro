@@ -99,11 +99,10 @@ const defaults = pricing.calculator.defaults;
   ...copy,
   meshyHref: affiliates.meshy.href,
   tripoHref: affiliates.tripo.href,
+  calculator: pricing.calculator,
 })} />
 
 <script>
-  import snapshot from "../../data/pricing-snapshot.json";
-
   const form = document.querySelector<HTMLFormElement>("#cost-calculator");
   const modelsInput = document.querySelector<HTMLInputElement>("#models");
   const modelsReadout = document.querySelector("#models-readout");
@@ -161,9 +160,9 @@ const defaults = pricing.calculator.defaults;
     const models = Math.min(200, Math.max(5, Number.parseInt(modelsInput.value, 10) || 20));
     const texture = selectedTexture();
     const rigging = riggingInput.checked;
-    const meshy = snapshot.calculator.meshy;
-    const tripo = snapshot.calculator.tripoStudio;
-    const api = snapshot.calculator.tripoApiH35;
+    const meshy = copy.calculator.meshy;
+    const tripo = copy.calculator.tripoStudio;
+    const api = copy.calculator.tripoApiH35;
 
     const textureCredits =
       texture === "none" ? 0 : texture === "8k" ? meshy.texture8kCredits : meshy.texture2k4kCredits;

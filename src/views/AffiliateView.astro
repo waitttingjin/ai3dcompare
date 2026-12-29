@@ -2,7 +2,6 @@
 import PageHeader from "../components/PageHeader.astro";
 import Callout from "../components/Callout.astro";
 import type { Locale } from "../lib/locale";
-import { pricing } from "../lib/pricing";
 
 interface Props {
   locale: Locale;
@@ -16,8 +15,8 @@ const t = {
     crumb: "Affiliate disclosure",
     intro: "Some buttons on this site are affiliate links. If you click through and later subscribe or buy credits, AI 3D Compare may earn a commission at no extra cost to you.",
     programs: "Current programs",
-    tripo: `Tripo AI via Impact: ${pricing.tripo.affiliate.commission}.`,
-    meshy: `Meshy AI: ${pricing.meshy.affiliate.commission}. ${pricing.meshy.affiliate.payoutNote}`,
+    tripo: "Tripo AI via Impact: up to 60% of the first month + 20% for 11 months.",
+    meshy: "Meshy AI: 20% recurring for 12 months.",
     how: "How recommendations work",
     howBody: "Guides rank tools by verified credits, plan limits, and workflow cost. A higher commission does not buy a better verdict. Tracking links live in one config file so destinations can be updated without rewriting page copy.",
   },
@@ -27,8 +26,8 @@ const t = {
     crumb: "アフィリエイト開示",
     intro: "このサイトの一部ボタンはアフィリエイトリンクです。クリック後に登録やクレジット購入があると、追加料金なしでAI 3D Compareが報酬を得る場合があります。",
     programs: "現在のプログラム",
-    tripo: `Tripo AI（Impact）：${pricing.tripo.affiliate.commission}。`,
-    meshy: `Meshy AI：${pricing.meshy.affiliate.commission}。${pricing.meshy.affiliate.payoutNote}`,
+    tripo: "Tripo AI（Impact）：初月最大60%、その後11か月は20%。",
+    meshy: "Meshy AI：12か月間、継続して20%。",
     how: "推奨の決め方",
     howBody: "ガイドは確認済みクレジット、プラン制限、制作コストで並べます。報酬が高くても結論は良くなりません。追跡リンクは1つの設定ファイルに置き、本文を書き換えずに行き先を更新できます。",
   },
@@ -38,8 +37,8 @@ const t = {
     crumb: "联盟披露",
     intro: "本站部分按钮是联盟链接。你点进去后如果订阅或购买积分，AI 3D Compare 可能获得佣金，你不会因此多付钱。",
     programs: "当前计划",
-    tripo: `Tripo AI（Impact）：${pricing.tripo.affiliate.commission}。`,
-    meshy: `Meshy AI：${pricing.meshy.affiliate.commission}。${pricing.meshy.affiliate.payoutNote}`,
+    tripo: "Tripo AI（Impact）：首月最高 60%，随后 11 个月 20%。",
+    meshy: "Meshy AI：连续 12 个月 20%。",
     how: "推荐怎么定",
     howBody: "指南按核验积分、套餐限制和工作流成本排序。佣金更高，结论也不会更好。追踪链接集中在一个配置文件里，改落地页不用重写正文。",
   },

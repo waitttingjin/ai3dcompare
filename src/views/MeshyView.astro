@@ -18,6 +18,12 @@ const { locale } = Astro.props;
 const copy = getCopy(locale);
 const meshy = pricing.meshy;
 const costs = meshy.webCreditCosts;
+const paidPlans = [...meshy.paidPlans].sort((a, b) => a.priceMonthlyUsd - b.priceMonthlyUsd);
+const creditsNote = {
+  en: "Shared team credits",
+  ja: "チーム共有クレジット",
+  zh: "团队共享积分",
+}[locale];
 const t = {
   en: {
     title: "Meshy AI pricing and real credit cost",
@@ -94,12 +100,12 @@ const t = {
     faq2b: "現行ドキュメントではFree出力は帰属表示つきのCC BY 4.0で、商用利用できます。有料プランは非公開の商用利用です。納品前に最新ライセンスを確認してください。",
     productionNote: "Meshy 7.5の本番テクスチャ付きモデルは、20ではなく30〜35クレジットが目安です。Webリギングが無料なので、ゲームやキャラ制作では差が出ます。",
     tasks: {
-      base: "Text / Image to 3D 基本メッシュ",
+      base: "テキスト / 画像から3Dの基本メッシュ",
       ultra: "有料初期値 Ultra 2Kメッシュ",
       tex: "2K / 4Kテクスチャ",
       tex8: "8Kテクスチャ",
-      low: "Low-Poly",
-      edit: "Model Edit",
+      low: "ローポリ",
+      edit: "モデル編集",
       remesh: "Webリメッシュ",
       rig: "Webリギング",
       anim: "基本アニメ",
@@ -141,8 +147,8 @@ const t = {
       ultra: "付费默认 Ultra 2K 网格",
       tex: "2K / 4K 贴图",
       tex8: "8K 贴图",
-      low: "Low-Poly",
-      edit: "Model Edit",
+      low: "低模",
+      edit: "模型编辑",
       remesh: "网页端重拓扑",
       rig: "网页端骨骼绑定",
       anim: "基础动画",
@@ -182,7 +188,7 @@ const t = {
       <p>{formatCredits(meshy.free.creditsPerMonth, locale)} {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"}</p>
       <AffiliateCta vendor="meshy" label={copy.ui.tryMeshy} />
     </article>
-    {meshy.paidPlans.map((plan) => (
+    {paidPlans.map((plan) => (
       <article class="guide-card">
         <h3>{plan.name}</h3>
         <p class="tool-price">{formatUsd(plan.priceMonthlyUsd, locale)}{locale === "en" ? "/mo" : "/月"}</p>
@@ -214,13 +220,13 @@ const t = {
           </td>
           <td><Pill tone="rose">{copy.ui.pills.apiNo}</Pill></td>
         </tr>
-        {meshy.paidPlans.map((plan) => (
+        {paidPlans.map((plan) => (
           <tr>
             <th scope="row">{plan.name}</th>
             <td class="num">{formatUsd(plan.priceMonthlyUsd, locale)}{locale === "ja" ? "/月" : locale === "zh" ? "/月" : "/mo"}</td>
             <td class="num">
               {formatCredits(plan.creditsPerMonth, locale)}
-              {plan.creditsNote ? ` (${plan.creditsNote})` : ""}
+              {plan.creditsNote ? ` (${creditsNote})` : ""}
             </td>
             <td><Pill tone="green">{copy.ui.pills.commercial}</Pill></td>
             <td><Pill tone="blue">{copy.ui.pills.apiYes}</Pill></td>

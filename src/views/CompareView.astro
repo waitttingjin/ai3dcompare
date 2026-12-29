@@ -44,6 +44,8 @@ const t = {
     faq1b: "On the default calculator path, Meshy uses 1,750 credits and Tripo H3.5 uses 1,500 Studio credits. Add rigging and Meshy stays at 1,750 while Tripo jumps to 2,500.",
     faq2: "Can I export GLB or STL from Free?",
     faq2b: "Tripo Free export is H2.5 only. Check the live Meshy Free export rules before you plan a print or Unity pipeline around the free tier.",
+    meshyCardNote: "Pro is $20/mo for 1,000 credits. Base mesh is 20 credits, or 25 on the paid Ultra 2K default. 2K/4K texture adds 10; 8K adds 15. Web remesh, rigging, and basic animate stay at 0. Monthly credits expire at month-end; Extra Credits never expire.",
+    tripoCardNote: "H3.5 Preview is 30 Studio credits, then 20 more to rig. API with standard texture is $0.40.",
   },
   ja: {
     title: "Meshy vs Tripo AI（2026）：コスト、テクスチャ、リギング",
@@ -61,7 +63,7 @@ const t = {
     tex: "テクスチャ",
     texBody: `Meshyは2K/4Kテクスチャが+${meshy.webCreditCosts.texture2kOr4k}、8Kが+${meshy.webCreditCosts.texture8k}クレジットです。だから「20クレジットのモデル」は、本番品質だとたいてい30〜35クレジットになります。Tripo API H3.5はテクスチャなし$0.30、標準テクスチャ$0.40、HDは+$0.10、8K Ultraは+$0.20です。`,
     rig: "リギング",
-    rigBody: `ここが一番大きい差です。MeshyのWebリギング、リメッシュ、基本アニメは0クレジット。Tripo Studioのリギングは${tripo.studioCreditCosts.rigging}クレジット、Text-to-Animationはさらに${tripo.studioCreditCosts.textToAnimation}です。`,
+    rigBody: `ここが一番大きい差です。MeshyのWebリギング、リメッシュ、基本アニメは0クレジット。Tripo Studioのリギングは${tripo.studioCreditCosts.rigging}クレジット、テキストからアニメーションはさらに${tripo.studioCreditCosts.textToAnimation}です。`,
     teams: "チームは、個人向けProの表示価格ではなく、Meshy Studioの共有クレジットとTripo Teamの席単価で比べてください。",
     recheck: "年額プランの前に、両方の料金表を再確認してください。クレジット表は宣伝ページより早く動きます。",
     faq: "例外",
@@ -69,6 +71,8 @@ const t = {
     faq1b: "計算機の初期条件では、Meshyが1,750クレジット、Tripo H3.5がStudio 1,500クレジットです。リギングを足すとMeshyは1,750のまま、Tripoは2,500になります。",
     faq2: "FreeからGLBやSTLを出せますか？",
     faq2b: "Tripo Freeの書き出しはH2.5のみです。プリントやUnity向けに無料枠を使うなら、Meshy Freeの最新の書き出し条件も確認してください。",
+    meshyCardNote: "Proは$20/月で1,000クレジット。基本メッシュは20、有料のUltra 2K初期値は25。2K/4Kテクスチャは+10、8Kは+15。Webのリメッシュ、リギング、基本アニメは0クレジット。月額クレジットは月末で失効し、期限がないのはExtra Creditsだけです。",
+    tripoCardNote: "H3.5 Previewは30クレジット。リギングで+20。API標準テクスチャ込みは$0.40です。",
   },
   zh: {
     title: "Meshy vs Tripo AI（2026）：成本、贴图、绑定",
@@ -86,7 +90,7 @@ const t = {
     tex: "贴图",
     texBody: `Meshy 的 2K/4K 贴图 +${meshy.webCreditCosts.texture2kOr4k} 积分，8K +${meshy.webCreditCosts.texture8k}。所以“20 积分模型”做成片后通常是 30–35 积分。Tripo API H3.5 无贴图 $0.30，标准贴图 $0.40，HD +$0.10，8K Ultra +$0.20。`,
     rig: "骨骼绑定",
-    rigBody: `这是最大的流程差距。Meshy 网页端绑定、重拓扑、基础动画都是 0 积分。Tripo Studio 绑定 ${tripo.studioCreditCosts.rigging} 积分，Text-to-Animation 再加 ${tripo.studioCreditCosts.textToAnimation}。`,
+    rigBody: `这是最大的流程差距。Meshy 网页端绑定、重拓扑、基础动画都是 0 积分。Tripo Studio 绑定 ${tripo.studioCreditCosts.rigging} 积分，文生动画再加 ${tripo.studioCreditCosts.textToAnimation}。`,
     teams: "团队不要只看个人 Pro 标价，要比 Meshy Studio 共享积分和 Tripo Team 席位价。",
     recheck: "买年付前，把两边价目表再核一遍。积分表比营销页变得更快。",
     faq: "例外情况",
@@ -94,6 +98,8 @@ const t = {
     faq1b: "按计算器默认条件，Meshy 用 1,750 积分，Tripo H3.5 用 Studio 1,500 积分。加上绑定后，Meshy 仍是 1,750，Tripo 升到 2,500。",
     faq2: "免费档能导出 GLB 或 STL 吗？",
     faq2b: "Tripo Free 只能导出 H2.5。如果打算用免费档做打印或 Unity 流程，也请核对 Meshy Free 的最新导出规则。",
+    meshyCardNote: "Pro 为 $20/月、1,000 积分。白模 20 积分，付费档 Ultra 2K 默认 25。2K/4K 贴图 +10，8K +15。网页端重拓扑、绑定、基础动画都是 0 积分。月度积分月底清零，只有 Extra Credits 不过期。",
+    tripoCardNote: "H3.5 Preview 为 30 积分，绑定再加 20。API 含标准贴图每次 $0.40。",
   },
 }[locale];
 ---
@@ -126,7 +132,7 @@ const t = {
         <Pill tone="blue">{copy.ui.pills.bestForGames}</Pill>
       </div>
       <p class="tool-price">30–35 {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"}</p>
-      <p class="note">{copy.ui.calloutTakeaway}</p>
+      <p class="note">{t.meshyCardNote}</p>
       <div class="card-actions">
         <AffiliateCta vendor="meshy" label={copy.ui.tryMeshy} />
       </div>
@@ -140,7 +146,7 @@ const t = {
         <Pill tone="green">{copy.ui.pills.bestForFidelity}</Pill>
       </div>
       <p class="tool-price">30 {locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits"} · $0.40 API</p>
-      <p class="note">{locale === "zh" ? "H3.5 Preview 为 30 积分，绑定再加 20。API 含标准贴图每次 $0.40。" : locale === "ja" ? "H3.5 Previewは30クレジット。リギングで+20。API標準テクスチャ込みは$0.40です。" : "H3.5 Preview is 30 Studio credits, then 20 more to rig. API with standard texture is $0.40."}</p>
+      <p class="note">{t.tripoCardNote}</p>
       <div class="card-actions">
         <AffiliateCta vendor="tripo" label={copy.ui.tryTripo} />
       </div>
