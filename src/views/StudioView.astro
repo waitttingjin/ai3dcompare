@@ -6,6 +6,7 @@ import Pill from "../components/Pill.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
 import StudioPromoNote from "../components/StudioPromoNote.astro";
 import ToolLogo from "../components/ToolLogo.astro";
+import VendorVisual from "../components/VendorVisual.astro";
 import { getCopy } from "../i18n";
 import { localizedPath, type Locale } from "../lib/locale";
 import { formatCredits, formatUsd, pricing } from "../lib/pricing";
@@ -129,6 +130,10 @@ const t = {
 </div>
 <StudioPromoNote locale={locale} />
 <p class="note disclosure-line">{copy.ui.affiliateNote}</p>
+<div class="vendor-visual-row">
+  <VendorVisual id="studioWarrior" locale={locale} />
+  <VendorVisual id="studioHammer" locale={locale} />
+</div>
 
 <section class="section" id="plans" aria-labelledby="plans-heading">
   <h2 id="plans-heading">{t.plans}</h2>

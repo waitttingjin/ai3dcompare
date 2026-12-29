@@ -9,6 +9,7 @@ import Pill from "../components/Pill.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
 import ToolLogo from "../components/ToolLogo.astro";
 import RelatedComparisons from "../components/RelatedComparisons.astro";
+import VendorVisual from "../components/VendorVisual.astro";
 import { getCopy } from "../i18n";
 import type { Locale } from "../lib/locale";
 import { pricing } from "../lib/pricing";
@@ -122,6 +123,10 @@ const t = {
   ]}
 />
 <Callout icon="✅"><p>{copy.ui.calloutTakeaway}</p></Callout>
+<div class="vendor-visual-row">
+  <VendorVisual id="meshyShowcase" locale={locale} />
+  <VendorVisual id="tripoChibi" locale={locale} />
+</div>
 
 <section class="section" aria-labelledby="head-to-head-heading">
   <h2 id="head-to-head-heading">{locale === "zh" ? "正面对决" : locale === "ja" ? "直接比較" : "Head-to-head"}</h2>
