@@ -12,7 +12,7 @@ export const ja: SiteCopy = {
       compare: "比較",
       pricing: "料金",
       calculator: "計算機",
-      submit: "ツールを掲載申請",
+      submit: "ツール掲載",
       advertise: "広告 / スポンサー",
       about: "このサイトについて",
       contact: "お問い合わせ",
