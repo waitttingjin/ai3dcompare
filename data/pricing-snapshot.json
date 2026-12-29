@@ -1,0 +1,210 @@
+{
+  "verifiedAt": "2026-12-29",
+  "verifiedAtLabel": "Dec 29, 2026",
+  "currency": "USD",
+  "notes": [
+    "This file is the single source of truth for site copy and the homepage calculator.",
+    "Do not invent prices. Recheck vendor pages before changing any number.",
+    "Meshy paid-plan list prices and monthly credit allotments were confirmed on meshy.ai/pricing on 2026-12-29 because the launch brief named the plans without dollar amounts.",
+    "Meshy Free commercial terms: the launch brief described Free as non-commercial. Official Meshy docs on 2026-12-29 describe Free outputs as CC BY 4.0, which allows commercial use with attribution. Paid plans include private commercial use."
+  ],
+  "sources": {
+    "meshyPricing": "https://www.meshy.ai/pricing",
+    "meshyWebCredits": "https://docs.meshy.ai/en/webapp/pricing",
+    "meshyApiCredits": "https://docs.meshy.ai/en/api/pricing",
+    "tripoPricing": "https://www.tripo3d.ai/pricing",
+    "tripoStudioCredits": "https://www.tripo3d.ai/product-doc/studio/getting-started/pricing-credits",
+    "tripoApiPricing": "https://developers.tripo3d.ai/en/pricing"
+  },
+  "meshy": {
+    "product": "Meshy AI",
+    "model": "Meshy 7.5",
+    "homepage": "https://www.meshy.ai/",
+    "free": {
+      "priceMonthlyUsd": 0,
+      "creditsPerMonth": 100,
+      "commercialUse": "cc-by-4.0-with-attribution",
+      "launchBriefCommercialUse": "non-commercial",
+      "apiAccess": false,
+      "apiAccessNote": "No API access even with Extra Credits.",
+      "concurrentTasks": 1
+    },
+    "paidPlans": [
+      {
+        "id": "pro",
+        "name": "Pro",
+        "priceMonthlyUsd": 20,
+        "creditsPerMonth": 1000,
+        "commercialUse": true,
+        "concurrentTasks": 10,
+        "apiAccess": true
+      },
+      {
+        "id": "premium",
+        "name": "Premium",
+        "priceMonthlyUsd": 40,
+        "creditsPerMonth": 3000,
+        "commercialUse": true,
+        "concurrentTasks": 30,
+        "apiAccess": true
+      },
+      {
+        "id": "ultra",
+        "name": "Ultra",
+        "priceMonthlyUsd": 100,
+        "creditsPerMonth": 8000,
+        "commercialUse": true,
+        "concurrentTasks": 100,
+        "apiAccess": true
+      },
+      {
+        "id": "studio",
+        "name": "Studio",
+        "priceMonthlyUsd": 70,
+        "creditsPerMonth": 5500,
+        "creditsNote": "Shared team credits",
+        "commercialUse": true,
+        "concurrentTasks": 60,
+        "apiAccess": true
+      }
+    ],
+    "creditRules": {
+      "monthlyCreditsExpireAtMonthEnd": true,
+      "monthlyCreditsRollOver": false,
+      "extraCreditsNeverExpire": true
+    },
+    "webCreditCosts": {
+      "textOrImageTo3dBaseMesh": 20,
+      "paidDefaultUltra2kMesh": 25,
+      "paidDefaultNote": "On paid plans other than Enterprise, Meshy 7.5/7.1 defaults to Ultra 2K = 25 credits.",
+      "texture2kOr4k": 10,
+      "texture8k": 15,
+      "lowPoly": 10,
+      "modelEdit": 20,
+      "webRemesh": 0,
+      "webRigging": 0,
+      "webBasicAnimate": 0
+    },
+    "takeaways": {
+      "productionTexturedModelCreditsMin": 30,
+      "productionTexturedModelCreditsMax": 35,
+      "productionTexturedModelNote": "One production-ready textured model on Meshy 7.5 typically costs 30–35 credits (not 20). Free web rigging saves significantly for game/character creators."
+    },
+    "affiliate": {
+      "network": "Meshy affiliate program",
+      "commission": "20% recurring for 12 months",
+      "payoutNote": "Confirm PayPal/payout method in the Meshy affiliate dashboard before relying on cash flow."
+    }
+  },
+  "tripo": {
+    "product": "Tripo AI",
+    "models": ["H3.1", "H3.5"],
+    "homepage": "https://www.tripo3d.ai/",
+    "plans": [
+      {
+        "id": "free",
+        "name": "Free",
+        "priceMonthlyUsd": 0,
+        "creditsPerMonth": 200,
+        "approxBasicModels": 13,
+        "commercialUse": false,
+        "publicModels": true,
+        "export": "H2.5 only",
+        "editHistory": "1 day",
+        "concurrentTasks": 1
+      },
+      {
+        "id": "pro",
+        "name": "Pro",
+        "priceMonthlyUsd": 20,
+        "priceYearlyUsd": 240,
+        "creditsPerMonth": 3000,
+        "approxBasicModels": 200,
+        "commercialUse": true,
+        "concurrentTasks": 10
+      },
+      {
+        "id": "max",
+        "name": "Max",
+        "priceMonthlyUsd": 90,
+        "priceYearlyUsd": 1080,
+        "creditsPerMonth": 25000,
+        "approxBasicModels": 1660,
+        "commercialUse": true,
+        "concurrentTasks": 100
+      },
+      {
+        "id": "team",
+        "name": "Team",
+        "pricePerSeatMonthlyUsd": 110,
+        "pricePerSeatMonthlyBilledAnnuallyUsd": 55,
+        "creditsPerSeat": 30000,
+        "commercialUse": true
+      }
+    ],
+    "studioCreditCosts": {
+      "h31h30h25": 15,
+      "h35Preview": 30,
+      "smartMeshP20": 100,
+      "smartUv": 20,
+      "rigging": 20,
+      "textToAnimation": 20,
+      "segmentation": 40
+    },
+    "api": {
+      "payAsYouGoFromUsd": 1,
+      "h31": {
+        "textTo3dUsd": 0.1,
+        "textTo3dWithStandardTextureUsd": 0.2,
+        "imageTo3dUsd": 0.2,
+        "imageTo3dWithStandardTextureUsd": 0.3
+      },
+      "h35": {
+        "textOrImageTo3dUsd": 0.3,
+        "textOrImageTo3dWithStandardTextureUsd": 0.4
+      },
+      "addons": {
+        "hdTextureUsd": 0.1,
+        "ultra8kTextureUsd": 0.2,
+        "hdGeometryUsdMin": 0.15,
+        "hdGeometryUsdMax": 0.2
+      }
+    },
+    "affiliate": {
+      "network": "Impact",
+      "commission": "Up to 60% of the first month + 20% for 11 months",
+      "payoutNote": "Impact commissions settle to the configured payout method after approval."
+    }
+  },
+  "calculator": {
+    "defaults": {
+      "modelsPerMonth": 20,
+      "texture": "2k4k",
+      "rigging": false,
+      "meshyPlanContext": "paid-ultra-2k-default"
+    },
+    "meshy": {
+      "meshCreditsPaidDefault": 25,
+      "texture2k4kCredits": 10,
+      "texture8kCredits": 15,
+      "riggingCredits": 0
+    },
+    "tripoStudio": {
+      "h35Credits": 30,
+      "riggingCredits": 20
+    },
+    "tripoApiH35": {
+      "untexturedUsd": 0.3,
+      "standardTextureUsd": 0.4,
+      "texture8kUsd": 0.6
+    }
+  },
+  "monetization": {
+    "payoutFlow": [
+      "Impact (Tripo AI) and Meshy affiliate dashboards",
+      "Payoneer US Receiving Account (ACH)",
+      "RMB withdrawal to a China bank card"
+    ],
+    "taxForm": "W-8BEN"
+  }
+}

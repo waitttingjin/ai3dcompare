@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import VerifiedBadge from "../components/VerifiedBadge.astro";
+import AffiliateCta from "../components/AffiliateCta.astro";
+import { formatCredits, formatUsd, pricing } from "../lib/pricing";
+
+const tripo = pricing.tripo;
+const free = tripo.plans[0];
+const pro = tripo.plans[1];
+const max = tripo.plans[2];
+const team = tripo.plans[3];
+const studio = tripo.studioCreditCosts;
+const api = tripo.api;
+---
+<BaseLayout
+  title="Tripo AI Plans, Credits, and API Pricing"
+  description="Tripo AI pricing for Free, Pro, Max, and Team, plus H3.5 Studio credit costs and H3.1 / H3.5 API prices verified Dec 29, 2026."
+  path="/tripo-ai-pricing"
+>
+  <article class="prose">
+    <VerifiedBadge />
+    <h1>Tripo AI plans, credits, and API pricing</h1>
+    <p class="lede">
+      Tripo Studio and the Tripo API are two meters. Studio spends monthly credits.
+      The API is pay-as-you-go from {formatUsd(api.payAsYouGoFromUsd)}.
+    </p>
+
+    <h2>Studio plans</h2>
+    <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tripo-plans-caption">
+      <table>
+        <caption id="tripo-plans-caption">Tripo AI Studio plans verified Dec 29, 2026</caption>
+        <thead>
+          <tr>
+            <th scope="col">Plan</th>
+            <th scope="col">Price</th>
+            <th scope="col">Credits</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Free</th>
+            <td>{formatUsd(free.priceMonthlyUsd)}/mo</td>
+            <td>{formatCredits(free.creditsPerMonth)} (~{free.approxBasicModels} basic models)</td>
+            <td>Public models, non-commercial, H2.5 export only, 1-day edit history</td>
+          </tr>
+          <tr>
+            <th scope="row">Pro</th>
+            <td>{formatUsd(pro.priceMonthlyUsd)}/mo ({formatUsd(pro.priceYearlyUsd)}/yr)</td>
+            <td>{formatCredits(pro.creditsPerMonth)} (~{pro.approxBasicModels} basic models)</td>
+            <td>Commercial use, {pro.concurrentTasks} concurrent tasks</td>
+          </tr>
+          <tr>
+            <th scope="row">Max</th>
+            <td>{formatUsd(max.priceMonthlyUsd)}/mo ({formatUsd(max.priceYearlyUsd)}/yr)</td>
+            <td>{formatCredits(max.creditsPerMonth)} (~{max.approxBasicModels} basic models)</td>
+            <td>{max.concurrentTasks} concurrent tasks</td>
+          </tr>
+          <tr>
+            <th scope="row">Team</th>
+            <td>
+              {formatUsd(team.pricePerSeatMonthlyBilledAnnuallyUsd)}/seat/mo billed annually;{" "}
+              {formatUsd(team.pricePerSeatMonthlyUsd)}/seat/mo monthly
+            </td>
+            <td>{formatCredits(team.creditsPerSeat)} credits/seat</td>
+            <td>Commercial use</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Studio credit costs</h2>
+    <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tripo-credits-caption">
+      <table>
+        <caption id="tripo-credits-caption">Tripo Studio credit costs per task</caption>
+        <thead>
+          <tr>
+            <th scope="col">Task</th>
+            <th scope="col">Credits</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">H3.1 / H3.0 / H2.5</th><td>{studio.h31h30h25}</td></tr>
+          <tr><th scope="row">H3.5 Preview</th><td>{studio.h35Preview}</td></tr>
+          <tr><th scope="row">Smart Mesh P2.0</th><td>{studio.smartMeshP20}</td></tr>
+          <tr><th scope="row">Smart UV</th><td>{studio.smartUv}</td></tr>
+          <tr><th scope="row">Rigging</th><td>{studio.rigging}</td></tr>
+          <tr><th scope="row">Text-to-Animation</th><td>{studio.textToAnimation}</td></tr>
+          <tr><th scope="row">Segmentation</th><td>{studio.segmentation}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      A character pipeline is rarely just the H3.5 mesh. Smart UV, rigging, and segmentation stack on top of the 30-credit generation.
+    </p>
+
+    <h2>API pricing</h2>
+    <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tripo-api-caption">
+      <table>
+        <caption id="tripo-api-caption">Tripo API pay-as-you-go prices</caption>
+        <thead>
+          <tr>
+            <th scope="col">Task</th>
+            <th scope="col">No texture</th>
+            <th scope="col">Standard texture</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">H3.1 Text-to-3D</th>
+            <td>{formatUsd(api.h31.textTo3dUsd)}</td>
+            <td>{formatUsd(api.h31.textTo3dWithStandardTextureUsd)}</td>
+          </tr>
+          <tr>
+            <th scope="row">H3.1 Image-to-3D</th>
+            <td>{formatUsd(api.h31.imageTo3dUsd)}</td>
+            <td>{formatUsd(api.h31.imageTo3dWithStandardTextureUsd)}</td>
+          </tr>
+          <tr>
+            <th scope="row">H3.5 Text / Image-to-3D</th>
+            <td>{formatUsd(api.h35.textOrImageTo3dUsd)}</td>
+            <td>{formatUsd(api.h35.textOrImageTo3dWithStandardTextureUsd)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>HD Texture: +{formatUsd(api.addons.hdTextureUsd)}</li>
+      <li>8K Ultra Texture: +{formatUsd(api.addons.ultra8kTextureUsd)}</li>
+      <li>HD Geometry: +{formatUsd(api.addons.hdGeometryUsdMin)}–{formatUsd(api.addons.hdGeometryUsdMax)}</li>
+    </ul>
+
+    <div class="cta-row">
+      <AffiliateCta vendor="tripo" label="Open Tripo pricing" />
+      <a class="btn btn-secondary" href="/meshy-vs-tripo">Compare with Meshy</a>
+    </div>
+  </article>
+</BaseLayout>
