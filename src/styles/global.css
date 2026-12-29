@@ -1112,8 +1112,14 @@ input[type="range"]::-moz-range-thumb {
   background: #f8fafc;
 }
 
+.switch span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .switch input {
   appearance: none;
+  flex: 0 0 2.7rem;
   width: 2.7rem;
   height: 1.5rem;
   border-radius: 999px;
