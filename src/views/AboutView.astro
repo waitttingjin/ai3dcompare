@@ -2,50 +2,161 @@
 import PageHeader from "../components/PageHeader.astro";
 import Callout from "../components/Callout.astro";
 import { localizedPath, type Locale } from "../lib/locale";
+import { pricing, verifiedDate } from "../lib/pricing";
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
+const verified = verifiedDate(locale);
 const t = {
   en: {
     title: "About AI 3D Compare",
-    lede: "Independent cost notes for heavy-compute AI 3D generators.",
-    crumb: "About",
-    p1: "AI 3D Compare publishes hands-on cost notes for Meshy AI, Tripo AI, 3D AI Studio, and Hyper3D Rodin. Later pages will add Luma and other tools once their meters are verified.",
-    p2: "Vendor pages change prices, default models, and license terms. Every guide reads from one pricing snapshot.",
-    p3: "We may earn affiliate commissions. That does not change the published credit math.",
-    disclosure: "affiliate disclosure",
+    crumb: "About & Methodology",
+    intro:
+      "AI 3D Compare is an independent directory and real-cost hub for Meshy AI, Tripo AI, 3D AI Studio, and Hyper3D Rodin. We are not affiliated with, owned by, or operated by any listed vendor.",
+    stance: "Independent stance",
+    stanceBody:
+      "Listings, rankings, and calculator results follow verified meters. A vendor cannot buy a better verdict, a higher calculator result, or a quieter license warning.",
+    editorial: "Editorial policy",
+    editorialItems: [
+      "We publish only numbers we can check on a vendor's official pricing page, credit docs, or license terms.",
+      "If a meter is missing or contradictory, we say so instead of filling the gap with a guess.",
+      "Guides read from one pricing snapshot so the homepage calculator and the tool pages stay aligned.",
+      "Corrections are welcome. Include the page URL and the vendor table you want rechecked.",
+    ],
+    method: "How we verify pricing and credits",
+    methodBody: `Every published plan price, monthly credit allotment, and per-task credit cost is checked against the vendor's official pricing page or credit documentation. The current snapshot is dated ${verified}. Recheck the live vendor page before you buy, because list prices and default models can change.`,
+    sources: "Official sources used for the current snapshot",
+    cost: "How cost-per-model is calculated",
+    costBody:
+      "Sticker plan prices are not the comparison. We price a finished asset on the meter you will actually spend.",
+    costItems: [
+      "Meshy 7.5 web: paid plans default to Ultra 2K, so the mesh starts at 25 credits. A 2K/4K texture adds 10 credits and an 8K texture adds 15. Web remesh, rigging, and basic animate stay at 0 credits. A production textured model usually lands at 30–35 credits, not 20.",
+      "Tripo H3.5 Studio: generation is 30 credits. Rigging adds 20, Smart UV adds 20, and Smart Mesh P2.0 adds 100. Studio credits and API dollars are separate meters.",
+      "Tripo H3.5 API: $0.30 untextured, $0.40 with standard texture, and $0.60 with 8K Ultra texture.",
+      "3D AI Studio: web credits depend on the engine inside the workspace. Prism 3.1 is 35 credits; Meshy 7.5 inside Studio is 40. API billing is $1 = 100 credits.",
+      "Hyper3D Rodin: a standard Gen-2.5 model is 0.5 credit. Creator is $30/mo for 30 credits. Full API access starts on Business.",
+    ],
+    contact: "Contact",
+    contactBody: "Editorial questions, pricing corrections, and partnership notes go to",
+    disclosure: "Read the affiliate disclosure",
+    priceWatch: "Open Price Watch",
+    commercial: "Open the commercial-use matrix",
   },
   ja: {
     title: "AI 3D Compareについて",
-    lede: "重い計算が必要なAI 3D生成ツールの、独立したコストメモです。",
-    crumb: "このサイトについて",
-    p1: "AI 3D Compareは、Meshy AI、Tripo AI、3D AI Studio、Hyper3D Rodinの実コストを追います。Lumaなどのツールは、料金メーターを確認できてから追加します。",
-    p2: "公式ページは価格、初期モデル、ライセンスが変わります。各ガイドは同じ料金スナップショットを読みます。",
-    p3: "アフィリエイト報酬を得る場合があります。それでも公開するクレジット計算は変えません。",
-    disclosure: "アフィリエイト開示",
+    crumb: "このサイトと調査方法",
+    intro:
+      "AI 3D Compareは、Meshy AI、Tripo AI、3D AI Studio、Hyper3D Rodinを扱う独立したディレクトリと実コスト比較サイトです。掲載企業との資本関係や運営上の所属はありません。",
+    stance: "独立した立場",
+    stanceBody:
+      "掲載、順位、計算機の結果は確認済みのメーターに従います。報酬で結論を良くしたり、計算機の数字を変えたり、ライセンス上の注意を弱めたりはしません。",
+    editorial: "編集方針",
+    editorialItems: [
+      "公式の料金ページ、クレジット文書、ライセンス条項で確認できる数字だけを掲載します。",
+      "メーターが欠けている、または食い違う場合は、推測で埋めずにその旨を書きます。",
+      "各ガイドは同じ料金スナップショットを読み、トップの計算機と各ツールページを揃えます。",
+      "訂正は歓迎します。ページURLと、再確認してほしい公式表を書いてください。",
+    ],
+    method: "料金とクレジットの確認方法",
+    methodBody: `掲載するプラン価格、月間クレジット、作業ごとの消費は、各社の公式料金ページまたはクレジット文書と照合します。現在のスナップショット日付は${verified}です。表示価格や初期モデルは変わることがあるので、購入前に公式ページを再確認してください。`,
+    sources: "現在のスナップショットで使った公式ソース",
+    cost: "1モデルあたりコストの出し方",
+    costBody: "比較するのは月額の表示価格ではなく、実際に使うメーター上の完成アセットです。",
+    costItems: [
+      "Meshy 7.5 Web：有料プランの初期値はUltra 2Kで、メッシュは25クレジットから。2K/4Kテクスチャは+10、8Kは+15。Webのリメッシュ、リギング、基本アニメは0クレジット。使えるテクスチャ付きモデルは20ではなく30〜35クレジットが目安です。",
+      "Tripo H3.5 Studio：生成は30クレジット。リギング+20、Smart UV+20、Smart Mesh P2.0+100。StudioクレジットとAPIドルは別メーターです。",
+      "Tripo H3.5 API：テクスチャなし$0.30、標準テクスチャ$0.40、8K Ultraは$0.60。",
+      "3D AI Studio：作業場内のエンジンでWebクレジットが変わります。Prism 3.1は35、Studio内のMeshy 7.5は40。APIは$1 = 100クレジットです。",
+      "Hyper3D Rodin：標準のGen-2.5は0.5クレジット。Creatorは月額$30で30クレジット。本格的なAPIはBusinessからです。",
+    ],
+    contact: "連絡先",
+    contactBody: "編集上の質問、料金の訂正、提携の連絡はこちらへ",
+    disclosure: "アフィリエイト開示を読む",
+    priceWatch: "料金ウォッチを開く",
+    commercial: "商用利用の対照表を開く",
   },
   zh: {
     title: "关于 AI 3D Compare",
-    lede: "面向重计算 AI 3D 生成器的独立成本笔记。",
-    crumb: "关于本站",
-    p1: "AI 3D Compare 追踪 Meshy AI、Tripo AI、3D AI Studio 和 Hyper3D Rodin 的真实成本。Luma 等工具，要等价目核能对上再加页。",
-    p2: "厂商页面会改价格、默认模型和授权条款。每篇指南都读取同一份定价快照。",
-    p3: "我们可能获得联盟佣金。公开的积分算法不会因此改口。",
-    disclosure: "联盟披露",
+    crumb: "关于本站与核验方法",
+    intro:
+      "AI 3D Compare 是独立的导航目录和真实成本对比站，覆盖 Meshy AI、Tripo AI、3D AI Studio 与 Hyper3D Rodin。我们不隶属于、也不由任何上榜厂商拥有或运营。",
+    stance: "独立立场",
+    stanceBody:
+      "收录、排序和计算器结果只跟核验过的价目走。厂商不能靠合作买到更好的结论、改计算器数字，或淡化授权提醒。",
+    editorial: "编辑政策",
+    editorialItems: [
+      "只发布能在厂商官方定价页、积分文档或授权条款里核对的数字。",
+      "价目缺失或互相矛盾时，我们会写明，而不会用猜测补上。",
+      "各篇指南读取同一份定价快照，首页计算器和工具页保持一致。",
+      "欢迎更正。请附上页面链接，以及需要复核的官方表格。",
+    ],
+    method: "定价和积分如何核验",
+    methodBody: `公开的套餐价格、月度积分和单次任务消耗，都会对照厂商官方定价页或积分文档。当前快照日期是 ${verified}。标价和默认模型可能变化，购买前请再打开官方页面确认。`,
+    sources: "当前快照使用的官方来源",
+    cost: "单模型成本怎么算",
+    costBody: "对比的不是套餐标价，而是你真正会花掉的那套计量里，做出一个成品资产的成本。",
+    costItems: [
+      "Meshy 7.5 网页端：付费档默认 Ultra 2K，网格从 25 积分起。2K/4K 贴图加 10，8K 加 15。网页重拓扑、绑定和基础动画保持 0 积分。能用的贴图模型通常是 30–35 积分，不是 20。",
+      "Tripo H3.5 Studio：生成 30 积分。绑定加 20，Smart UV 加 20，Smart Mesh P2.0 加 100。Studio 积分和 API 美元是两套计量。",
+      "Tripo H3.5 API：无贴图 $0.30，标准贴图 $0.40，8K Ultra 为 $0.60。",
+      "3D AI Studio：网页积分取决于工作台里的引擎。Prism 3.1 是 35 积分；Studio 内的 Meshy 7.5 是 40。API 按 $1 = 100 积分计费。",
+      "Hyper3D Rodin：标准 Gen-2.5 模型是 0.5 积分。Creator 为每月 $30、30 积分。完整 API 从 Business 开始。",
+    ],
+    contact: "联系方式",
+    contactBody: "编辑问题、定价更正和合作说明请发到",
+    disclosure: "阅读联盟披露",
+    priceWatch: "打开价格观察",
+    commercial: "打开商用授权对照表",
   },
 }[locale];
+
+const sources = [
+  { label: "Meshy pricing", href: pricing.sources.meshyPricing },
+  { label: "Meshy web credits", href: pricing.sources.meshyWebCredits },
+  { label: "Tripo pricing", href: pricing.sources.tripoPricing },
+  { label: "Tripo Studio credits", href: pricing.sources.tripoStudioCredits },
+  { label: "3D AI Studio pricing", href: pricing.sources.studioPricing },
+  { label: "Hyper3D Rodin pricing", href: pricing.sources.rodinPricing },
+];
 ---
-<PageHeader locale={locale} path="/about" icon="📘" title={t.title} crumbs={[{ label: t.crumb }]} />
+<PageHeader locale={locale} path="/about" title={t.title} crumbs={[{ label: t.crumb }]} />
 <article class="prose">
-  <p>{t.p1}</p>
-  <p>{t.p2}</p>
+  <p>{t.intro}</p>
+  <h2>{t.stance}</h2>
+  <p>{t.stanceBody}</p>
+  <h2>{t.editorial}</h2>
+  <ul>
+    {t.editorialItems.map((item) => <li>{item}</li>)}
+  </ul>
+  <h2>{t.method}</h2>
+  <p>{t.methodBody}</p>
+  <h3>{t.sources}</h3>
+  <ul>
+    {sources.map((source) => (
+      <li>
+        <a href={source.href} rel="noopener noreferrer" target="_blank">{source.label}</a>
+      </li>
+    ))}
+  </ul>
+  <h2>{t.cost}</h2>
+  <p>{t.costBody}</p>
+  <ul>
+    {t.costItems.map((item) => <li>{item}</li>)}
+  </ul>
   <Callout icon="🔗">
     <p>
-      {t.p3}{" "}
+      {t.contactBody}{" "}
+      <a href="mailto:hello@ai3dcompare.com">hello@ai3dcompare.com</a>.
+    </p>
+    <p>
       <a href={localizedPath(locale, "/affiliate-disclosure")}>{t.disclosure}</a>
+      {" · "}
+      <a href={localizedPath(locale, "/price-watch")}>{t.priceWatch}</a>
+      {" · "}
+      <a href={localizedPath(locale, "/commercial-use")}>{t.commercial}</a>
     </p>
   </Callout>
 </article>

@@ -1,7 +1,7 @@
 ---
 import PageHeader from "../components/PageHeader.astro";
 import Callout from "../components/Callout.astro";
-import type { Locale } from "../lib/locale";
+import { localizedPath, type Locale } from "../lib/locale";
 
 interface Props {
   locale: Locale;
@@ -11,60 +11,74 @@ const { locale } = Astro.props;
 const t = {
   en: {
     title: "Affiliate disclosure",
-    lede: "Commissions never rewrite the credit math.",
     crumb: "Affiliate disclosure",
-    intro: "Some buttons on this site are affiliate links. If you click through and later subscribe or buy credits, AI 3D Compare may earn a commission at no extra cost to you.",
+    intro:
+      "Some outbound links on AI 3D Compare are affiliate links. If you click through and later subscribe, buy credits, or complete another qualifying purchase, we may earn a commission. You do not pay extra because of that commission.",
+    ftc: "FTC disclosure",
+    ftcBody:
+      "This page is the site-wide disclosure required when a publisher may receive compensation for recommending a product. Affiliate buttons are marked with rel=\"sponsored\". A commission never changes calculator math, ranking order, license warnings, or the verified credit tables.",
     programs: "Covered tools",
-    tools: [
-      "Meshy AI",
-      "Tripo AI",
-      "3D AI Studio",
-      "Hyper3D (Rodin)",
-    ],
+    tools: ["Meshy AI", "Tripo AI", "3D AI Studio", "Hyper3D (Rodin)"],
     how: "How recommendations work",
-    howBody: "Guides rank tools by verified credits, plan limits, and workflow cost. A commission does not buy a better verdict. Tracking links live in one config file so destinations can be updated without rewriting page copy.",
+    howBody:
+      "Guides rank tools by verified credits, plan limits, license terms, and workflow cost. Tracking links live in one config file so destinations can be updated without rewriting page copy. Sponsorship, if booked later, stays labeled and still cannot buy a better verdict.",
+    more: "Related pages",
+    about: "About and methodology",
+    terms: "Terms of use",
   },
   ja: {
     title: "アフィリエイト開示",
-    lede: "報酬でクレジット計算は書き換えません。",
     crumb: "アフィリエイト開示",
-    intro: "このサイトの一部ボタンはアフィリエイトリンクです。クリック後に登録やクレジット購入があると、追加料金なしでAI 3D Compareが報酬を得る場合があります。",
+    intro:
+      "AI 3D Compareの一部の外部リンクはアフィリエイトリンクです。クリック後に登録、クレジット購入、その他の対象購入があると、報酬を得る場合があります。その報酬であなたの支払額が増えることはありません。",
+    ftc: "FTCに沿った開示",
+    ftcBody:
+      "商品を勧めて対価を得る可能性がある場合の、サイト全体の開示です。アフィリエイトボタンには rel=\"sponsored\" を付けます。報酬は計算機の計算、順位、ライセンス上の注意、確認済みクレジット表を変えません。",
     programs: "対象ツール",
-    tools: [
-      "Meshy AI",
-      "Tripo AI",
-      "3D AI Studio",
-      "Hyper3D (Rodin)",
-    ],
+    tools: ["Meshy AI", "Tripo AI", "3D AI Studio", "Hyper3D (Rodin)"],
     how: "推奨の決め方",
-    howBody: "ガイドは確認済みクレジット、プラン制限、制作コストで並べます。報酬があっても結論は良くなりません。追跡リンクは1つの設定ファイルに置き、本文を書き換えずに行き先を更新できます。",
+    howBody:
+      "ガイドは確認済みクレジット、プラン制限、ライセンス、制作コストで並べます。追跡リンクは1つの設定ファイルに置き、本文を書き換えずに行き先を更新できます。後日スポンサー枠を出す場合も表記し、結論は買い取れません。",
+    more: "関連ページ",
+    about: "このサイトと調査方法",
+    terms: "利用規約",
   },
   zh: {
     title: "联盟披露",
-    lede: "佣金不会改写积分算法。",
     crumb: "联盟披露",
-    intro: "本站部分按钮是联盟链接。你点进去后如果订阅或购买积分，AI 3D Compare 可能获得佣金，你不会因此多付钱。",
+    intro:
+      "AI 3D Compare 上的部分外链是联盟链接。你点进去后如果订阅、购买积分或完成其他符合条件的购买，我们可能获得佣金。你不会因为这笔佣金多付钱。",
+    ftc: "符合 FTC 要求的披露",
+    ftcBody:
+      "当发布者可能因推荐产品获得报酬时，需要这份全站披露。联盟按钮带有 rel=\"sponsored\"。佣金不会改计算器算法、排序、授权提醒或已核验的积分表。",
     programs: "覆盖工具",
-    tools: [
-      "Meshy AI",
-      "Tripo AI",
-      "3D AI Studio",
-      "Hyper3D (Rodin)",
-    ],
+    tools: ["Meshy AI", "Tripo AI", "3D AI Studio", "Hyper3D (Rodin)"],
     how: "推荐怎么定",
-    howBody: "指南按核验积分、套餐限制和工作流成本排序。有佣金，结论也不会更好。追踪链接集中在一个配置文件里，改落地页不用重写正文。",
+    howBody:
+      "指南按核验积分、套餐限制、授权条款和工作流成本排序。追踪链接集中在一个配置文件里，改落地页不用重写正文。以后如果出现赞助位，也会标明，并且仍然买不到更好的结论。",
+    more: "相关页面",
+    about: "关于本站与核验方法",
+    terms: "使用条款",
   },
 }[locale];
 ---
-<PageHeader locale={locale} path="/affiliate-disclosure" icon="📎" title={t.title} crumbs={[{ label: t.crumb }]} />
+<PageHeader locale={locale} path="/affiliate-disclosure" title={t.title} crumbs={[{ label: t.crumb }]} />
 <article class="prose">
   <Callout icon="ℹ️"><p>{t.intro}</p></Callout>
+  <h2>{t.ftc}</h2>
+  <p>{t.ftcBody}</p>
   <h2>{t.programs}</h2>
   <ul>
     {t.tools.map((tool) => <li>{tool}</li>)}
   </ul>
   <h2>{t.how}</h2>
   <p>{t.howBody}</p>
+  <h2>{t.more}</h2>
+  <p>
+    <a href={localizedPath(locale, "/about")}>{t.about}</a>
+    {" · "}
+    <a href={localizedPath(locale, "/terms")}>{t.terms}</a>
+  </p>
   <p>
     <a href="mailto:hello@ai3dcompare.com">hello@ai3dcompare.com</a>
   </p>

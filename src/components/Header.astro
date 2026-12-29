@@ -11,13 +11,7 @@ const { locale, path } = Astro.props;
 const copy = getCopy(locale);
 const home = localizedPath(locale, "/");
 const toolsHref = path === "/" ? "#directory" : `${home}#directory`;
-const pricingHref = path === "/" ? "#pricing" : `${home}#pricing`;
 const calculatorHref = path === "/" ? "#calculator" : `${home}#calculator`;
-const pricingOpen =
-  path === "/meshy-ai-pricing" ||
-  path === "/tripo-ai-pricing" ||
-  path === "/3d-ai-studio-pricing" ||
-  path === "/hyper3d-rodin-pricing";
 const compareOpen =
   path === "/meshy-vs-tripo" ||
   path === "/rodin-vs-meshy" ||
@@ -57,10 +51,23 @@ const currentLang = langs.find((item) => item.locale === locale) ?? langs[0];
             {copy.ui.nav.compare}
           </a>
         </li>
-        <li>
-          <a href={pricingHref} aria-current={pricingOpen ? "page" : undefined}>{copy.ui.nav.pricing}</a>
-        </li>
         <li><a href={calculatorHref}>{copy.ui.nav.calculator}</a></li>
+        <li>
+          <a
+            href={localizedPath(locale, "/commercial-use")}
+            aria-current={path === "/commercial-use" ? "page" : undefined}
+          >
+            {copy.ui.nav.commercialUse}
+          </a>
+        </li>
+        <li>
+          <a
+            href={localizedPath(locale, "/price-watch")}
+            aria-current={path === "/price-watch" ? "page" : undefined}
+          >
+            {copy.ui.nav.priceWatch}
+          </a>
+        </li>
         <li class="menu-submit">
           <a href={localizedPath(locale, "/submit")} data-track-nav="submit">{copy.ui.nav.submit}</a>
         </li>

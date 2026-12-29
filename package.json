@@ -6,7 +6,7 @@
   "description": "AI 3D generator cost and comparison site for ai3dcompare.com",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/copy-locale-index.mjs",
+    "build": "node scripts/generate-sitemap.mjs && astro build && node scripts/copy-locale-index.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

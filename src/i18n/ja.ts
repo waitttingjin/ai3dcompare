@@ -19,12 +19,18 @@ export const ja: SiteCopy = {
       compare: "比較",
       pricing: "料金",
       calculator: "計算機",
+      commercialUse: "商用利用",
+      priceWatch: "料金ウォッチ",
       submit: "ツール掲載",
       advertise: "広告 / スポンサー",
+      advertiseShort: "広告掲載",
       about: "このサイトについて",
+      aboutMethodology: "このサイトと調査方法",
       contact: "お問い合わせ",
       privacy: "プライバシー",
+      terms: "利用規約",
       affiliate: "アフィリエイト開示",
+      llmsTxt: "llms.txt",
       menu: "メニュー",
       skip: "本文へスキップ",
       language: "言語",
@@ -143,9 +149,16 @@ export const ja: SiteCopy = {
       bestForMultiModel: "マルチモデル＆API",
     },
     footerBlurb: "AI 3D生成ツールの独立ディレクトリと、本当のコスト比較サイトです。",
+    footerDisclaimer:
+      "データは各社の公式料金ページと照合しています。一部リンクはアフィリエイトです。",
+    footerCopyright: "© 2026 AI 3D Compare · ai3dcompare.com",
     guides: "ガイド",
     site: "サイト",
     comparisons: "比較",
+    comparisonsGuides: "比較とガイド",
+    toolsPricing: "ツール / 料金",
+    resources: "リソース",
+    aboutLegal: "サイト情報と法務",
     languages: "言語",
     legal: "法務とアフィリエイト",
     affiliateNote: "一部リンクはアフィリエイトです。結論は報酬ではなく、確認済みの料金メーターに合わせます。",
@@ -219,23 +232,38 @@ export const ja: SiteCopy = {
         "3D AI StudioとTripo AIの比較。集約ワークスペースのクレジットと$1=100 APIクレジット、H3.5 Studioクレジット、Tripo APIのドル建て。",
     },
     "/about": {
-      title: "このサイトについて",
+      title: "AI 3D Compareについてと調査方法",
       description:
-        "AI 3D Compareは、Meshy AI、Tripo AI、3D AI Studio、Hyper3D Rodinの実際のクレジットとAPIコストを追う独立サイトです。",
+        "Meshy、Tripo、3D AI Studio、Hyper3D Rodinを扱う独立サイトです。料金とクレジットは各社の公式料金ページで確認します。",
     },
     "/contact": {
       title: "お問い合わせ",
       description: "料金の訂正、提携、プライバシーの連絡は hello@ai3dcompare.com まで。",
     },
     "/privacy": {
-      title: "プライバシー",
+      title: "プライバシーポリシー",
       description:
-        "ai3dcompare.comのプライバシーポリシー。静的サイト、ブラウザ内計算機、アフィリエイトリンク、標準的なホスティングログについて。",
+        "ai3dcompare.comのプライバシーポリシー。GA4 G-KFYY46ZJ96、Cloudflare Web Analytics、ブラウザ内計算機。個人データは販売しません。",
+    },
+    "/terms": {
+      title: "利用規約と料金の免責",
+      description:
+        "AI 3D Compareの利用規約。価格とクレジット規則は変わることがあります。購入前に各社の公式料金ページを確認してください。",
     },
     "/affiliate-disclosure": {
       title: "アフィリエイト開示",
       description:
-        "AI 3D CompareはMeshy AI、Tripo AI、3D AI Studio、Hyper3D Rodinのアフィリエイト報酬を得る場合があります。料金表は確認済み価格に基づきます。",
+        "一部の外部リンクはアフィリエイトです。追加料金なしで報酬を得る場合があります。順位と計算機の計算は独立しています。",
+    },
+    "/price-watch": {
+      title: "料金ウォッチ：確認済み料金とクレジット記録",
+      description:
+        "Meshy、Tripo、3D AI Studio、Hyper3D Rodinの2026年12月確認済み料金とクレジット更新メモ。変更の報告は hello@ai3dcompare.com へ。",
+    },
+    "/commercial-use": {
+      title: "商用利用とライセンス対照表",
+      description:
+        "Meshy、Tripo、3D AI Studio、Hyper3D Rodinの無料と有料の商用権、帰属表示、公開と非公開、書き出し形式。",
     },
     "/submit": {
       title: "AI 3Dツールの掲載申請",

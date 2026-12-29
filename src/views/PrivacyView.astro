@@ -1,6 +1,7 @@
 ---
 import PageHeader from "../components/PageHeader.astro";
 import type { Locale } from "../lib/locale";
+import { GA4_MEASUREMENT_ID } from "../config/analytics";
 
 interface Props {
   locale: Locale;
@@ -10,54 +11,91 @@ const { locale } = Astro.props;
 const t = {
   en: {
     title: "Privacy policy",
-    lede: "Last updated: Dec 29, 2026.",
     crumb: "Privacy",
-    intro: "AI 3D Compare is a static website. The cost calculator runs in your browser. We do not require an account and we do not store the numbers you type into the calculator.",
+    updated: "Last updated: Dec 29, 2026.",
+    intro:
+      "AI 3D Compare is a static website. The cost calculator runs in your browser. We do not require an account, we do not sell personal data, and we do not store the numbers you type into the calculator.",
+    analytics: "Analytics",
+    analyticsBody: `This site uses Google Analytics 4 (${GA4_MEASUREMENT_ID}) and Cloudflare Web Analytics to understand aggregate traffic, language switches, calculator use, and outbound affiliate clicks. These tools may process IP address, device, browser, and page-view data. We do not use analytics to sell personal information.`,
     hosting: "Hosting and logs",
-    hostingBody: "The site is served by Cloudflare Pages. Cloudflare may process IP addresses, request URLs, and basic technical logs to deliver and secure the site.",
+    hostingBody:
+      "The site is served by Cloudflare Pages. Cloudflare may process IP addresses, request URLs, and basic technical logs to deliver and secure the site. Cloudflare Web Analytics is cookieless at the beacon layer and is used for aggregate performance and traffic counts.",
+    cookies: "Cookies and local storage",
+    cookiesBody:
+      "Google Analytics may set cookies according to Google's policies. The language switcher can store a language preference in localStorage under ai3d_lang_pref. That preference stays on your device and is not sold.",
     affiliate: "Affiliate links",
-    affiliateBody: "Outbound buttons to Meshy AI and Tripo AI may include affiliate tracking. Those vendors and networks have their own privacy policies.",
+    affiliateBody:
+      "Outbound buttons to Meshy AI, Tripo AI, 3D AI Studio, and Hyper3D Rodin may include affiliate tracking. Those vendors and networks have their own privacy policies.",
     email: "Email",
     emailBody: "If you write to hello@ai3dcompare.com, we use the message only to reply and to fix the site.",
+    sale: "No sale of personal data",
+    saleBody: "We do not sell, rent, or trade personal data. We do not run a user account database.",
     contact: "Contact",
   },
   ja: {
     title: "プライバシーポリシー",
-    lede: "最終更新：2026年12月29日。",
     crumb: "プライバシー",
-    intro: "AI 3D Compareは静的サイトです。コスト計算機はブラウザ内で動きます。アカウントは不要で、入力した数字も保存しません。",
+    updated: "最終更新：2026年12月29日。",
+    intro:
+      "AI 3D Compareは静的サイトです。コスト計算機はブラウザ内で動きます。アカウントは不要で、個人データを販売せず、入力した数字も保存しません。",
+    analytics: "アクセス解析",
+    analyticsBody: `このサイトはGoogle Analytics 4（${GA4_MEASUREMENT_ID}）とCloudflare Web Analyticsを使い、全体の流入、言語切替、計算機の利用、外部アフィリエイトクリックを把握します。IPアドレス、端末、ブラウザ、閲覧ページが処理される場合があります。解析データを個人情報の販売には使いません。`,
     hosting: "ホスティングとログ",
-    hostingBody: "配信はCloudflare Pagesです。Cloudflareはサイトの配信と保護のため、IPアドレス、リクエストURL、基本的な技術ログを処理する場合があります。",
+    hostingBody:
+      "配信はCloudflare Pagesです。Cloudflareはサイトの配信と保護のため、IPアドレス、リクエストURL、基本的な技術ログを処理する場合があります。Cloudflare Web Analyticsはビーコン層でCookieを使わず、全体の性能と流入数の把握に使います。",
+    cookies: "Cookieとローカル保存",
+    cookiesBody:
+      "Google AnalyticsはGoogleの方針に従ってCookieを設定する場合があります。言語切替は、端末のlocalStorageに ai3d_lang_pref として言語設定を保存できます。この設定は端末内に留まり、販売しません。",
     affiliate: "アフィリエイトリンク",
-    affiliateBody: "Meshy AIとTripo AIへのボタンは、アフィリエイト計測を含む場合があります。各社とネットワークには独自のプライバシーポリシーがあります。",
+    affiliateBody:
+      "Meshy AI、Tripo AI、3D AI Studio、Hyper3D Rodinへのボタンは、アフィリエイト計測を含む場合があります。各社とネットワークには独自のプライバシーポリシーがあります。",
     email: "メール",
     emailBody: "hello@ai3dcompare.com への連絡は、返信とサイト修正のためだけに使います。",
+    sale: "個人データの非販売",
+    saleBody: "個人データを販売、貸与、交換しません。ユーザーアカウントのデータベースも持ちません。",
     contact: "連絡先",
   },
   zh: {
     title: "隐私政策",
-    lede: "最近更新：2026 年 12 月 29 日。",
     crumb: "隐私政策",
-    intro: "AI 3D Compare 是静态网站。成本计算器在浏览器里运行。我们不要求注册，也不保存你输入的数字。",
+    updated: "最近更新：2026 年 12 月 29 日。",
+    intro:
+      "AI 3D Compare 是静态网站。成本计算器在浏览器里运行。我们不要求注册，不出售个人数据，也不保存你输入的数字。",
+    analytics: "分析统计",
+    analyticsBody: `本站使用 Google Analytics 4（${GA4_MEASUREMENT_ID}）和 Cloudflare Web Analytics，了解总体流量、语言切换、计算器使用和外链联盟点击。这些工具可能处理 IP 地址、设备、浏览器和页面浏览数据。我们不会用分析数据出售个人信息。`,
     hosting: "托管与日志",
-    hostingBody: "站点由 Cloudflare Pages 托管。Cloudflare 可能处理 IP 地址、请求 URL 和基础技术日志，用于分发和保护站点。",
+    hostingBody:
+      "站点由 Cloudflare Pages 托管。Cloudflare 可能处理 IP 地址、请求 URL 和基础技术日志，用于分发和保护站点。Cloudflare Web Analytics 在信标层不使用 Cookie，只用于汇总性能和流量计数。",
+    cookies: "Cookie 与本地存储",
+    cookiesBody:
+      "Google Analytics 可能按其政策设置 Cookie。语言切换可以把偏好写进本机 localStorage 的 ai3d_lang_pref。这项偏好留在你的设备上，不会被出售。",
     affiliate: "联盟链接",
-    affiliateBody: "通往 Meshy AI 和 Tripo AI 的按钮可能带联盟追踪。这些厂商和网络有各自的隐私政策。",
+    affiliateBody:
+      "通往 Meshy AI、Tripo AI、3D AI Studio 和 Hyper3D Rodin 的按钮可能带联盟追踪。这些厂商和网络有各自的隐私政策。",
     email: "邮件",
     emailBody: "你写到 hello@ai3dcompare.com 的内容，只用于回复和修正站点。",
+    sale: "不出售个人数据",
+    saleBody: "我们不出售、出租或交换个人数据，也没有用户账户数据库。",
     contact: "联系方式",
   },
 }[locale];
 ---
-<PageHeader locale={locale} path="/privacy" icon="🔒" title={t.title} crumbs={[{ label: t.crumb }]} />
+<PageHeader locale={locale} path="/privacy" title={t.title} crumbs={[{ label: t.crumb }]} />
 <article class="prose">
+  <p class="note">{t.updated}</p>
   <p>{t.intro}</p>
+  <h2>{t.analytics}</h2>
+  <p>{t.analyticsBody}</p>
   <h2>{t.hosting}</h2>
   <p>{t.hostingBody}</p>
+  <h2>{t.cookies}</h2>
+  <p>{t.cookiesBody}</p>
   <h2>{t.affiliate}</h2>
   <p>{t.affiliateBody}</p>
   <h2>{t.email}</h2>
   <p>{t.emailBody}</p>
+  <h2>{t.sale}</h2>
+  <p>{t.saleBody}</p>
   <h2>{t.contact}</h2>
   <p>
     <a href="mailto:hello@ai3dcompare.com">hello@ai3dcompare.com</a>

@@ -1,0 +1,63 @@
+# AI 3D Compare
+
+> Independent directory and real-cost hub for Meshy AI, Tripo AI, 3D AI Studio, and Hyper3D Rodin. Pricing, credits, and license notes are checked against each vendor's official pricing page. Last verified: Dec 29, 2026. AI 3D Compare is not affiliated with any listed vendor.
+
+Base URL: https://ai3dcompare.com/
+
+Canonical site: https://ai3dcompare.com
+Contact: hello@ai3dcompare.com
+Languages: English at `/`, Japanese at `/ja/`, Simplified Chinese at `/zh/`
+The homepage `/` does not auto-redirect by browser language.
+
+Verified December 2026 baseline:
+
+- Meshy 7.5 web: Free is 100 credits and no API. Current Meshy docs describe Free outputs as CC BY 4.0 with attribution. Pro is $20/mo for 1,000 credits. Paid plans default to Ultra 2K, so the mesh starts at 25 credits. A 2K/4K texture adds 10 credits. Web remesh, rigging, and basic animate stay at 0 credits. A production textured model usually costs 30-35 credits, not 20. Monthly credits expire at month-end; Extra Credits never expire.
+- Tripo AI: Free is 200 credits, public models, non-commercial use, and H2.5 export only. Pro is $20/mo for 3,000 credits. H3.5 Preview is 30 Studio credits; rigging adds 20. API H3.5 is $0.30 untextured or $0.40 with standard texture. Studio credits and API dollars are separate meters.
+- 3D AI Studio: Free signup credits typically cover 3-5 models and are personal, non-commercial. Basic is $19/mo for 1,000 credits. Paid plans include a perpetual commercial license. Prism 3.1 is 35 web credits. API billing is $1 = 100 credits with no subscription required. Subscription credits do not roll over.
+- Hyper3D Rodin: Free allows previews, legacy export, and 10 private assets. Commercial export needs a paid plan. Creator is $30/mo for 30 credits. A standard Gen-2.5 model is 0.5 credit. Full API access starts on Business at $120/mo. Exports include GLB, FBX, OBJ, USDZ, STL, and 3MF.
+
+Some outbound vendor links are affiliate links. Commissions do not change calculator math or rankings. Always confirm the live vendor pricing page before purchasing.
+
+## Core pages
+
+- [Homepage and cost calculator](https://ai3dcompare.com/): Directory, monthly cost calculator, and Meshy vs Tripo credit snapshot
+- [About and methodology](https://ai3dcompare.com/about): Independent stance, editorial policy, official sources, and cost-per-model method
+- [Price Watch](https://ai3dcompare.com/price-watch): Verified December 2026 pricing snapshot, credit-reset notes, and change reports
+- [Commercial use and license matrix](https://ai3dcompare.com/commercial-use): Free vs paid commercial rights, attribution, visibility, and export formats
+
+## Pricing pages
+
+- [Meshy AI pricing](https://ai3dcompare.com/meshy-ai-pricing): Meshy 7.5 web credits, plans, texture add-ons, and free rigging
+- [Tripo AI pricing](https://ai3dcompare.com/tripo-ai-pricing): Studio plans, H3.5 credits, and API dollar prices
+- [3D AI Studio pricing](https://ai3dcompare.com/3d-ai-studio-pricing): Aggregator plans, engine credit costs, and pay-as-you-go API
+- [Hyper3D Rodin pricing](https://ai3dcompare.com/hyper3d-rodin-pricing): Creator and Business plans, Gen-2.5 credits, and print export
+
+## Comparisons
+
+- [Meshy vs Tripo](https://ai3dcompare.com/meshy-vs-tripo): Real credit cost, textures, and free Meshy web rigging vs Tripo H3.5
+- [Rodin vs Meshy](https://ai3dcompare.com/rodin-vs-meshy): Rodin precision and print export vs Meshy 7.5 credits
+- [Rodin vs Tripo](https://ai3dcompare.com/rodin-vs-tripo): Rodin print prep and Business API vs Tripo H3.5 volume
+- [3D AI Studio vs Meshy](https://ai3dcompare.com/3d-ai-studio-vs-meshy): Multi-model workspace credits vs native Meshy 7.5
+- [3D AI Studio vs Tripo](https://ai3dcompare.com/3d-ai-studio-vs-tripo): Aggregator credits vs Tripo Studio and API meters
+
+## Trust and compliance
+
+- [Affiliate disclosure](https://ai3dcompare.com/affiliate-disclosure): FTC-style disclosure; commissions never change rankings or calculator math
+- [Privacy policy](https://ai3dcompare.com/privacy): GA4 G-KFYY46ZJ96, Cloudflare Web Analytics, no sale of personal data
+- [Terms of use](https://ai3dcompare.com/terms): Pricing disclaimer; confirm each vendor's official pricing page before buying
+- [Contact](https://ai3dcompare.com/contact): Corrections and partnership notes
+
+## Localized editions
+
+- [Japanese homepage](https://ai3dcompare.com/ja): Japanese edition of the calculator and directory
+- [Japanese Price Watch](https://ai3dcompare.com/ja/price-watch): Japanese pricing verification log
+- [Japanese commercial use](https://ai3dcompare.com/ja/commercial-use): Japanese license matrix
+- [Chinese homepage](https://ai3dcompare.com/zh): Simplified Chinese edition of the calculator and directory
+- [Chinese Price Watch](https://ai3dcompare.com/zh/price-watch): Chinese pricing verification log
+- [Chinese commercial use](https://ai3dcompare.com/zh/commercial-use): Chinese license matrix
+
+## Optional
+
+- [Sitemap](https://ai3dcompare.com/sitemap.xml): Full EN/JA/ZH URL list with hreflang alternates
+- [Submit a tool](https://ai3dcompare.com/submit): Directory review for tools with public pricing
+- [Advertise](https://ai3dcompare.com/advertise): Labeled sponsorship that does not change rankings

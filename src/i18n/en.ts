@@ -19,12 +19,18 @@ export const en: SiteCopy = {
       compare: "Compare",
       pricing: "Pricing",
       calculator: "Calculator",
+      commercialUse: "Commercial Use",
+      priceWatch: "Price Watch",
       submit: "Submit a Tool",
       advertise: "Advertise / Sponsor",
+      advertiseShort: "Advertise",
       about: "About",
+      aboutMethodology: "About & Methodology",
       contact: "Contact",
       privacy: "Privacy",
-      affiliate: "Affiliate disclosure",
+      terms: "Terms",
+      affiliate: "Affiliate Disclosure",
+      llmsTxt: "llms.txt",
       menu: "Menu",
       skip: "Skip to main content",
       language: "Language",
@@ -143,9 +149,16 @@ export const en: SiteCopy = {
       bestForMultiModel: "Multi-model & API",
     },
     footerBlurb: "Independent directory and real-cost hub for AI 3D generators.",
+    footerDisclaimer:
+      "Data checked against each vendor's official pricing page. Some links are affiliate links.",
+    footerCopyright: "© 2026 AI 3D Compare · ai3dcompare.com",
     guides: "Guides",
     site: "Site",
     comparisons: "Comparisons",
+    comparisonsGuides: "Comparisons & Guides",
+    toolsPricing: "Tools / Pricing",
+    resources: "Resources",
+    aboutLegal: "About & Legal",
     languages: "Languages",
     legal: "Legal & Affiliate",
     affiliateNote: "Affiliate links may earn a commission. Verdicts follow the verified meter, not the payout.",
@@ -219,23 +232,38 @@ export const en: SiteCopy = {
         "3D AI Studio vs Tripo AI: aggregator web credits and $1 = 100 API credits vs Tripo H3.5 Studio credits and dollar-priced Tripo API tasks.",
     },
     "/about": {
-      title: "About",
+      title: "About AI 3D Compare and Editorial Methodology",
       description:
-        "AI 3D Compare is an independent site that tracks real credit and API costs for Meshy AI, Tripo AI, 3D AI Studio, and Hyper3D Rodin.",
+        "Independent, non-affiliated notes on Meshy, Tripo, 3D AI Studio, and Hyper3D Rodin. Pricing and credits are checked against each vendor's official pricing page.",
     },
     "/contact": {
       title: "Contact",
       description: "Contact AI 3D Compare at hello@ai3dcompare.com for corrections, partnership questions, or pricing updates.",
     },
     "/privacy": {
-      title: "Privacy",
+      title: "Privacy Policy",
       description:
-        "Privacy policy for ai3dcompare.com: a static comparison site with a local calculator, affiliate links, and standard hosting logs.",
+        "Privacy policy for ai3dcompare.com: GA4 G-KFYY46ZJ96, Cloudflare Web Analytics, a local calculator, and no sale of personal data.",
+    },
+    "/terms": {
+      title: "Terms of Use and Pricing Disclaimer",
+      description:
+        "Terms of use for AI 3D Compare. Prices and credit rules may change. Always confirm the live vendor pricing page before you buy.",
     },
     "/affiliate-disclosure": {
-      title: "Affiliate disclosure",
+      title: "Affiliate Disclosure",
       description:
-        "AI 3D Compare may earn commissions from Meshy AI, Tripo AI, 3D AI Studio, and Hyper3D Rodin affiliate links. Cost tables stay based on verified pricing.",
+        "Some outbound links are affiliate links. AI 3D Compare may earn a commission at no extra cost to you. Rankings and calculator math stay independent.",
+    },
+    "/price-watch": {
+      title: "Price Watch: Verified Pricing and Credit Log",
+      description:
+        "December 2026 verified pricing and credit-reset notes for Meshy, Tripo, 3D AI Studio, and Hyper3D Rodin. Report a price change to hello@ai3dcompare.com.",
+    },
+    "/commercial-use": {
+      title: "Commercial Use and License Matrix",
+      description:
+        "Free vs paid commercial rights, attribution, public vs private models, and export formats for Meshy, Tripo, 3D AI Studio, and Hyper3D Rodin.",
     },
     "/submit": {
       title: "Submit an AI 3D Tool",
