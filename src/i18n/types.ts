@@ -139,6 +139,8 @@ export interface UiCopy {
   tryTripo: string;
   tryStudio: string;
   tryRodin: string;
+  studioPromo: string;
+  studioPromoCode: string;
   sponsored: string;
   pricingBreakdown: string;
   compareCta: string;

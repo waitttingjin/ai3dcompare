@@ -1387,6 +1387,27 @@ input[type="range"]::-moz-range-thumb {
   margin-top: 1rem;
 }
 
+.studio-promo {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.promo-code {
+  display: inline-block;
+  margin-inline: 0.15rem;
+  padding: 0.08rem 0.48rem;
+  border-radius: 999px;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  font-family: var(--mono);
+  font-size: 0.84em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  user-select: all;
+}
+
 .accordion {
   display: grid;
   gap: 0.65rem;

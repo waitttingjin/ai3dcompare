@@ -159,6 +159,8 @@ export const zh: SiteCopy = {
     tryTripo: "试用 Tripo AI ↗",
     tryStudio: "试用 3D AI Studio ↗",
     tryRodin: "试用 Hyper3D Rodin ↗",
+    studioPromo: "使用优惠码 {code}，月付套餐首月享 8 折",
+    studioPromoCode: "PARTNER-T38PZ",
     sponsored: "赞助",
     pricingBreakdown: "完整定价拆解",
     compareCta: "和另一款对比",

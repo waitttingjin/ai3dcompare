@@ -4,6 +4,7 @@ import JumpNav from "../components/JumpNav.astro";
 import Callout from "../components/Callout.astro";
 import Pill from "../components/Pill.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
+import StudioPromoNote from "../components/StudioPromoNote.astro";
 import ToolLogo from "../components/ToolLogo.astro";
 import RelatedComparisons from "../components/RelatedComparisons.astro";
 import type { AffiliateVendor } from "../config/affiliates";
@@ -422,6 +423,7 @@ const fitLabel = locale === "zh" ? "适用场景" : locale === "ja" ? "向いて
         <AffiliateCta vendor={config.left} label={config.leftCta} />
         <a class="text-link" href={localizedPath(locale, config.leftPricing)}>{copy.ui.pricingBreakdown}</a>
       </div>
+      {config.left === "3dAiStudio" && <StudioPromoNote locale={locale} />}
     </article>
     <article class="tool-card">
       <div class="tool-top">

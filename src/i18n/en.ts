@@ -159,6 +159,8 @@ export const en: SiteCopy = {
     tryTripo: "Try Tripo AI ↗",
     tryStudio: "Try 3D AI Studio ↗",
     tryRodin: "Try Hyper3D Rodin ↗",
+    studioPromo: "Use code {code} for 20% off your first month",
+    studioPromoCode: "PARTNER-T38PZ",
     sponsored: "Sponsored",
     pricingBreakdown: "Full Pricing Breakdown",
     compareCta: "Compare with the other tool",

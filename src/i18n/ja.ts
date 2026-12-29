@@ -158,6 +158,8 @@ export const ja: SiteCopy = {
     tryMeshy: "Meshyを無料で試す ↗",
     tryTripo: "Tripo AIを試す ↗",
     tryStudio: "3D AI Studioを試す ↗",
+    studioPromo: "クーポンコード {code} で月額プラン初月20%オフ",
+    studioPromoCode: "PARTNER-T38PZ",
     tryRodin: "Hyper3D Rodinを試す ↗",
     sponsored: "スポンサー",
     pricingBreakdown: "料金の詳細",
