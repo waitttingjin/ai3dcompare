@@ -15,10 +15,11 @@ const pricingHref = path === "/" ? "#pricing" : `${home}#pricing`;
 const calculatorHref = path === "/" ? "#calculator" : `${home}#calculator`;
 const pricingOpen = path === "/meshy-ai-pricing" || path === "/tripo-ai-pricing";
 const langs = [
-  { locale: "en" as const, label: "EN" },
-  { locale: "ja" as const, label: "日本語" },
-  { locale: "zh" as const, label: "中文" },
+  { locale: "en" as const, short: "EN", label: "English", hreflang: "en" },
+  { locale: "ja" as const, short: "日本語", label: "日本語", hreflang: "ja" },
+  { locale: "zh" as const, short: "中文", label: "简体中文", hreflang: "zh-Hans" },
 ];
+const currentLang = langs.find((item) => item.locale === locale) ?? langs[0];
 ---
 <header class="site-header">
   <div class="wrap header-inner">
@@ -56,17 +57,39 @@ const langs = [
       </ul>
     </nav>
     <div class="header-tools">
-      <nav class="lang-switch" aria-label={copy.ui.nav.language}>
-        {langs.map((item) => (
-          <a
-            href={localizedPath(item.locale, path)}
-            hreflang={item.locale === "zh" ? "zh-Hans" : item.locale}
-            aria-current={item.locale === locale ? "true" : undefined}
-          >
-            {item.label}
-          </a>
-        ))}
-      </nav>
+      <div class="lang-switch">
+        <button
+          class="lang-trigger"
+          type="button"
+          popovertarget="lang-menu"
+          popovertargetaction="toggle"
+          aria-controls="lang-menu"
+          aria-expanded="false"
+          aria-label={copy.ui.nav.language}
+        >
+          <svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"></path>
+          </svg>
+          <span class="lang-current">{currentLang.short}</span>
+          <svg class="lang-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false">
+            <path d="M2.2 4.2 6 8l3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+        <nav id="lang-menu" class="lang-menu" popover="auto" aria-label={copy.ui.nav.language}>
+          {langs.map((item) => (
+            <a
+              href={localizedPath(item.locale, path)}
+              hreflang={item.hreflang}
+              lang={item.hreflang}
+              data-lang-pref={item.locale}
+              aria-current={item.locale === locale ? "true" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
       <a class="btn btn-secondary submit-btn" href={localizedPath(locale, "/submit")}>{copy.ui.nav.submit}</a>
     </div>
   </div>
