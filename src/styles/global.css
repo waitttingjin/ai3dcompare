@@ -1463,7 +1463,7 @@ input[type="range"]::-moz-range-thumb {
   z-index: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.2;
+  opacity: 0.1;
 }
 
 .footer-polyhedron {
@@ -1551,7 +1551,7 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .footer-mesh {
-    opacity: 0.14;
+    opacity: 0.07;
   }
 }
 
