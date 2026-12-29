@@ -3,10 +3,7 @@
   "verifiedAtLabel": "Dec 29, 2026",
   "currency": "USD",
   "notes": [
-    "This file is the single source of truth for site copy and the homepage calculator.",
-    "Do not invent prices. Recheck vendor pages before changing any number.",
-    "Meshy paid-plan list prices and monthly credit allotments were confirmed on meshy.ai/pricing on 2026-12-29 because the launch brief named the plans without dollar amounts.",
-    "Meshy Free commercial terms: the launch brief described Free as non-commercial. Official Meshy docs on 2026-12-29 describe Free outputs as CC BY 4.0, which allows commercial use with attribution. Paid plans include private commercial use."
+    "Verified Meshy and Tripo list prices, credit meters, and license terms as of 2026-12-29."
   ],
   "sources": {
     "meshyPricing": "https://www.meshy.ai/pricing",
@@ -24,7 +21,6 @@
       "priceMonthlyUsd": 0,
       "creditsPerMonth": 100,
       "commercialUse": "cc-by-4.0-with-attribution",
-      "launchBriefCommercialUse": "non-commercial",
       "apiAccess": false,
       "apiAccessNote": "No API access even with Extra Credits.",
       "concurrentTasks": 1
@@ -49,15 +45,6 @@
         "apiAccess": true
       },
       {
-        "id": "ultra",
-        "name": "Ultra",
-        "priceMonthlyUsd": 100,
-        "creditsPerMonth": 8000,
-        "commercialUse": true,
-        "concurrentTasks": 100,
-        "apiAccess": true
-      },
-      {
         "id": "studio",
         "name": "Studio",
         "priceMonthlyUsd": 70,
@@ -65,6 +52,15 @@
         "creditsNote": "Shared team credits",
         "commercialUse": true,
         "concurrentTasks": 60,
+        "apiAccess": true
+      },
+      {
+        "id": "ultra",
+        "name": "Ultra",
+        "priceMonthlyUsd": 100,
+        "creditsPerMonth": 8000,
+        "commercialUse": true,
+        "concurrentTasks": 100,
         "apiAccess": true
       }
     ],
@@ -92,8 +88,7 @@
     },
     "affiliate": {
       "network": "Meshy affiliate program",
-      "commission": "20% recurring for 12 months",
-      "payoutNote": "Confirm PayPal/payout method in the Meshy affiliate dashboard before relying on cash flow."
+      "commission": "20% recurring for 12 months"
     }
   },
   "tripo": {
@@ -172,8 +167,7 @@
     },
     "affiliate": {
       "network": "Impact",
-      "commission": "Up to 60% of the first month + 20% for 11 months",
-      "payoutNote": "Impact commissions settle to the configured payout method after approval."
+      "commission": "Up to 60% of the first month + 20% for 11 months"
     }
   },
   "calculator": {
@@ -181,30 +175,27 @@
       "modelsPerMonth": 20,
       "texture": "2k4k",
       "rigging": false,
+      "smartUv": false,
+      "smartMesh": false,
       "meshyPlanContext": "paid-ultra-2k-default"
     },
     "meshy": {
       "meshCreditsPaidDefault": 25,
       "texture2k4kCredits": 10,
       "texture8kCredits": 15,
-      "riggingCredits": 0
+      "riggingCredits": 0,
+      "remeshCredits": 0
     },
     "tripoStudio": {
       "h35Credits": 30,
-      "riggingCredits": 20
+      "riggingCredits": 20,
+      "smartUvCredits": 20,
+      "smartMeshCredits": 100
     },
     "tripoApiH35": {
       "untexturedUsd": 0.3,
       "standardTextureUsd": 0.4,
       "texture8kUsd": 0.6
     }
-  },
-  "monetization": {
-    "payoutFlow": [
-      "Impact (Tripo AI) and Meshy affiliate dashboards",
-      "Payoneer US Receiving Account (ACH)",
-      "RMB withdrawal to a China bank card"
-    ],
-    "taxForm": "W-8BEN"
   }
 }

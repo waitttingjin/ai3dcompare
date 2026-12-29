@@ -35,6 +35,8 @@ export interface CalculatorCopy {
   texture2k: string;
   texture8k: string;
   rigging: string;
+  smartUv: string;
+  smartMesh: string;
   calculate: string;
   meshy: string;
   tripo: string;
@@ -43,6 +45,15 @@ export interface CalculatorCopy {
   meshyNote: string;
   tripoNote: string;
   apiNote: string;
+  meshyTextureNone: string;
+  meshyTexture2k: string;
+  meshyTexture8k: string;
+  tripoTextureNone: string;
+  tripoTexture2k: string;
+  tripoTexture8k: string;
+  apiTextureNone: string;
+  apiTexture2k: string;
+  apiTexture8k: string;
   barLabel: string;
   presetLabel: string;
   bestFit: string;

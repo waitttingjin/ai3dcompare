@@ -73,9 +73,9 @@ const t = {
     none: "テクスチャなし",
     std: "標準テクスチャ",
     addons: [
-      `HD Texture：+${formatUsd(api.addons.hdTextureUsd, locale)}`,
-      `8K Ultra Texture：+${formatUsd(api.addons.ultra8kTextureUsd, locale)}`,
-      `HD Geometry：+${formatUsd(api.addons.hdGeometryUsdMin, locale)}–${formatUsd(api.addons.hdGeometryUsdMax, locale)}`,
+      `HDテクスチャ：+${formatUsd(api.addons.hdTextureUsd, locale)}`,
+      `8K Ultraテクスチャ：+${formatUsd(api.addons.ultra8kTextureUsd, locale)}`,
+      `HDジオメトリ：+${formatUsd(api.addons.hdGeometryUsdMin, locale)}–${formatUsd(api.addons.hdGeometryUsdMax, locale)}`,
     ],
     faq: "StudioとAPI",
     faq1: "StudioクレジットとAPIドルは合算できますか？",
@@ -103,9 +103,9 @@ const t = {
     none: "无贴图",
     std: "标准贴图",
     addons: [
-      `HD Texture：+${formatUsd(api.addons.hdTextureUsd, locale)}`,
-      `8K Ultra Texture：+${formatUsd(api.addons.ultra8kTextureUsd, locale)}`,
-      `HD Geometry：+${formatUsd(api.addons.hdGeometryUsdMin, locale)}–${formatUsd(api.addons.hdGeometryUsdMax, locale)}`,
+      `高清贴图：+${formatUsd(api.addons.hdTextureUsd, locale)}`,
+      `8K Ultra 贴图：+${formatUsd(api.addons.ultra8kTextureUsd, locale)}`,
+      `高清几何：+${formatUsd(api.addons.hdGeometryUsdMin, locale)}–${formatUsd(api.addons.hdGeometryUsdMax, locale)}`,
     ],
     faq: "Studio 和 API",
     faq1: "Studio 积分和 API 美元能混算吗？",
@@ -208,7 +208,7 @@ const t = {
             {locale === "ja" && `年払い ${formatUsd(team.pricePerSeatMonthlyBilledAnnuallyUsd, locale)}/席/月、月払い ${formatUsd(team.pricePerSeatMonthlyUsd, locale)}/席/月`}
             {locale === "zh" && `年付 ${formatUsd(team.pricePerSeatMonthlyBilledAnnuallyUsd, locale)}/席/月；月付 ${formatUsd(team.pricePerSeatMonthlyUsd, locale)}/席/月`}
           </td>
-          <td class="num">{formatCredits(team.creditsPerSeat, locale)} / seat</td>
+          <td class="num">{formatCredits(team.creditsPerSeat, locale)} {locale === "zh" ? "/ 席" : locale === "ja" ? "/ 席" : "/ seat"}</td>
           <td><Pill tone="green">{copy.ui.pills.commercial}</Pill></td>
         </tr>
       </tbody>
@@ -233,8 +233,8 @@ const t = {
         <tr><th scope="row">Smart Mesh P2.0</th><td class="num">{studio.smartMeshP20}</td></tr>
         <tr><th scope="row">Smart UV</th><td class="num">{studio.smartUv}</td></tr>
         <tr><th scope="row">{locale === "zh" ? "骨骼绑定" : locale === "ja" ? "リギング" : "Rigging"}</th><td class="num">{studio.rigging}</td></tr>
-        <tr><th scope="row">Text-to-Animation</th><td class="num">{studio.textToAnimation}</td></tr>
-        <tr><th scope="row">Segmentation</th><td class="num">{studio.segmentation}</td></tr>
+        <tr><th scope="row">{locale === "zh" ? "文生动画" : locale === "ja" ? "テキストからアニメーション" : "Text-to-Animation"}</th><td class="num">{studio.textToAnimation}</td></tr>
+        <tr><th scope="row">{locale === "zh" ? "分割" : locale === "ja" ? "セグメンテーション" : "Segmentation"}</th><td class="num">{studio.segmentation}</td></tr>
       </tbody>
     </table>
   </div>
