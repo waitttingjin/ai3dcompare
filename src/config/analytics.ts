@@ -5,12 +5,15 @@
  *   PUBLIC_GA4_MEASUREMENT_ID=G-XXXXXXXXXX
  *   PUBLIC_CF_BEACON_TOKEN=your-cloudflare-web-analytics-token
  *
- * If you are not using env vars, paste the IDs directly on the two lines below:
+ * GA4 stays empty until a real G- ID is provided:
  *   export const GA4_MEASUREMENT_ID = "G-XXXXXXXXXX";
- *   export const CLOUDFLARE_BEACON_TOKEN = "your-cloudflare-web-analytics-token";
  *
- * Leave either value empty to omit that vendor's script entirely.
+ * Cloudflare Web Analytics uses the ai3dcompare.pages.dev token by default.
+ * Override it with PUBLIC_CF_BEACON_TOKEN when needed.
+ *
+ * Leave GA4 empty to omit that vendor's script entirely.
  */
 export const GA4_MEASUREMENT_ID = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? "";
 
-export const CLOUDFLARE_BEACON_TOKEN = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
+export const CLOUDFLARE_BEACON_TOKEN =
+  import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "3b6dbecbb98947bd872300ad05cb5536";

@@ -60,13 +60,6 @@ const alternates = [
         <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config",${JSON.stringify(GA4_MEASUREMENT_ID)});`} />
       </>
     ) : null}
-    {CLOUDFLARE_BEACON_TOKEN ? (
-      <script
-        defer
-        src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon={JSON.stringify({ token: CLOUDFLARE_BEACON_TOKEN })}
-      ></script>
-    ) : null}
     <script is:inline>
       (function () {
         try {
@@ -221,5 +214,12 @@ const alternates = [
         }
       })();
     </script>
+    {CLOUDFLARE_BEACON_TOKEN ? (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={`{"token": "${CLOUDFLARE_BEACON_TOKEN}"}`}
+      ></script>
+    ) : null}
   </body>
 </html>
