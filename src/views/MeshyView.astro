@@ -6,6 +6,7 @@ import TaskBars from "../components/TaskBars.astro";
 import PipelineCard from "../components/PipelineCard.astro";
 import Pill from "../components/Pill.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
+import VendorVisual from "../components/VendorVisual.astro";
 import { getCopy } from "../i18n";
 import { localizedPath, type Locale } from "../lib/locale";
 import { formatCredits, formatUsd, pricing } from "../lib/pricing";
@@ -179,6 +180,10 @@ const t = {
   <a class="btn btn-secondary" href={localizedPath(locale, "/meshy-vs-tripo")}>{copy.ui.compareCta}</a>
 </div>
 <p class="note disclosure-line">{copy.ui.affiliateNote}</p>
+<div class="vendor-visual-row">
+  <VendorVisual id="meshyShowcase" locale={locale} />
+  <VendorVisual id="meshyImageTo3d" locale={locale} />
+</div>
 
 <section class="section" id="plans" aria-labelledby="plans-heading">
   <h2 id="plans-heading">{t.plans}</h2>

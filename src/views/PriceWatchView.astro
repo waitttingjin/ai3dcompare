@@ -2,6 +2,7 @@
 import PageHeader from "../components/PageHeader.astro";
 import Callout from "../components/Callout.astro";
 import Pill from "../components/Pill.astro";
+import VendorVisual from "../components/VendorVisual.astro";
 import { localizedPath, type Locale } from "../lib/locale";
 import { formatCredits, formatUsd, pricing, verifiedDate } from "../lib/pricing";
 
@@ -175,6 +176,12 @@ const rows = [
 ---
 <PageHeader locale={locale} path="/price-watch" title={t.title} crumbs={[{ label: t.crumb }]} />
 <p class="lede">{t.lede}</p>
+<div class="vendor-visual-row vendor-visual-row-4">
+  <VendorVisual id="meshyShowcase" locale={locale} />
+  <VendorVisual id="tripoKaiju" locale={locale} />
+  <VendorVisual id="studioOwl" locale={locale} />
+  <VendorVisual id="rodinRobot" locale={locale} />
+</div>
 
 <section class="section" aria-labelledby="price-watch-snapshot">
   <h2 id="price-watch-snapshot">{t.snapshot}</h2>

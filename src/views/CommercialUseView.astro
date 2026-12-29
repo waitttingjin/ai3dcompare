@@ -4,6 +4,7 @@ import Callout from "../components/Callout.astro";
 import Pill from "../components/Pill.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
 import StudioPromoNote from "../components/StudioPromoNote.astro";
+import VendorVisual from "../components/VendorVisual.astro";
 import { getCopy } from "../i18n";
 import { localizedPath, type Locale } from "../lib/locale";
 import { pricing, verifiedDate } from "../lib/pricing";
@@ -170,6 +171,12 @@ const t = {
   tools={["meshy", "tripo", "3dAiStudio", "hyper3dRodin"]}
 />
 <p class="lede">{t.lede}</p>
+<div class="vendor-visual-row vendor-visual-row-4">
+  <VendorVisual id="meshyImageTo3d" locale={locale} />
+  <VendorVisual id="tripoArmchair" locale={locale} />
+  <VendorVisual id="studioSneaker" locale={locale} />
+  <VendorVisual id="rodinShowcase" locale={locale} />
+</div>
 
 <div class="table-wrapper">
   <table>

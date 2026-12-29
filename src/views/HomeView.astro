@@ -5,6 +5,7 @@ import Pill from "../components/Pill.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
 import ToolLogo from "../components/ToolLogo.astro";
 import RelatedComparisons from "../components/RelatedComparisons.astro";
+import VendorVisual from "../components/VendorVisual.astro";
 import { getCopy } from "../i18n";
 import { localizedPath, type Locale } from "../lib/locale";
 import { formatCredits, formatUsd, pricing } from "../lib/pricing";
@@ -247,6 +248,7 @@ const t = {
         </div>
         <Pill tone="blue">{copy.ui.pills.bestForGames}</Pill>
       </div>
+      <VendorVisual id="meshyShowcase" locale={locale} />
       <p class="tool-price">{t.meshyCost}</p>
       <div class="tag-row">
         <Pill tone="green">{copy.ui.pills.zeroCredits}</Pill>
@@ -271,6 +273,7 @@ const t = {
         </div>
         <Pill tone="green">{copy.ui.pills.bestForFidelity}</Pill>
       </div>
+      <VendorVisual id="tripoChibi" locale={locale} />
       <p class="tool-price">{t.tripoCost}</p>
       <div class="tag-row">
         <Pill tone="blue">{copy.ui.pills.bestForApi}</Pill>
@@ -295,6 +298,7 @@ const t = {
         </div>
         <Pill tone="blue">{copy.ui.pills.bestForMultiModel}</Pill>
       </div>
+      <VendorVisual id="studioWarrior" locale={locale} />
       <p class="tool-price">{t.studioCost}</p>
       <div class="tag-row">
         <Pill tone="blue">{copy.ui.pills.apiYes}</Pill>
@@ -319,6 +323,7 @@ const t = {
         </div>
         <Pill tone="green">{copy.ui.pills.bestForPrecision}</Pill>
       </div>
+      <VendorVisual id="rodinDragon" locale={locale} />
       <p class="tool-price">{t.rodinCost}</p>
       <div class="tag-row">
         <Pill tone="blue">{copy.ui.pills.apiYes}</Pill>

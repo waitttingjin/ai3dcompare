@@ -54,10 +54,23 @@ export interface CalculatorCopy {
   meshy: string;
   tripo: string;
   api: string;
+  studio: string;
+  rodin: string;
   creditsUnit: string;
   meshyNote: string;
   tripoNote: string;
   apiNote: string;
+  studioNote: string;
+  rodinNote: string;
+  studioTextureNone: string;
+  studioTextureOn: string;
+  studioRiggingOn: string;
+  studioRiggingOff: string;
+  studioRetopoNote: string;
+  rodinTextureNote: string;
+  rodinRiggingNote: string;
+  rodinRetopoNote: string;
+  metersNote: string;
   meshyTextureNone: string;
   meshyTexture2k: string;
   meshyTexture8k: string;
@@ -74,6 +87,8 @@ export interface CalculatorCopy {
   bestTripo: string;
   visitMeshy: string;
   visitTripo: string;
+  visitStudio: string;
+  visitRodin: string;
 }
 
 export interface PipelineCopy {

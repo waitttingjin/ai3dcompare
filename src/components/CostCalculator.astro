@@ -100,10 +100,29 @@ const defaults = pricing.calculator.defaults;
           <span class="bar-track" aria-hidden="true"><span class="bar-fill api" id="api-bar"></span></span>
           <span class="note" id="tripo-api-note"></span>
         </div>
+        <div class="result">
+          <div class="result-head">
+            <ToolLogo vendor="3dAiStudio" size="sm" decorative />
+            <span>{copy.studio}</span>
+          </div>
+          <strong id="studio-credits">—</strong>
+          <span class="note" id="studio-note"></span>
+          <a class="text-link" href={affiliates["3dAiStudio"].href} rel={affiliateRel} target="_blank">{copy.visitStudio}</a>
+        </div>
+        <div class="result">
+          <div class="result-head">
+            <ToolLogo vendor="hyper3dRodin" size="sm" decorative />
+            <span>{copy.rodin}</span>
+          </div>
+          <strong id="rodin-credits">—</strong>
+          <span class="note" id="rodin-note"></span>
+          <a class="text-link" href={affiliates.hyper3dRodin.href} rel={affiliateRel} target="_blank">{copy.visitRodin}</a>
+        </div>
         <div class="best-fit">
           <div>
             <strong>{copy.bestFit}</strong>
             <p class="note" id="best-fit-copy">{copy.bestTripo}</p>
+            <p class="note">{copy.metersNote}</p>
           </div>
           <a class="btn btn-meshy" id="best-fit-cta" href={affiliates.tripo.href} rel={affiliateRel} target="_blank">
             {copy.visitTripo}
@@ -119,6 +138,8 @@ const defaults = pricing.calculator.defaults;
   meshyHref: affiliates.meshy.href,
   tripoHref: affiliates.tripo.href,
   calculator: pricing.calculator,
+  studio: pricing.studio.webCreditCosts,
+  rodinStandardCredits: 0.5,
 })} />
 
 <script>
@@ -138,6 +159,10 @@ const defaults = pricing.calculator.defaults;
   const tripoNote = document.querySelector("#tripo-note");
   const tripoApi = document.querySelector("#tripo-api");
   const tripoApiNote = document.querySelector("#tripo-api-note");
+  const studioCredits = document.querySelector("#studio-credits");
+  const studioNote = document.querySelector("#studio-note");
+  const rodinCredits = document.querySelector("#rodin-credits");
+  const rodinNote = document.querySelector("#rodin-note");
   const meshyBar = document.querySelector<HTMLElement>("#meshy-bar");
   const tripoBar = document.querySelector<HTMLElement>("#tripo-bar");
   const apiBar = document.querySelector<HTMLElement>("#api-bar");
@@ -151,16 +176,28 @@ const defaults = pricing.calculator.defaults;
     return "2k4k";
   }
 
+  function formatNumber(value: number) {
+    return new Intl.NumberFormat(locale).format(value);
+  }
+
   function formatCredits(value: number) {
-    return `${new Intl.NumberFormat(locale).format(value)} ${copy.creditsUnit ?? "credits"}`;
+    return `${formatNumber(value)} ${copy.creditsUnit ?? "credits"}`;
+  }
+
+  function formatCreditRange(min: number, max: number) {
+    if (min === max) return formatCredits(min);
+    return `${formatNumber(min)}–${formatNumber(max)} ${copy.creditsUnit ?? "credits"}`;
   }
 
   function formatUsd(value: number) {
     return new Intl.NumberFormat(locale, { style: "currency", currency: "USD" }).format(value);
   }
 
-  function fill(template: string, per: string, textureNote: string) {
-    return template.replace("{per}", per).replace("{texture}", textureNote);
+  function fill(template: string, values: Record<string, string>) {
+    return Object.entries(values).reduce(
+      (text, [key, value]) => text.replace(`{${key}}`, value),
+      template,
+    );
   }
 
   function textureNote(kind: "meshy" | "tripo" | "api", texture: "none" | "2k4k" | "8k") {
@@ -202,6 +239,7 @@ const defaults = pricing.calculator.defaults;
     const meshy = copy.calculator.meshy;
     const tripo = copy.calculator.tripoStudio;
     const api = copy.calculator.tripoApiH35;
+    const studio = copy.studio ?? {};
 
     const textureCredits =
       texture === "none" ? 0 : texture === "8k" ? meshy.texture8kCredits : meshy.texture2k4kCredits;
@@ -217,19 +255,62 @@ const defaults = pricing.calculator.defaults;
       (smartMesh ? tripo.smartMeshCredits ?? 0 : 0);
     const apiPerModel =
       texture === "none" ? api.untexturedUsd : texture === "8k" ? api.texture8kUsd : api.standardTextureUsd;
+    const studioTextureMin = texture === "none" ? 0 : studio.texturePbrMin ?? 0;
+    const studioTextureMax = texture === "none" ? 0 : studio.texturePbrMax ?? 0;
+    const studioRigMin = rigging ? studio.riggingMin ?? 0 : 0;
+    const studioRigMax = rigging ? studio.riggingMax ?? 0 : 0;
+    const studioPerMin = (studio.prism31 ?? 0) + studioTextureMin + studioRigMin;
+    const studioPerMax = (studio.prism31 ?? 0) + studioTextureMax + studioRigMax;
+    const rodinPerModel = copy.rodinStandardCredits ?? 0.5;
     const meshyTotal = models * meshyPerModel;
     const tripoTotal = models * tripoPerModel;
     const apiTotal = models * apiPerModel;
+    const studioTotalMin = models * studioPerMin;
+    const studioTotalMax = models * studioPerMax;
+    const rodinTotal = models * rodinPerModel;
     const creditMax = Math.max(meshyTotal, tripoTotal, 1);
     const apiMax = Math.max(apiTotal, models * api.texture8kUsd, 1);
     const meshyWins = meshyTotal <= tripoTotal;
 
     if (meshyCredits) meshyCredits.textContent = formatCredits(meshyTotal);
-    if (meshyNote) meshyNote.textContent = fill(copy.meshyNote ?? "", String(meshyPerModel), textureNote("meshy", texture));
+    if (meshyNote) {
+      meshyNote.textContent = fill(copy.meshyNote ?? "", {
+        per: String(meshyPerModel),
+        texture: textureNote("meshy", texture),
+      });
+    }
     if (tripoCredits) tripoCredits.textContent = formatCredits(tripoTotal);
-    if (tripoNote) tripoNote.textContent = fill(copy.tripoNote ?? "", String(tripoPerModel), textureNote("tripo", texture));
+    if (tripoNote) {
+      tripoNote.textContent = fill(copy.tripoNote ?? "", {
+        per: String(tripoPerModel),
+        texture: textureNote("tripo", texture),
+      });
+    }
     if (tripoApi) tripoApi.textContent = formatUsd(apiTotal);
-    if (tripoApiNote) tripoApiNote.textContent = fill(copy.apiNote ?? "", formatUsd(apiPerModel), textureNote("api", texture));
+    if (tripoApiNote) {
+      tripoApiNote.textContent = fill(copy.apiNote ?? "", {
+        per: formatUsd(apiPerModel),
+        texture: textureNote("api", texture),
+      });
+    }
+    if (studioCredits) studioCredits.textContent = formatCreditRange(studioTotalMin, studioTotalMax);
+    if (studioNote) {
+      studioNote.textContent = fill(copy.studioNote ?? "", {
+        per: studioPerMin === studioPerMax ? String(studioPerMin) : `${studioPerMin}–${studioPerMax}`,
+        texture: texture === "none" ? copy.studioTextureNone ?? "" : copy.studioTextureOn ?? "",
+        rigging: rigging ? copy.studioRiggingOn ?? "" : copy.studioRiggingOff ?? "",
+        retopo: copy.studioRetopoNote ?? "",
+      });
+    }
+    if (rodinCredits) rodinCredits.textContent = formatCredits(rodinTotal);
+    if (rodinNote) {
+      rodinNote.textContent = fill(copy.rodinNote ?? "", {
+        per: String(rodinPerModel),
+        texture: copy.rodinTextureNote ?? "",
+        rigging: rigging ? copy.rodinRiggingNote ?? "" : "",
+        retopo: smartUv || smartMesh ? copy.rodinRetopoNote ?? "" : "",
+      });
+    }
     if (meshyBar) meshyBar.style.width = `${(meshyTotal / creditMax) * 100}%`;
     if (tripoBar) tripoBar.style.width = `${(tripoTotal / creditMax) * 100}%`;
     if (apiBar) apiBar.style.width = `${(apiTotal / apiMax) * 100}%`;

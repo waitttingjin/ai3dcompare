@@ -7,7 +7,9 @@ import AffiliateCta from "../components/AffiliateCta.astro";
 import StudioPromoNote from "../components/StudioPromoNote.astro";
 import ToolLogo from "../components/ToolLogo.astro";
 import RelatedComparisons from "../components/RelatedComparisons.astro";
+import VendorVisual from "../components/VendorVisual.astro";
 import type { AffiliateVendor } from "../config/affiliates";
+import { vendorPrimaryVisual } from "../lib/vendorVisuals";
 import { getCopy } from "../i18n";
 import { localizedPath, type ComparisonPath, type Locale } from "../lib/locale";
 import { formatUsd, pricing } from "../lib/pricing";
@@ -405,6 +407,10 @@ const fitLabel = locale === "zh" ? "适用场景" : locale === "ja" ? "向いて
 <section class="section" id="verdict" aria-labelledby="verdict-heading">
   <h2 id="verdict-heading">{verdictLabel}</h2>
   <Callout icon="✅"><p>{t.verdict}</p></Callout>
+  <div class="vendor-visual-row">
+    <VendorVisual id={vendorPrimaryVisual[config.left]} locale={locale} />
+    <VendorVisual id={vendorPrimaryVisual[config.right]} locale={locale} />
+  </div>
 </section>
 
 <section class="section" aria-labelledby="head-to-head-heading">

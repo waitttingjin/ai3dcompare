@@ -1,0 +1,33 @@
+---
+import type { Locale } from "../lib/locale";
+import {
+  vendorVisualAlt,
+  vendorVisualCopy,
+  vendorVisuals,
+  type VendorVisualId,
+} from "../lib/vendorVisuals";
+
+interface Props {
+  id: VendorVisualId;
+  locale: Locale;
+  eager?: boolean;
+}
+
+const { id, locale, eager = false } = Astro.props;
+const image = vendorVisuals[id];
+const copy = vendorVisualCopy(locale, image.vendor);
+---
+<figure class="vendor-visual">
+  <img
+    src={image.src}
+    alt={vendorVisualAlt(locale, id)}
+    width={image.width}
+    height={image.height}
+    loading={eager ? undefined : "lazy"}
+  />
+  <figcaption>
+    {copy.credit}{" "}
+    {copy.source}:{" "}
+    <a href={image.sourceHref} rel="noopener noreferrer" target="_blank">{image.sourceLabel}</a>
+  </figcaption>
+</figure>

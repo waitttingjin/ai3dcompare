@@ -49,7 +49,7 @@ const home = localizedPath(locale, "/");
       <path d="M42 63v28 M138 63v28 M90 90v28" stroke="#64748b" stroke-width="0.9"></path>
     </g>
   </svg>
-  <div class="wrap footer-grid">
+  <div class="wrap footer-grid footer-grid-slim">
     <div class="footer-brand">
       <a class="footer-brand-lockup" href={home}>
         <img class="brand-mark" src="/favicon.svg" alt="" width="32" height="32" />
@@ -62,34 +62,10 @@ const home = localizedPath(locale, "/");
       </p>
     </div>
     <div>
-      <strong>{copy.ui.toolsPricing}</strong>
-      <ul>
-        <li><a href={`${home}#directory`}>{copy.ui.nav.tools}</a></li>
-        <li><a href={localizedPath(locale, "/meshy-ai-pricing")}>{copy.ui.nav.meshy}</a></li>
-        <li><a href={localizedPath(locale, "/tripo-ai-pricing")}>{copy.ui.nav.tripo}</a></li>
-        <li><a href={localizedPath(locale, "/3d-ai-studio-pricing")}>{copy.ui.nav.studio}</a></li>
-        <li><a href={localizedPath(locale, "/hyper3d-rodin-pricing")}>{copy.ui.nav.rodin}</a></li>
-        <li><a href={`${home}#calculator`}>{copy.ui.nav.calculator}</a></li>
-      </ul>
-    </div>
-    <div>
       <strong>{copy.ui.comparisonsGuides}</strong>
       <ul>
-        <li><a href={localizedPath(locale, "/meshy-vs-tripo")}>{copy.ui.nav.meshyVsTripo}</a></li>
-        <li><a href={localizedPath(locale, "/rodin-vs-meshy")}>{copy.ui.nav.rodinVsMeshy}</a></li>
-        <li><a href={localizedPath(locale, "/rodin-vs-tripo")}>{copy.ui.nav.rodinVsTripo}</a></li>
-        <li><a href={localizedPath(locale, "/3d-ai-studio-vs-meshy")}>{copy.ui.nav.studioVsMeshy}</a></li>
-        <li><a href={localizedPath(locale, "/3d-ai-studio-vs-tripo")}>{copy.ui.nav.studioVsTripo}</a></li>
         <li><a href={localizedPath(locale, "/price-watch")}>{copy.ui.nav.priceWatch}</a></li>
         <li><a href={localizedPath(locale, "/commercial-use")}>{copy.ui.nav.commercialUse}</a></li>
-      </ul>
-    </div>
-    <div>
-      <strong>{copy.ui.resources}</strong>
-      <ul>
-        <li><a href="/llms.txt">{copy.ui.nav.llmsTxt}</a></li>
-        <li><a href={localizedPath(locale, "/submit")} data-track-nav="submit">{copy.ui.nav.submit}</a></li>
-        <li><a href={localizedPath(locale, "/advertise")} data-track-nav="advertise">{copy.ui.nav.advertiseShort}</a></li>
         <li><a href={localizedPath(locale, "/contact")}>{copy.ui.nav.contact}</a></li>
       </ul>
     </div>
