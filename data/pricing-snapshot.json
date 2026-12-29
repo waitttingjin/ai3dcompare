@@ -175,17 +175,22 @@
       "modelsPerMonth": 20,
       "texture": "2k4k",
       "rigging": false,
+      "smartUv": false,
+      "smartMesh": false,
       "meshyPlanContext": "paid-ultra-2k-default"
     },
     "meshy": {
       "meshCreditsPaidDefault": 25,
       "texture2k4kCredits": 10,
       "texture8kCredits": 15,
-      "riggingCredits": 0
+      "riggingCredits": 0,
+      "remeshCredits": 0
     },
     "tripoStudio": {
       "h35Credits": 30,
-      "riggingCredits": 20
+      "riggingCredits": 20,
+      "smartUvCredits": 20,
+      "smartMeshCredits": 100
     },
     "tripoApiH35": {
       "untexturedUsd": 0.3,

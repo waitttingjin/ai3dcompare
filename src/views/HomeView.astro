@@ -39,7 +39,7 @@ const t = {
     meshyBullets: [
       "Paid Ultra 2K default starts at 25 credits before texture.",
       "Web remesh, rigging, and basic animate stay at 0 credits.",
-      "Pro is $20/mo for 1,000 credits. Free has 100 credits and no API.",
+      "Free has 100 credits and no API. Paid plans Pro, Premium, Studio, and Ultra include API access.",
     ],
     tripoBullets: [
       "H3.5 Preview is 30 Studio credits; rigging adds 20.",
@@ -66,7 +66,7 @@ const t = {
     faq2: "Are Free tiers equivalent?",
     faq2b: "No. Meshy Free gives 100 credits and no API. Current Meshy docs describe Free outputs as CC BY 4.0 with attribution. Tripo Free gives 200 credits, public models, non-commercial use, and H2.5 export only.",
     faq3: "Does the calculator include API remesh?",
-    faq3b: "No. It prices Meshy 7.5 web-app credits, Tripo H3.5 Studio credits, and Tripo H3.5 API generation dollars. Meshy API remesh and rigging are a different meter.",
+    faq3b: "The calculator prices Meshy 7.5 web-app credits, Tripo H3.5 Studio credits, and Tripo H3.5 API dollars. Optional Smart UV and Smart Mesh P2.0 add Tripo Studio credits; Meshy web remesh stays 0. Studio has no verified separate 8K credit add-on, while API 8K is $0.60 per task. Meshy API remesh is a different meter.",
   },
   ja: {
     badge: "2026年12月29日更新 · 確認済みクレジットとAPI料金",
@@ -89,7 +89,7 @@ const t = {
     meshyBullets: [
       "有料のUltra 2K初期値は、テクスチャ前で25クレジットです。",
       "Webのリメッシュ、リギング、基本アニメは0クレジットです。",
-      "Proは$20/月で1,000クレジット。Freeは100クレジットでAPIなし。",
+      "Freeは100クレジットでAPIなし。有料のPro / Premium / Studio / UltraはAPIを使えます。",
     ],
     tripoBullets: [
       "H3.5 PreviewはStudio 30クレジット。リギングで+20。",
@@ -116,7 +116,7 @@ const t = {
     faq2: "無料枠は同じですか？",
     faq2b: "違います。Meshy Freeは100クレジットでAPIなし。現行ドキュメントではFree出力は帰属表示つきのCC BY 4.0です。Tripo Freeは200クレジット、公開モデル、非商用、書き出しはH2.5のみです。",
     faq3: "計算機はAPIのリメッシュを含みますか？",
-    faq3b: "含みません。Meshy 7.5のWebクレジット、Tripo H3.5 Studioクレジット、Tripo H3.5 APIの生成ドルだけを見ます。Meshy APIのリメッシュとリギングは別メーターです。",
+    faq3b: "Meshy 7.5のWebクレジット、Tripo H3.5 Studioクレジット、Tripo H3.5 APIのドル建てを見ます。Smart UVとSmart Mesh P2.0は任意でStudioクレジットを加算し、MeshyのWebリメッシュは0のままです。Studioには確認済みの8K専用加算がなく、APIの8Kは1回$0.60です。Meshy APIのリメッシュは別メーターです。",
   },
   zh: {
     badge: "更新于 2026 年 12 月 29 日 · 已核验积分与 API 价格",
@@ -139,7 +139,7 @@ const t = {
     meshyBullets: [
       "付费档 Ultra 2K 默认在贴图前就是 25 积分。",
       "网页端重拓扑、绑定、基础动画都是 0 积分。",
-      "Pro 为 $20/月、1,000 积分。免费档 100 积分、无 API。",
+      "免费档 100 积分、无 API。付费档 Pro、Premium、Studio、Ultra 含 API。",
     ],
     tripoBullets: [
       "H3.5 Preview 为 Studio 30 积分，绑定再加 20。",
@@ -166,7 +166,7 @@ const t = {
     faq2: "免费档能直接对比吗？",
     faq2b: "不能。Meshy Free 给 100 积分、无 API。现行文档写明免费产出是需署名的 CC BY 4.0。Tripo Free 给 200 积分、模型公开、不可商用，且只能导出 H2.5。",
     faq3: "计算器含 API 重拓扑吗？",
-    faq3b: "不含。它只估算 Meshy 7.5 网页积分、Tripo H3.5 Studio 积分，以及 Tripo H3.5 API 生成美元。Meshy API 的重拓扑和绑定是另一套账。",
+    faq3b: "计算器估算 Meshy 7.5 网页积分、Tripo H3.5 Studio 积分和 Tripo H3.5 API 美元。可选 Smart UV 与 Smart Mesh P2.0 会增加 Studio 积分，Meshy 网页端重拓扑仍是 0。Studio 没有已核验的单独 8K 加价，API 的 8K 每次 $0.60。Meshy API 重拓扑是另一套账。",
   },
 }[locale];
 ---
@@ -204,7 +204,7 @@ const t = {
       <p class="tool-price">{t.meshyCost}</p>
       <div class="tag-row">
         <Pill tone="green">{copy.ui.pills.zeroCredits}</Pill>
-        <Pill tone="amber">{copy.ui.pills.attribution}</Pill>
+        <Pill tone="blue">{copy.ui.pills.apiYes}</Pill>
         <Pill tone="gray">{copy.ui.pills.freeTier}</Pill>
       </div>
       <ul>

@@ -38,7 +38,7 @@ const t = {
     api: "API",
     freeNote: "CC BY 4.0 with attribution on current Meshy docs. Confirm before client work.",
     noApi: "No, even with Extra Credits",
-    paidNote: "Paid plans include private commercial use. Monthly credits expire at month-end.",
+    paidNote: "Paid plans include private commercial use. Monthly credits expire at month-end. Extra Credits never expire.",
     costs: "Web app credit costs",
     costCaption: "Meshy 7.5 web credit costs",
     task: "Task",
@@ -81,7 +81,7 @@ const t = {
     api: "API",
     freeNote: "現行ドキュメントでは帰属表示つきのCC BY 4.0。案件利用の前に確認してください。",
     noApi: "Extra Creditsを足しても不可",
-    paidNote: "有料プランは非公開の商用利用を含みます。月額クレジットは月末で失効します。",
+    paidNote: "有料プランは非公開の商用利用を含みます。毎月付与されるクレジットは当月末で失効し、追加購入したクレジットパック（Extra Credits）は期限がありません。",
     costs: "Webアプリのクレジット消費",
     costCaption: "Meshy 7.5 Webのクレジット単価",
     task: "タスク",
@@ -124,7 +124,7 @@ const t = {
     api: "API",
     freeNote: "现行文档写明免费产出是需署名的 CC BY 4.0。接商单前请再确认。",
     noApi: "即使买 Extra Credits 也没有",
-    paidNote: "付费档含非公开商用授权。月度积分月底清零。",
+    paidNote: "付费档含非公开商用授权。月度赠送积分当月清零，额外购买的积分包（Extra Credits）永久不过期。",
     costs: "网页端积分消耗",
     costCaption: "Meshy 7.5 网页端积分单价",
     task: "任务",
@@ -235,7 +235,7 @@ const t = {
       </tbody>
     </table>
   </div>
-  <p class="note">{t.paidNote} <Pill tone="gray">{copy.ui.pills.noRollover}</Pill> <Pill tone="blue">{copy.ui.pills.extraNeverExpire}</Pill></p>
+  <p class="note">{t.paidNote}</p>
 </section>
 
 <section class="section" aria-labelledby="costs-heading">

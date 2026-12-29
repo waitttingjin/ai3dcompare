@@ -15,6 +15,7 @@ const defaults = pricing.calculator.defaults;
 <section class="section" id="calculator" aria-labelledby="calculator-heading">
   <div class="calc-widget">
     <h2 id="calculator-heading">{copy.heading}</h2>
+    <p class="note">{copy.note}</p>
     <div class="calc-grid">
       <form class="calc-form" id="cost-calculator" aria-labelledby="calculator-heading" data-locale={locale}>
         <div class="field">
@@ -60,6 +61,14 @@ const defaults = pricing.calculator.defaults;
         <label class="switch">
           <span>{copy.rigging}</span>
           <input id="rigging" name="rigging" type="checkbox" checked={defaults.rigging} />
+        </label>
+        <label class="switch">
+          <span>{copy.smartUv}</span>
+          <input id="smart-uv" name="smartUv" type="checkbox" checked={defaults.smartUv} />
+        </label>
+        <label class="switch">
+          <span>{copy.smartMesh}</span>
+          <input id="smart-mesh" name="smartMesh" type="checkbox" checked={defaults.smartMesh} />
         </label>
       </form>
       <div class="results" id="calculator-results" aria-live="polite">
@@ -107,6 +116,8 @@ const defaults = pricing.calculator.defaults;
   const modelsInput = document.querySelector<HTMLInputElement>("#models");
   const modelsReadout = document.querySelector("#models-readout");
   const riggingInput = document.querySelector<HTMLInputElement>("#rigging");
+  const smartUvInput = document.querySelector<HTMLInputElement>("#smart-uv");
+  const smartMeshInput = document.querySelector<HTMLInputElement>("#smart-mesh");
   const copyNode = document.querySelector("#calculator-copy");
   const copy = copyNode ? JSON.parse(copyNode.textContent || "{}") : {};
   const locale = form?.dataset.locale === "ja" ? "ja-JP" : form?.dataset.locale === "zh" ? "zh-CN" : "en-US";
@@ -138,8 +149,24 @@ const defaults = pricing.calculator.defaults;
     return new Intl.NumberFormat(locale, { style: "currency", currency: "USD" }).format(value);
   }
 
-  function fill(template: string, per: string) {
-    return template.replace("{per}", per);
+  function fill(template: string, per: string, textureNote: string) {
+    return template.replace("{per}", per).replace("{texture}", textureNote);
+  }
+
+  function textureNote(kind: "meshy" | "tripo" | "api", texture: "none" | "2k4k" | "8k") {
+    if (kind === "meshy") {
+      if (texture === "none") return copy.meshyTextureNone ?? "";
+      if (texture === "8k") return copy.meshyTexture8k ?? "";
+      return copy.meshyTexture2k ?? "";
+    }
+    if (kind === "tripo") {
+      if (texture === "none") return copy.tripoTextureNone ?? "";
+      if (texture === "8k") return copy.tripoTexture8k ?? "";
+      return copy.tripoTexture2k ?? "";
+    }
+    if (texture === "none") return copy.apiTextureNone ?? "";
+    if (texture === "8k") return copy.apiTexture8k ?? "";
+    return copy.apiTexture2k ?? "";
   }
 
   function syncSliderFill() {
@@ -156,18 +183,28 @@ const defaults = pricing.calculator.defaults;
   }
 
   function calculate() {
-    if (!modelsInput || !riggingInput) return;
+    if (!modelsInput || !riggingInput || !smartUvInput || !smartMeshInput) return;
     const models = Math.min(200, Math.max(5, Number.parseInt(modelsInput.value, 10) || 20));
     const texture = selectedTexture();
     const rigging = riggingInput.checked;
+    const smartUv = smartUvInput.checked;
+    const smartMesh = smartMeshInput.checked;
     const meshy = copy.calculator.meshy;
     const tripo = copy.calculator.tripoStudio;
     const api = copy.calculator.tripoApiH35;
 
     const textureCredits =
       texture === "none" ? 0 : texture === "8k" ? meshy.texture8kCredits : meshy.texture2k4kCredits;
-    const meshyPerModel = meshy.meshCreditsPaidDefault + textureCredits + (rigging ? meshy.riggingCredits : 0);
-    const tripoPerModel = tripo.h35Credits + (rigging ? tripo.riggingCredits : 0);
+    const meshyPerModel =
+      meshy.meshCreditsPaidDefault +
+      textureCredits +
+      (rigging ? meshy.riggingCredits : 0) +
+      (smartMesh ? meshy.remeshCredits ?? 0 : 0);
+    const tripoPerModel =
+      tripo.h35Credits +
+      (rigging ? tripo.riggingCredits : 0) +
+      (smartUv ? tripo.smartUvCredits ?? 0 : 0) +
+      (smartMesh ? tripo.smartMeshCredits ?? 0 : 0);
     const apiPerModel =
       texture === "none" ? api.untexturedUsd : texture === "8k" ? api.texture8kUsd : api.standardTextureUsd;
     const meshyTotal = models * meshyPerModel;
@@ -178,11 +215,11 @@ const defaults = pricing.calculator.defaults;
     const meshyWins = meshyTotal <= tripoTotal;
 
     if (meshyCredits) meshyCredits.textContent = formatCredits(meshyTotal);
-    if (meshyNote) meshyNote.textContent = fill(copy.meshyNote ?? "", String(meshyPerModel));
+    if (meshyNote) meshyNote.textContent = fill(copy.meshyNote ?? "", String(meshyPerModel), textureNote("meshy", texture));
     if (tripoCredits) tripoCredits.textContent = formatCredits(tripoTotal);
-    if (tripoNote) tripoNote.textContent = fill(copy.tripoNote ?? "", String(tripoPerModel));
+    if (tripoNote) tripoNote.textContent = fill(copy.tripoNote ?? "", String(tripoPerModel), textureNote("tripo", texture));
     if (tripoApi) tripoApi.textContent = formatUsd(apiTotal);
-    if (tripoApiNote) tripoApiNote.textContent = fill(copy.apiNote ?? "", formatUsd(apiPerModel));
+    if (tripoApiNote) tripoApiNote.textContent = fill(copy.apiNote ?? "", formatUsd(apiPerModel), textureNote("api", texture));
     if (meshyBar) meshyBar.style.width = `${(meshyTotal / creditMax) * 100}%`;
     if (tripoBar) tripoBar.style.width = `${(tripoTotal / creditMax) * 100}%`;
     if (apiBar) apiBar.style.width = `${(apiTotal / apiMax) * 100}%`;
