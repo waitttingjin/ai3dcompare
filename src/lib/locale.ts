@@ -23,7 +23,13 @@ export const pagePaths = [
   "/",
   "/meshy-ai-pricing",
   "/tripo-ai-pricing",
+  "/3d-ai-studio-pricing",
+  "/hyper3d-rodin-pricing",
   "/meshy-vs-tripo",
+  "/rodin-vs-meshy",
+  "/rodin-vs-tripo",
+  "/3d-ai-studio-vs-meshy",
+  "/3d-ai-studio-vs-tripo",
   "/about",
   "/contact",
   "/privacy",
@@ -31,6 +37,16 @@ export const pagePaths = [
   "/submit",
   "/advertise",
 ] as const;
+
+export const comparisonPaths = [
+  "/meshy-vs-tripo",
+  "/rodin-vs-meshy",
+  "/rodin-vs-tripo",
+  "/3d-ai-studio-vs-meshy",
+  "/3d-ai-studio-vs-tripo",
+] as const;
+
+export type ComparisonPath = (typeof comparisonPaths)[number];
 
 export type PagePath = (typeof pagePaths)[number];
 

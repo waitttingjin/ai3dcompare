@@ -9,6 +9,8 @@ export const ja: SiteCopy = {
       tools: "ツール",
       meshy: "Meshyの料金",
       tripo: "Tripoの料金",
+      studio: "3D AI Studioの料金",
+      rodin: "Hyper3D Rodinの料金",
       compare: "比較",
       pricing: "料金",
       calculator: "計算機",
@@ -28,7 +30,7 @@ export const ja: SiteCopy = {
       scope: "比較範囲",
       pricingModel: "課金モデル",
     },
-    toolsCoveredValue: "Meshy 7.5 · Tripo H3.1 / H3.5",
+    toolsCoveredValue: "Meshy 7.5 · Tripo H3.1 / H3.5 · 3D AI Studio · Hyper3D Rodin",
     scopeValue: "クレジット、テクスチャ、リギング、API",
     pricingModelValue: "月額クレジット + API従量課金",
     jump: {
@@ -148,6 +150,8 @@ export const ja: SiteCopy = {
     visitTripo: "Tripo AIを見る →",
     tryMeshy: "Meshyを無料で試す ↗",
     tryTripo: "Tripo AIを試す ↗",
+    tryStudio: "3D AI Studioを試す ↗",
+    tryRodin: "Hyper3D Rodinを試す ↗",
     sponsored: "スポンサー",
     pricingBreakdown: "料金の詳細",
     compareCta: "もう一方と比較する",
@@ -156,9 +160,9 @@ export const ja: SiteCopy = {
   },
   meta: {
     "/": {
-      title: "AI 3D Compare：MeshyとTripoの本当のコスト",
+      title: "AI 3D Compare：Meshy、Tripo、3D AI Studio、Rodin",
       description:
-        "Meshy AIとTripo AIを、クレジット消費、PBRテクスチャ、リギング、API従量課金で比較。2026年12月29日確認の月額計算機つき。",
+        "Meshy AI、Tripo AI、3D AI Studio、Hyper3D Rodinを、クレジット、テクスチャ、リギング、API料金で比較。2026年12月29日確認。",
     },
     "/meshy-ai-pricing": {
       title: "Meshy AIの料金と実際のクレジット消費",
@@ -170,15 +174,45 @@ export const ja: SiteCopy = {
       description:
         "Tripo AIのFree / Pro / Max / Team、H3.5 Studioのクレジット消費、H3.1 / H3.5のAPI従量課金。2026年12月29日確認。",
     },
+    "/3d-ai-studio-pricing": {
+      title: "3D AI Studioの料金、クレジット、APIコスト",
+      description:
+        "3D AI StudioのFree / Basic / Studio / Proと、Prism、Meshy、Tripo、RodinのWebクレジット、従量課金API。2026年12月29日確認。",
+    },
+    "/hyper3d-rodin-pricing": {
+      title: "Hyper3D Rodinの料金、クレジット、APIコスト",
+      description:
+        "Hyper3D RodinのFree / Education / Creator / Business、Gen-2.5のクレジット消費、Business APIのドル建て、STL / 3MF書き出し。",
+    },
     "/meshy-vs-tripo": {
       title: "Meshy vs Tripo AI（2026）：コスト、テクスチャ、リギング",
       description:
         "2026年のMeshy vs Tripo。実際のクレジット消費、テクスチャ追加、Meshyの無料WebリギングとTripoの20クレジット、制作フローの結論。",
     },
+    "/rodin-vs-meshy": {
+      title: "Rodin vs Meshy（2026）：コスト、リギング、プリント書き出し",
+      description:
+        "Hyper3D RodinとMeshy 7.5の比較。CreatorクレジットとMeshy Webクレジット、無料リギング、STL / 3MF書き出し。",
+    },
+    "/rodin-vs-tripo": {
+      title: "Rodin vs Tripo AI（2026）：精細さ、クレジット、API",
+      description:
+        "Hyper3D RodinとTripo AIの比較。Gen-2.5の精度とプリント書き出し、H3.5 Studioクレジット、Tripo APIのドル建て。",
+    },
+    "/3d-ai-studio-vs-meshy": {
+      title: "3D AI Studio vs Meshy（2026）：エンジン、クレジット、API",
+      description:
+        "3D AI StudioとMeshyの比較。複数エンジンの作業場クレジットとMeshy 7.5のWebクレジット、無料リギング、従量課金API。",
+    },
+    "/3d-ai-studio-vs-tripo": {
+      title: "3D AI Studio vs Tripo AI（2026）：クレジット、エンジン、API",
+      description:
+        "3D AI StudioとTripo AIの比較。集約ワークスペースのクレジットと$1=100 APIクレジット、H3.5 Studioクレジット、Tripo APIのドル建て。",
+    },
     "/about": {
       title: "このサイトについて",
       description:
-        "AI 3D Compareは、Meshy AIとTripo AIなど重い計算の3D生成ツールについて、実際のクレジットとAPIコストを追う独立サイトです。",
+        "AI 3D Compareは、Meshy AI、Tripo AI、3D AI Studio、Hyper3D Rodinの実際のクレジットとAPIコストを追う独立サイトです。",
     },
     "/contact": {
       title: "お問い合わせ",
@@ -192,7 +226,7 @@ export const ja: SiteCopy = {
     "/affiliate-disclosure": {
       title: "アフィリエイト開示",
       description:
-        "AI 3D CompareはMeshy AIとTripo AIのアフィリエイト報酬を得る場合があります。料金表は確認済み価格に基づき、報酬率では変えません。",
+        "AI 3D CompareはMeshy AI、Tripo AI、3D AI Studio、Hyper3D Rodinのアフィリエイト報酬を得る場合があります。料金表は確認済み価格に基づきます。",
     },
     "/submit": {
       title: "AI 3Dツールの掲載申請",

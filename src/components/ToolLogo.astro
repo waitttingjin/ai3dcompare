@@ -1,16 +1,24 @@
 ---
+import type { AffiliateVendor } from "../config/affiliates";
+
 interface Props {
-  vendor: "meshy" | "tripo";
+  vendor: AffiliateVendor;
   size?: "sm" | "md" | "lg";
   decorative?: boolean;
 }
 
 const { vendor, size = "md", decorative = false } = Astro.props;
-const src = vendor === "meshy" ? "/logos/meshy.svg" : "/logos/tripo.svg";
-const label = vendor === "meshy" ? "Meshy AI" : "Tripo AI";
+const logos: Record<AffiliateVendor, { src: string; label: string }> = {
+  meshy: { src: "/logos/meshy.svg", label: "Meshy AI" },
+  tripo: { src: "/logos/tripo.svg", label: "Tripo AI" },
+  "3dAiStudio": { src: "/logos/3daistudio.png", label: "3D AI Studio" },
+  hyper3dRodin: { src: "/logos/hyper3d.png", label: "Hyper3D (Rodin)" },
+};
+const { src, label } = logos[vendor];
 const px = size === "sm" ? 28 : size === "lg" ? 56 : 44;
+const tone = vendor === "3dAiStudio" ? "studio" : vendor === "hyper3dRodin" ? "rodin" : vendor;
 ---
-<span class:list={["tool-logo", vendor, size]}>
+<span class:list={["tool-logo", tone, size]}>
   <img
     src={src}
     alt={decorative ? "" : label}

@@ -13,7 +13,17 @@ const home = localizedPath(locale, "/");
 const toolsHref = path === "/" ? "#directory" : `${home}#directory`;
 const pricingHref = path === "/" ? "#pricing" : `${home}#pricing`;
 const calculatorHref = path === "/" ? "#calculator" : `${home}#calculator`;
-const pricingOpen = path === "/meshy-ai-pricing" || path === "/tripo-ai-pricing";
+const pricingOpen =
+  path === "/meshy-ai-pricing" ||
+  path === "/tripo-ai-pricing" ||
+  path === "/3d-ai-studio-pricing" ||
+  path === "/hyper3d-rodin-pricing";
+const compareOpen =
+  path === "/meshy-vs-tripo" ||
+  path === "/rodin-vs-meshy" ||
+  path === "/rodin-vs-tripo" ||
+  path === "/3d-ai-studio-vs-meshy" ||
+  path === "/3d-ai-studio-vs-tripo";
 const langs = [
   { locale: "en" as const, short: "EN", label: "English", hreflang: "en" },
   { locale: "ja" as const, short: "日本語", label: "日本語", hreflang: "ja" },
@@ -42,7 +52,7 @@ const currentLang = langs.find((item) => item.locale === locale) ?? langs[0];
         <li>
           <a
             href={localizedPath(locale, "/meshy-vs-tripo")}
-            aria-current={path === "/meshy-vs-tripo" ? "page" : undefined}
+            aria-current={compareOpen ? "page" : undefined}
           >
             {copy.ui.nav.compare}
           </a>

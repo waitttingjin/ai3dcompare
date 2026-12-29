@@ -1,0 +1,268 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import JumpNav from "../components/JumpNav.astro";
+import Callout from "../components/Callout.astro";
+import Pill from "../components/Pill.astro";
+import AffiliateCta from "../components/AffiliateCta.astro";
+import ToolLogo from "../components/ToolLogo.astro";
+import { getCopy } from "../i18n";
+import { localizedPath, type Locale } from "../lib/locale";
+import { formatCredits, formatUsd, pricing } from "../lib/pricing";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const rodin = pricing.rodin;
+const paidPlans = [...rodin.paidPlans].sort((a, b) => a.priceMonthlyUsd - b.priceMonthlyUsd);
+const creditsWord = locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits";
+const perMo = locale === "en" ? "/mo" : "/月";
+const perYr = locale === "en" ? "/yr" : "/年";
+const t = {
+  en: {
+    title: "Hyper3D Rodin pricing, credits, and API cost",
+    lede: "Rodin Gen-1.5, Gen-2, and Gen-2.5 price high-precision assets by credits. Creator is the main paid web plan. Full API access starts on Business.",
+    crumb: "Hyper3D Rodin pricing",
+    plans: "Plans",
+    caption: "Hyper3D Rodin plans in ascending price order",
+    plan: "Plan",
+    price: "Price",
+    credits: "Monthly credits",
+    notes: "Notes",
+    freeNotes: "Free previews on select models, legacy export, basic text/image-to-3D, and 10 private assets. No Smart Low-Poly, no HD or custom texture, no API. Commercial export needs a paid plan.",
+    paidNote: "Creator includes multi-image, Smart Low-Poly, HD/custom textures, baked normals, unlimited commercial export, and private assets. Creator has no API. Higher Creator tiers scale up to $240/mo for 240 credits. Higher Business tiers scale up to $1,200/mo for 2,080 credits. Subscription credits expire at the end of the billing period. Direct credits cost $1.50 each and do not expire.",
+    apiTitle: "Business API cost",
+    apiCaption: "Rodin API credits and Business effective USD",
+    task: "Task",
+    monthly: "Business monthly",
+    annual: "Business annual",
+    apiNote: "Failed API tasks refund credits automatically. Business API rate limits are 120–240 RPM.",
+    exports: "Exports include GLB, FBX, OBJ, USDZ, STL, and 3MF.",
+    faq: "Plan notes",
+    faq1: "Does Creator include the API?",
+    faq1b: "No. Creator is a web plan. Full API access starts on Business at $120/mo.",
+    faq2: "What does Free actually allow?",
+    faq2b: "Free previews on select models, legacy export, basic text/image-to-3D, and 10 private assets. Commercial export requires a paid plan.",
+  },
+  ja: {
+    title: "Hyper3D Rodinの料金、クレジット、APIコスト",
+    lede: "Rodin Gen-1.5 / Gen-2 / Gen-2.5は、高精度アセットをクレジットで課金します。有料Webの主力はCreator。本格的なAPIはBusinessからです。",
+    crumb: "Hyper3D Rodinの料金",
+    plans: "プラン",
+    caption: "価格の安い順に並べたHyper3D Rodinプラン",
+    plan: "プラン",
+    price: "価格",
+    credits: "月間クレジット",
+    notes: "メモ",
+    freeNotes: "一部モデルの無料プレビュー、レガシー書き出し、基本のテキスト/画像から3D、非公開アセット10件。Smart Low-Poly、HD/カスタムテクスチャ、APIはありません。商用書き出しは有料プランが必要です。",
+    paidNote: "Creatorはマルチ画像、Smart Low-Poly、HD/カスタムテクスチャ、ベイクした法線、無制限の商用書き出し、非公開アセットを含みます。CreatorにAPIはありません。Creator上位は最大$240/月・240クレジット。Business上位は最大$1,200/月・2,080クレジット。月額クレジットは請求期末で失効します。直接購入クレジットは1つ$1.50で期限なしです。",
+    apiTitle: "Business APIのコスト",
+    apiCaption: "Rodin APIクレジットとBusinessの実質ドル単価",
+    task: "タスク",
+    monthly: "Business月払い",
+    annual: "Business年払い",
+    apiNote: "失敗したAPIタスクは自動でクレジットが戻ります。Business APIの上限は120〜240 RPMです。",
+    exports: "書き出しはGLB、FBX、OBJ、USDZ、STL、3MFです。",
+    faq: "プランの注意点",
+    faq1: "CreatorでAPIは使えますか？",
+    faq1b: "使えません。CreatorはWebプランです。本格的なAPIはBusinessの$120/月から始まります。",
+    faq2: "Freeでできることは？",
+    faq2b: "一部モデルの無料プレビュー、レガシー書き出し、基本のテキスト/画像から3D、非公開アセット10件です。商用書き出しは有料プランが必要です。",
+  },
+  zh: {
+    title: "Hyper3D Rodin 定价、积分与 API 成本",
+    lede: "Rodin Gen-1.5、Gen-2、Gen-2.5 按积分给高精度资产计价。网页端主力付费档是 Creator。完整 API 从 Business 开始。",
+    crumb: "Hyper3D Rodin 定价",
+    plans: "套餐",
+    caption: "按价格从低到高排列的 Hyper3D Rodin 套餐",
+    plan: "套餐",
+    price: "价格",
+    credits: "月度积分",
+    notes: "说明",
+    freeNotes: "部分模型可免费预览，支持旧版导出、基础文生/图生 3D，以及 10 个私有资产。没有 Smart Low-Poly、高清或自定义贴图，也没有 API。商用导出需要付费档。",
+    paidNote: "Creator 含多图、Smart Low-Poly、高清/自定义贴图、烘焙法线、不限次数商用导出和私有资产。Creator 不含 API。Creator 更高档最高 $240/月、240 积分。Business 更高档最高 $1,200/月、2,080 积分。订阅积分在账期末清零。直接购买的积分每个 $1.50，不过期。",
+    apiTitle: "Business API 成本",
+    apiCaption: "Rodin API 积分与 Business 实际美元单价",
+    task: "任务",
+    monthly: "Business 月付",
+    annual: "Business 年付",
+    apiNote: "失败的 API 任务会自动退还积分。Business API 速率上限为 120–240 RPM。",
+    exports: "可导出 GLB、FBX、OBJ、USDZ、STL、3MF。",
+    faq: "套餐说明",
+    faq1: "Creator 含 API 吗？",
+    faq1b: "不含。Creator 是网页套餐。完整 API 从 Business 的 $120/月开始。",
+    faq2: "免费档实际能做什么？",
+    faq2b: "部分模型免费预览、旧版导出、基础文生/图生 3D，以及 10 个私有资产。商用导出需要付费档。",
+  },
+}[locale];
+---
+<PageHeader
+  locale={locale}
+  path="/hyper3d-rodin-pricing"
+  title={t.title}
+  cover
+  tools={["hyper3dRodin"]}
+  crumbs={[{ label: t.crumb }]}
+/>
+<JumpNav
+  items={[
+    { href: "#plans", label: copy.ui.jump.table },
+    { href: "#api", label: "API" },
+  ]}
+/>
+<Callout icon="✅"><p>{t.lede}</p></Callout>
+<div class="cta-row">
+  <AffiliateCta vendor="hyper3dRodin" label={copy.ui.tryRodin} />
+  <a class="btn btn-secondary" href={localizedPath(locale, "/rodin-vs-meshy")}>{copy.ui.compareCta}</a>
+</div>
+<p class="note disclosure-line">{copy.ui.affiliateNote}</p>
+
+<section class="section" id="plans" aria-labelledby="plans-heading">
+  <h2 id="plans-heading">{t.plans}</h2>
+  <div class="plan-grid">
+    <article class="guide-card">
+      <div class="guide-card-brand">
+        <ToolLogo vendor="hyper3dRodin" size="sm" decorative />
+        <h3>Free</h3>
+      </div>
+      <p class="tool-price">{formatUsd(rodin.free.priceMonthlyUsd, locale)}</p>
+      <p>{locale === "zh" ? "免费预览 · 旧版导出" : locale === "ja" ? "無料プレビュー · レガシー書き出し" : "Free previews · legacy export"}</p>
+      <AffiliateCta vendor="hyper3dRodin" label={copy.ui.tryRodin} />
+    </article>
+    {paidPlans.map((plan) => (
+      <article class="guide-card">
+        <h3>{plan.name}</h3>
+        <p class="tool-price">{formatUsd(plan.priceMonthlyUsd, locale)}{perMo}</p>
+        <p>{formatCredits(plan.creditsPerMonth, locale)} {creditsWord}</p>
+        <AffiliateCta vendor="hyper3dRodin" label={copy.ui.tryRodin} />
+      </article>
+    ))}
+  </div>
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="rodin-plans-caption">
+    <table>
+      <caption id="rodin-plans-caption">{t.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.plan}</th>
+          <th scope="col">{t.price}</th>
+          <th scope="col">{t.credits}</th>
+          <th scope="col">{t.notes}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Free</th>
+          <td class="num">{formatUsd(0, locale)}</td>
+          <td>{locale === "zh" ? "预览与旧版导出" : locale === "ja" ? "プレビューとレガシー書き出し" : "Previews and legacy export"}</td>
+          <td>
+            <Pill tone="rose">{copy.ui.pills.apiNo}</Pill>
+            <div class="note">{t.freeNotes}</div>
+          </td>
+        </tr>
+        {paidPlans.map((plan) => (
+          <tr>
+            <th scope="row">{plan.name}</th>
+            <td class="num">
+              {formatUsd(plan.priceMonthlyUsd, locale)}{perMo}
+              {" · "}
+              {formatUsd(plan.priceYearlyUsd, locale)}{perYr}
+              {" · "}
+              {formatUsd(plan.priceYearlyMonthlyUsd, locale)}{perMo}
+            </td>
+            <td class="num">{formatCredits(plan.creditsPerMonth, locale)}</td>
+            <td>
+              {plan.id === "business" ? (
+                <Pill tone="blue">{copy.ui.pills.apiYes}</Pill>
+              ) : (
+                <Pill tone="rose">{copy.ui.pills.apiNo}</Pill>
+              )}
+              {plan.id === "creator" && (
+                <div class="note">
+                  {locale === "zh"
+                    ? "约 60 个标准模型（每个 0.5 积分）。月付 $1.00/积分，年付 $0.80/积分。"
+                    : locale === "ja"
+                      ? "標準モデル約60体（1体0.5クレジット）。月払い$1.00/クレジット、年払い$0.80/クレジット。"
+                      : "About 60 standard models at 0.5 credit each. $1.00/credit monthly, $0.80/credit annual."}
+                </div>
+              )}
+              {plan.id === "business" && (
+                <div class="note">
+                  {locale === "zh"
+                    ? "含完整 API。月付 $0.58/积分，年付 $0.46/积分。"
+                    : locale === "ja"
+                      ? "本格APIつき。月払い$0.58/クレジット、年払い$0.46/クレジット。"
+                      : "Includes full API access. $0.58/credit monthly, $0.46/credit annual."}
+                </div>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">{t.paidNote}</p>
+</section>
+
+<section class="section" id="api" aria-labelledby="api-heading">
+  <h2 id="api-heading">{t.apiTitle}</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="rodin-api-caption">
+    <table>
+      <caption id="rodin-api-caption">{t.apiCaption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.task}</th>
+          <th scope="col">{creditsWord}</th>
+          <th scope="col">{t.monthly}</th>
+          <th scope="col">{t.annual}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Gen-2.5 Base / Gen-1.5 / Gen-2 / PolyGen / BANG / Rigging / PBR</th>
+          <td class="num">0.5</td>
+          <td class="num">{formatUsd(rodin.apiUsd.halfCreditBusinessMonthly, locale)}</td>
+          <td class="num">{formatUsd(rodin.apiUsd.halfCreditBusinessAnnual, locale)}</td>
+        </tr>
+        <tr>
+          <th scope="row">Gen-2.5 Extreme-High</th>
+          <td class="num">1.0</td>
+          <td class="num">{formatUsd(rodin.apiUsd.extremeHighBusinessMonthly, locale)}</td>
+          <td class="num">{formatUsd(rodin.apiUsd.extremeHighBusinessAnnual, locale)}</td>
+        </tr>
+        <tr>
+          <th scope="row">Gen-2.5 Base + Extreme-High Texture</th>
+          <td class="num">2.5</td>
+          <td class="num">{formatUsd(rodin.apiUsd.baseExtremeTextureBusinessMonthly, locale)}</td>
+          <td class="num">{formatUsd(rodin.apiUsd.baseExtremeTextureBusinessAnnual, locale)}</td>
+        </tr>
+        <tr>
+          <th scope="row">Gen-2.5 Extreme-High + Extreme-High Texture</th>
+          <td class="num">3.0</td>
+          <td class="num">{formatUsd(rodin.apiUsd.extremeHighExtremeTextureBusinessMonthly, locale)}</td>
+          <td class="num">{formatUsd(rodin.apiUsd.extremeHighExtremeTextureBusinessAnnual, locale)}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>{t.apiNote}</p>
+  <p class="note">{t.exports}</p>
+</section>
+
+<section class="section">
+  <h2>{t.faq}</h2>
+  <details class="toggle">
+    <summary>{t.faq1}</summary>
+    <div class="toggle-body"><p>{t.faq1b}</p></div>
+  </details>
+  <details class="toggle">
+    <summary>{t.faq2}</summary>
+    <div class="toggle-body"><p>{t.faq2b}</p></div>
+  </details>
+</section>
+
+<div class="cta-row">
+  <AffiliateCta vendor="hyper3dRodin" label={copy.ui.tryRodin} />
+  <a class="btn btn-secondary" href={localizedPath(locale, "/rodin-vs-tripo")}>{copy.ui.compareCta}</a>
+</div>

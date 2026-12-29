@@ -1,0 +1,287 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import JumpNav from "../components/JumpNav.astro";
+import Callout from "../components/Callout.astro";
+import Pill from "../components/Pill.astro";
+import AffiliateCta from "../components/AffiliateCta.astro";
+import ToolLogo from "../components/ToolLogo.astro";
+import { getCopy } from "../i18n";
+import { localizedPath, type Locale } from "../lib/locale";
+import { formatCredits, formatUsd, pricing } from "../lib/pricing";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const studio = pricing.studio;
+const paidPlans = [...studio.paidPlans].sort((a, b) => a.priceMonthlyUsd - b.priceMonthlyUsd);
+const costs = studio.webCreditCosts;
+const api = studio.api;
+const creditsWord = locale === "zh" ? "积分" : locale === "ja" ? "クレジット" : "credits";
+const perMo = locale === "en" ? "/mo" : "/月";
+const perYr = locale === "en" ? "/yr" : "/年";
+const t = {
+  en: {
+    title: "3D AI Studio pricing, credits, and API cost",
+    lede: "3D AI Studio is a multi-model workspace. Prism, Meshy, Tripo, Rodin, Hunyuan, and TRELLIS share one credit meter, and the API is pay-as-you-go.",
+    crumb: "3D AI Studio pricing",
+    plans: "Plans",
+    caption: "3D AI Studio plans in ascending price order",
+    plan: "Plan",
+    price: "Price",
+    credits: "Monthly credits",
+    notes: "Notes",
+    freeNotes: "Signup credits typically cover 3–5 models. No card required. Terms limit Free output to personal, non-commercial use. Models stay stored for 6 months.",
+    paidNote: "Paid plans include a perpetual commercial license. Subscription credits reset each billing cycle and do not roll over. Paid models stay stored for 12 months. Studio is $29 for the first month for new users, then $39/mo.",
+    packs: "One-time credit packs",
+    packsNote: "Credit packs stay valid for 60 days.",
+    web: "Web credit costs",
+    webCaption: "3D AI Studio web credit costs",
+    task: "Task",
+    apiTitle: "API pricing",
+    apiCaption: "3D AI Studio pay-as-you-go API prices",
+    apiNote: "API credits cost $1 for 100 credits. No subscription is required. Purchased API credits stay valid for 365 days and allow commercial use. Failed generations are refunded.",
+    exports: "Exports include GLB, OBJ, FBX, STL, USDZ, PLY, BLEND, 3MF, and glTF.",
+    faq: "Plan notes",
+    faq1: "Do monthly credits roll over?",
+    faq1b: "No. Subscription credits reset each billing cycle. One-time packs last 60 days. API credits last 365 days.",
+    faq2: "Can Free output be used commercially?",
+    faq2b: "No. The Terms of Use restrict Free-tier output to personal, non-commercial use. Paid output has a perpetual commercial license.",
+  },
+  ja: {
+    title: "3D AI Studioの料金、クレジット、APIコスト",
+    lede: "3D AI Studioは複数モデルの作業場です。Prism、Meshy、Tripo、Rodin、Hunyuan、TRELLISが同じクレジットを使い、APIは従量課金です。",
+    crumb: "3D AI Studioの料金",
+    plans: "プラン",
+    caption: "価格の安い順に並べた3D AI Studioプラン",
+    plan: "プラン",
+    price: "価格",
+    credits: "月間クレジット",
+    notes: "メモ",
+    freeNotes: "登録クレジットはだいたい3〜5体分。カード不要。利用規約ではFree出力は個人の非商用に限られます。保存期間は6か月です。",
+    paidNote: "有料プランは期限のない商用ライセンスです。月額クレジットは請求周期ごとにリセットされ、繰り越しはありません。有料モデルの保存は12か月。Studioは新規なら初月$29、その後$39/月です。",
+    packs: "買い切りクレジットパック",
+    packsNote: "クレジットパックの有効期限は60日です。",
+    web: "Webのクレジット消費",
+    webCaption: "3D AI Studio Webのクレジット単価",
+    task: "タスク",
+    apiTitle: "API料金",
+    apiCaption: "3D AI Studio APIの従量課金",
+    apiNote: "APIは$1で100クレジット。契約は不要です。購入したAPIクレジットは365日有効で、商用利用できます。失敗した生成は返金されます。",
+    exports: "書き出しはGLB、OBJ、FBX、STL、USDZ、PLY、BLEND、3MF、glTFです。",
+    faq: "プランの注意点",
+    faq1: "月額クレジットは繰り越せますか？",
+    faq1b: "できません。月額クレジットは請求周期ごとにリセットされます。買い切りパックは60日、APIクレジットは365日です。",
+    faq2: "Freeの出力は商用に使えますか？",
+    faq2b: "使えません。利用規約ではFree出力は個人の非商用に限られます。有料出力は期限のない商用ライセンスです。",
+  },
+  zh: {
+    title: "3D AI Studio 定价、积分与 API 成本",
+    lede: "3D AI Studio 是多模型工作台。Prism、Meshy、Tripo、Rodin、Hunyuan、TRELLIS 共用一套积分，API 按次计费。",
+    crumb: "3D AI Studio 定价",
+    plans: "套餐",
+    caption: "按价格从低到高排列的 3D AI Studio 套餐",
+    plan: "套餐",
+    price: "价格",
+    credits: "月度积分",
+    notes: "说明",
+    freeNotes: "注册积分通常够做 3–5 个模型，无需绑卡。使用条款把免费档产出限制为个人非商用。模型保存 6 个月。",
+    paidNote: "付费档含永久商用授权。订阅积分每个账期清零，不能结转。付费模型保存 12 个月。Studio 新用户首月 $29，之后 $39/月。",
+    packs: "一次性积分包",
+    packsNote: "积分包有效期 60 天。",
+    web: "网页端积分消耗",
+    webCaption: "3D AI Studio 网页端积分单价",
+    task: "任务",
+    apiTitle: "API 定价",
+    apiCaption: "3D AI Studio API 按次计费",
+    apiNote: "API 积分 $1 换 100 积分，无需订阅。买到的 API 积分有效 365 天，允许商用。失败的生成会退还积分。",
+    exports: "可导出 GLB、OBJ、FBX、STL、USDZ、PLY、BLEND、3MF、glTF。",
+    faq: "套餐说明",
+    faq1: "月度积分能结转吗？",
+    faq1b: "不能。订阅积分每个账期清零。一次性积分包保留 60 天，API 积分保留 365 天。",
+    faq2: "免费档产出能商用吗？",
+    faq2b: "不能。使用条款把免费档产出限制为个人非商用。付费产出含永久商用授权。",
+  },
+}[locale];
+---
+<PageHeader
+  locale={locale}
+  path="/3d-ai-studio-pricing"
+  title={t.title}
+  cover
+  tools={["3dAiStudio"]}
+  crumbs={[{ label: t.crumb }]}
+/>
+<JumpNav
+  items={[
+    { href: "#plans", label: copy.ui.jump.table },
+    { href: "#web", label: copy.ui.jump.breakdown },
+    { href: "#api", label: "API" },
+  ]}
+/>
+<Callout icon="✅"><p>{t.lede}</p></Callout>
+<div class="cta-row">
+  <AffiliateCta vendor="3dAiStudio" label={copy.ui.tryStudio} />
+  <a class="btn btn-secondary" href={localizedPath(locale, "/3d-ai-studio-vs-meshy")}>{copy.ui.compareCta}</a>
+</div>
+<p class="note disclosure-line">{copy.ui.affiliateNote}</p>
+
+<section class="section" id="plans" aria-labelledby="plans-heading">
+  <h2 id="plans-heading">{t.plans}</h2>
+  <div class="plan-grid">
+    <article class="guide-card">
+      <div class="guide-card-brand">
+        <ToolLogo vendor="3dAiStudio" size="sm" decorative />
+        <h3>Free</h3>
+      </div>
+      <p class="tool-price">{formatUsd(studio.free.priceMonthlyUsd, locale)}</p>
+      <p>{locale === "zh" ? "注册积分约 3–5 个模型" : locale === "ja" ? "登録クレジットで約3〜5体" : "Signup credits for about 3–5 models"}</p>
+      <AffiliateCta vendor="3dAiStudio" label={copy.ui.tryStudio} />
+    </article>
+    {paidPlans.map((plan) => (
+      <article class="guide-card">
+        <h3>{plan.name}</h3>
+        <p class="tool-price">{formatUsd(plan.priceMonthlyUsd, locale)}{perMo}</p>
+        <p>{formatCredits(plan.creditsPerMonth, locale)} {creditsWord}</p>
+        <AffiliateCta vendor="3dAiStudio" label={copy.ui.tryStudio} />
+      </article>
+    ))}
+  </div>
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="studio-plans-caption">
+    <table>
+      <caption id="studio-plans-caption">{t.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.plan}</th>
+          <th scope="col">{t.price}</th>
+          <th scope="col">{t.credits}</th>
+          <th scope="col">{t.notes}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Free</th>
+          <td class="num">{formatUsd(0, locale)}</td>
+          <td>{locale === "zh" ? "注册积分" : locale === "ja" ? "登録クレジット" : "Signup credits"}</td>
+          <td>
+            <Pill tone="rose">{copy.ui.pills.nonCommercial}</Pill>
+            <div class="note">{t.freeNotes}</div>
+          </td>
+        </tr>
+        {paidPlans.map((plan) => (
+          <tr>
+            <th scope="row">{plan.name}</th>
+            <td class="num">
+              {formatUsd(plan.priceMonthlyUsd, locale)}{perMo}
+              {" · "}
+              {formatUsd(plan.priceYearlyUsd, locale)}{perYr}
+              {" · "}
+              {formatUsd(plan.priceYearlyMonthlyUsd, locale)}{perMo}
+            </td>
+            <td class="num">{formatCredits(plan.creditsPerMonth, locale)}</td>
+            <td>
+              <Pill tone="green">{copy.ui.pills.commercial}</Pill>
+              {plan.id === "studio" && (
+                <div class="note">
+                  {locale === "zh" ? "新用户首月 $29" : locale === "ja" ? "新規は初月$29" : "New users: $29 first month"}
+                </div>
+              )}
+              {plan.id === "pro" && (
+                <div class="note">
+                  {locale === "zh" ? "3 个团队席位，优先支持" : locale === "ja" ? "チーム3席、優先サポート" : "3 team seats, priority support"}
+                </div>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">{t.paidNote}</p>
+</section>
+
+<section class="section" aria-labelledby="packs-heading">
+  <h2 id="packs-heading">{t.packs}</h2>
+  <ul>
+    {studio.creditPacks.map((pack) => (
+      <li>
+        {formatCredits(pack.credits, locale)} {creditsWord} = {formatUsd(pack.priceUsd, locale)}
+        {" "}({formatUsd(pack.usdPerHundred, locale)} / 100)
+      </li>
+    ))}
+  </ul>
+  <p class="note">{t.packsNote}</p>
+</section>
+
+<section class="section" id="web" aria-labelledby="web-heading">
+  <h2 id="web-heading">{t.web}</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="studio-web-caption">
+    <table>
+      <caption id="studio-web-caption">{t.webCaption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.task}</th>
+          <th scope="col">{t.credits}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Prism 3.1</th><td class="num">{costs.prism31} ({costs.prism31MultiView})</td></tr>
+        <tr><th scope="row">Prism 3.5 beta</th><td class="num">{costs.prism35} ({costs.prism35MultiView})</td></tr>
+        <tr><th scope="row">Rodin 2.5</th><td class="num">{costs.rodin25} ({costs.rodin25MultiView})</td></tr>
+        <tr><th scope="row">Meshy 7.5</th><td class="num">{costs.meshy75} ({costs.meshy75MultiView})</td></tr>
+        <tr><th scope="row">Tripo P1 / P2</th><td class="num">{costs.tripoP1} / {costs.tripoP2}</td></tr>
+        <tr><th scope="row">Hunyuan 3.1 Pro / 3.6</th><td class="num">{costs.hunyuan31Pro} / {costs.hunyuan36Min}–{costs.hunyuan36Max}</td></tr>
+        <tr><th scope="row">{locale === "zh" ? "AI 贴图 / PBR" : locale === "ja" ? "AIテクスチャ / PBR" : "AI Texture / PBR"}</th><td class="num">{costs.texturePbrMin}–{costs.texturePbrMax}</td></tr>
+        <tr><th scope="row">{locale === "zh" ? "基础重拓扑" : locale === "ja" ? "基本リメッシュ" : "Base Remesh"}</th><td><Pill tone="green">{copy.ui.pills.zeroCredits}</Pill></td></tr>
+        <tr><th scope="row">{locale === "zh" ? "绑定" : locale === "ja" ? "リギング" : "Rigging"}</th><td class="num">{costs.riggingMin}–{costs.riggingMax}</td></tr>
+        <tr><th scope="row">{locale === "zh" ? "动画" : locale === "ja" ? "アニメーション" : "Animation"}</th><td class="num">{costs.animation}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">{locale === "zh" ? "括号内是多视图积分。失败的生成会退还积分。" : locale === "ja" ? "括弧内はマルチビューのクレジットです。失敗した生成は返金されます。" : "Figures in parentheses are multi-view credits. Failed generations are refunded."}</p>
+</section>
+
+<section class="section" id="api" aria-labelledby="api-heading">
+  <h2 id="api-heading">{t.apiTitle}</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="studio-api-caption">
+    <table>
+      <caption id="studio-api-caption">{t.apiCaption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.task}</th>
+          <th scope="col">{locale === "zh" ? "美元" : locale === "ja" ? "ドル" : "USD"}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Prism 3.1 text / image</th><td class="num">{formatUsd(api.prism31TextUsd, locale)} / {formatUsd(api.prism31ImageUsd, locale)}</td></tr>
+        <tr><th scope="row">Prism 3.5</th><td class="num">{formatUsd(api.prism35Usd, locale)}</td></tr>
+        <tr><th scope="row">Meshy 7.5</th><td class="num">{formatUsd(api.meshy75Usd, locale)}</td></tr>
+        <tr><th scope="row">Rodin Gen-2</th><td class="num">{formatUsd(api.rodinGen2Usd, locale)}</td></tr>
+        <tr><th scope="row">Hunyuan Rapid / + PBR</th><td class="num">{formatUsd(api.hunyuanRapidUsd, locale)} / {formatUsd(api.hunyuanRapidPbrUsd, locale)}</td></tr>
+        <tr><th scope="row">Meshy rigging</th><td class="num">{formatUsd(api.meshyRiggingUsd, locale)}</td></tr>
+        <tr><th scope="row">Tripo rigging</th><td class="num">{formatUsd(api.tripoRiggingUsd, locale)}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>{t.apiNote}</p>
+  <p class="note">{t.exports}</p>
+</section>
+
+<section class="section">
+  <h2>{t.faq}</h2>
+  <details class="toggle">
+    <summary>{t.faq1}</summary>
+    <div class="toggle-body"><p>{t.faq1b}</p></div>
+  </details>
+  <details class="toggle">
+    <summary>{t.faq2}</summary>
+    <div class="toggle-body"><p>{t.faq2b}</p></div>
+  </details>
+</section>
+
+<div class="cta-row">
+  <AffiliateCta vendor="3dAiStudio" label={copy.ui.tryStudio} />
+  <a class="btn btn-secondary" href={localizedPath(locale, "/3d-ai-studio-vs-tripo")}>{copy.ui.compareCta}</a>
+</div>

@@ -1,16 +1,24 @@
 ---
-import { affiliates, affiliateRel } from "../config/affiliates";
+import { affiliates, affiliateRel, type AffiliateVendor } from "../config/affiliates";
 
 interface Props {
-  vendor: "meshy" | "tripo";
+  vendor: AffiliateVendor;
   label?: string;
 }
 
 const { vendor, label } = Astro.props;
 const item = affiliates[vendor];
+const tone =
+  vendor === "tripo"
+    ? "btn-tripo"
+    : vendor === "3dAiStudio"
+      ? "btn-studio"
+      : vendor === "hyper3dRodin"
+        ? "btn-rodin"
+        : "btn-meshy";
 ---
 <a
-  class:list={["btn", vendor === "tripo" ? "btn-tripo" : "btn-meshy"]}
+  class:list={["btn", tone]}
   href={item.href}
   rel={affiliateRel}
   target="_blank"

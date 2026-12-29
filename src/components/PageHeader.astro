@@ -1,5 +1,6 @@
 ---
 import ToolLogo from "./ToolLogo.astro";
+import type { AffiliateVendor } from "../config/affiliates";
 import { getCopy } from "../i18n";
 import { localizedPath, type Locale, type PagePath } from "../lib/locale";
 
@@ -10,7 +11,7 @@ interface Props {
   crumbs?: { href?: string; label: string }[];
   icon?: string;
   cover?: boolean;
-  tools?: Array<"meshy" | "tripo">;
+  tools?: AffiliateVendor[];
 }
 
 const { locale, title, crumbs = [], tools = [] } = Astro.props;

@@ -5,6 +5,8 @@ export interface NavCopy {
   tools: string;
   meshy: string;
   tripo: string;
+  studio: string;
+  rodin: string;
   compare: string;
   pricing: string;
   calculator: string;
@@ -128,6 +130,8 @@ export interface UiCopy {
   visitTripo: string;
   tryMeshy: string;
   tryTripo: string;
+  tryStudio: string;
+  tryRodin: string;
   sponsored: string;
   pricingBreakdown: string;
   compareCta: string;

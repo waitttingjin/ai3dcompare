@@ -1,6 +1,6 @@
 /**
  * Affiliate destinations used by CTA buttons.
- * Replace the href values after Impact / Meshy tracking links are issued.
+ * Replace the href values after tracking links are issued.
  * Keep rel="sponsored noopener" on every outbound affiliate anchor.
  */
 export const affiliates = {
@@ -14,6 +14,18 @@ export const affiliates = {
     href: "https://www.tripo3d.ai/",
     label: "Open Tripo AI",
   },
+  "3dAiStudio": {
+    name: "3D AI Studio",
+    href: "https://www.3daistudio.com/",
+    label: "Open 3D AI Studio",
+  },
+  hyper3dRodin: {
+    name: "Hyper3D (Rodin)",
+    href: "https://hyper3d.ai/",
+    label: "Open Hyper3D Rodin",
+  },
 } as const;
+
+export type AffiliateVendor = keyof typeof affiliates;
 
 export const affiliateRel = "sponsored noopener";
