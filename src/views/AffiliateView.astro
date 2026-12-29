@@ -1,0 +1,61 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import Callout from "../components/Callout.astro";
+import type { Locale } from "../lib/locale";
+import { pricing } from "../lib/pricing";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = {
+  en: {
+    title: "Affiliate disclosure",
+    lede: "Commissions never rewrite the credit math.",
+    crumb: "Affiliate disclosure",
+    intro: "Some buttons on this site are affiliate links. If you click through and later subscribe or buy credits, AI 3D Compare may earn a commission at no extra cost to you.",
+    programs: "Current programs",
+    tripo: `Tripo AI via Impact: ${pricing.tripo.affiliate.commission}.`,
+    meshy: `Meshy AI: ${pricing.meshy.affiliate.commission}. ${pricing.meshy.affiliate.payoutNote}`,
+    how: "How recommendations work",
+    howBody: "Guides rank tools by verified credits, plan limits, and workflow cost. A higher commission does not buy a better verdict. Tracking links live in one config file so destinations can be updated without rewriting page copy.",
+  },
+  ja: {
+    title: "アフィリエイト開示",
+    lede: "報酬でクレジット計算は書き換えません。",
+    crumb: "アフィリエイト開示",
+    intro: "このサイトの一部ボタンはアフィリエイトリンクです。クリック後に登録やクレジット購入があると、追加料金なしでAI 3D Compareが報酬を得る場合があります。",
+    programs: "現在のプログラム",
+    tripo: `Tripo AI（Impact）：${pricing.tripo.affiliate.commission}。`,
+    meshy: `Meshy AI：${pricing.meshy.affiliate.commission}。${pricing.meshy.affiliate.payoutNote}`,
+    how: "推奨の決め方",
+    howBody: "ガイドは確認済みクレジット、プラン制限、制作コストで並べます。報酬が高くても結論は良くなりません。追跡リンクは1つの設定ファイルに置き、本文を書き換えずに行き先を更新できます。",
+  },
+  zh: {
+    title: "联盟披露",
+    lede: "佣金不会改写积分算法。",
+    crumb: "联盟披露",
+    intro: "本站部分按钮是联盟链接。你点进去后如果订阅或购买积分，AI 3D Compare 可能获得佣金，你不会因此多付钱。",
+    programs: "当前计划",
+    tripo: `Tripo AI（Impact）：${pricing.tripo.affiliate.commission}。`,
+    meshy: `Meshy AI：${pricing.meshy.affiliate.commission}。${pricing.meshy.affiliate.payoutNote}`,
+    how: "推荐怎么定",
+    howBody: "指南按核验积分、套餐限制和工作流成本排序。佣金更高，结论也不会更好。追踪链接集中在一个配置文件里，改落地页不用重写正文。",
+  },
+}[locale];
+---
+<PageHeader locale={locale} path="/affiliate-disclosure" icon="📎" title={t.title} lede={t.lede} crumbs={[{ label: t.crumb }]} />
+<article class="prose">
+  <Callout icon="ℹ️"><p>{t.intro}</p></Callout>
+  <h2>{t.programs}</h2>
+  <ul>
+    <li>{t.tripo}</li>
+    <li>{t.meshy}</li>
+  </ul>
+  <h2>{t.how}</h2>
+  <p>{t.howBody}</p>
+  <p>
+    <a href="mailto:hello@ai3dcompare.com">hello@ai3dcompare.com</a>
+  </p>
+</article>

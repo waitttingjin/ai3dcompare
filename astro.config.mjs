@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 
 export default defineConfig({
   site: "https://ai3dcompare.com",
-  trailingSlash: "never",
+  trailingSlash: "ignore",
   output: "static",
   build: {
     format: "file",

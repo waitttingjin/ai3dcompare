@@ -1,27 +1,42 @@
 ---
-import { verifiedLabel } from "../lib/pricing";
+import { getCopy } from "../i18n";
+import { localizedPath, type Locale } from "../lib/locale";
+import { pricing } from "../lib/pricing";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const verified =
+  locale === "ja"
+    ? `最終確認：${pricing.verifiedAtLabel}`
+    : locale === "zh"
+      ? `最近核验：${pricing.verifiedAtLabel}`
+      : `Last verified: ${pricing.verifiedAtLabel}`;
 ---
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <strong>AI 3D Compare</strong>
-      <p>Independent cost notes for heavy-compute AI 3D generators. {verifiedLabel}.</p>
+      <strong>{copy.ui.brand}</strong>
+      <p>{copy.ui.footerBlurb} {verified}.</p>
     </div>
     <div>
-      <strong>Guides</strong>
+      <strong>{copy.ui.guides}</strong>
       <ul>
-        <li><a href="/meshy-ai-pricing">Meshy AI pricing</a></li>
-        <li><a href="/tripo-ai-pricing">Tripo AI pricing</a></li>
-        <li><a href="/meshy-vs-tripo">Meshy vs Tripo</a></li>
+        <li><a href={localizedPath(locale, "/meshy-ai-pricing")}>{copy.ui.nav.meshy}</a></li>
+        <li><a href={localizedPath(locale, "/tripo-ai-pricing")}>{copy.ui.nav.tripo}</a></li>
+        <li><a href={localizedPath(locale, "/meshy-vs-tripo")}>{copy.ui.nav.compare}</a></li>
       </ul>
     </div>
     <div>
-      <strong>Site</strong>
+      <strong>{copy.ui.site}</strong>
       <ul>
-        <li><a href="/about">About</a></li>
-        <li><a href="/contact">Contact</a></li>
-        <li><a href="/privacy">Privacy</a></li>
-        <li><a href="/affiliate-disclosure">Affiliate disclosure</a></li>
+        <li><a href={localizedPath(locale, "/about")}>{copy.ui.nav.about}</a></li>
+        <li><a href={localizedPath(locale, "/contact")}>{copy.ui.nav.contact}</a></li>
+        <li><a href={localizedPath(locale, "/privacy")}>{copy.ui.nav.privacy}</a></li>
+        <li><a href={localizedPath(locale, "/affiliate-disclosure")}>{copy.ui.nav.affiliate}</a></li>
       </ul>
     </div>
   </div>

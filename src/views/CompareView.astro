@@ -1,0 +1,162 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import JumpNav from "../components/JumpNav.astro";
+import Callout from "../components/Callout.astro";
+import VolumeChart from "../components/VolumeChart.astro";
+import TaskBars from "../components/TaskBars.astro";
+import PipelineCard from "../components/PipelineCard.astro";
+import Pill from "../components/Pill.astro";
+import AffiliateCta from "../components/AffiliateCta.astro";
+import { getCopy } from "../i18n";
+import type { Locale } from "../lib/locale";
+import { pricing } from "../lib/pricing";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const meshy = pricing.meshy;
+const tripo = pricing.tripo;
+const t = {
+  en: {
+    title: "Meshy vs Tripo AI (2026): cost, textures, rigging, workflow",
+    lede: "Choose by the finished asset, not the first mesh. Meshy wins when free web rigging matters. Tripo wins when you want H3.5 fidelity or a dollar-priced API.",
+    crumb: "Meshy vs Tripo",
+    verdict: "Workflow verdict",
+    cards: [
+      { pill: copy.ui.pills.bestForGames, title: "Game characters and frequent rigging", body: "Start with Meshy. Free web rigging, remesh, and basic animate change the monthly credit math." },
+      { pill: copy.ui.pills.bestForFidelity, title: "High-detail H3.5 assets or print-ready meshes", body: "Start with Tripo Studio, then budget Smart UV and later steps. Free export is H2.5 only." },
+      { pill: copy.ui.pills.bestForApi, title: "Generation inside an app", body: "Price the Tripo API in dollars, or Meshy API credits on a paid plan. Free Meshy cannot call the API." },
+    ],
+    cost: "Cost snapshot",
+    costBody: "Meshy Pro and Tripo Pro both list at $20/month. Meshy Pro includes 1,000 credits. Tripo Pro includes 3,000. A textured Meshy 7.5 model on the paid Ultra 2K default is typically 35 credits with 2K/4K texture. A Tripo H3.5 Preview generation is 30 Studio credits before Smart UV or rigging.",
+    free: "Free tiers are not equivalent. Meshy Free gives 100 credits and no API. Tripo Free gives 200 credits, public models, non-commercial use, and H2.5 export only.",
+    tex: "Textures",
+    texBody: `Meshy charges +${meshy.webCreditCosts.texture2kOr4k} credits for 2K/4K texture and +${meshy.webCreditCosts.texture8k} for 8K. That is why a “20-credit model” is usually 30–35 credits once it is production-ready. Tripo API H3.5 is $0.30 untextured or $0.40 with standard texture, then +$0.10 HD or +$0.20 for 8K Ultra.`,
+    rig: "Rigging",
+    rigBody: `This is the sharpest workflow gap. Meshy web rigging, remesh, and basic animate are 0 credits. Tripo Studio rigging is ${tripo.studioCreditCosts.rigging} credits, and Text-to-Animation is another ${tripo.studioCreditCosts.textToAnimation}.`,
+    teams: "Teams: compare Meshy Studio shared credits with Tripo Team seats, not the solo Pro stickers.",
+    recheck: "Recheck both meters before you buy annual plans. Credit tables move faster than marketing pages.",
+    faq: "Edge cases",
+    faq1: "Which tool is cheaper at 50 textured models?",
+    faq1b: "On the default calculator path, Meshy uses 1,750 credits and Tripo H3.5 uses 1,500 Studio credits. Add rigging and Meshy stays at 1,750 while Tripo jumps to 2,500.",
+    faq2: "Can I export GLB or STL from Free?",
+    faq2b: "Tripo Free export is H2.5 only. Check the live Meshy Free export rules before you plan a print or Unity pipeline around the free tier.",
+  },
+  ja: {
+    title: "Meshy vs Tripo AI（2026）：コスト、テクスチャ、リギング",
+    lede: "最初のメッシュではなく、完成アセットで選んでください。無料のWebリギングが効くならMeshy。H3.5の精細さやドル建てのAPIならTripoです。",
+    crumb: "Meshy vs Tripo",
+    verdict: "制作フローの結論",
+    cards: [
+      { pill: copy.ui.pills.bestForGames, title: "ゲームキャラと頻繁なリギング", body: "まずMeshy。Webのリギング、リメッシュ、基本アニメが0クレジットなので、月の計算が変わります。" },
+      { pill: copy.ui.pills.bestForFidelity, title: "高精細なH3.5やプリント向けメッシュ", body: "まずTripo Studio。その後のSmart UVなども見込む。Freeの書き出しはH2.5のみです。" },
+      { pill: copy.ui.pills.bestForApi, title: "アプリ内での生成", body: "Tripo APIはドル建て、Meshy APIは有料プランのクレジット。FreeのMeshyはAPIを呼べません。" },
+    ],
+    cost: "コストの要点",
+    costBody: "Meshy ProもTripo Proも$20/月です。Meshy Proは1,000クレジット、Tripo Proは3,000クレジット。有料Ultra 2K初期値のMeshy 7.5に2K/4Kテクスチャを足すと、だいたい35クレジット。Tripo H3.5 PreviewはSmart UVやリギング前でStudio 30クレジットです。",
+    free: "無料枠は同じではありません。Meshy Freeは100クレジットでAPIなし。Tripo Freeは200クレジット、公開モデル、非商用、書き出しはH2.5のみです。",
+    tex: "テクスチャ",
+    texBody: `Meshyは2K/4Kテクスチャが+${meshy.webCreditCosts.texture2kOr4k}、8Kが+${meshy.webCreditCosts.texture8k}クレジットです。だから「20クレジットのモデル」は、本番品質だとたいてい30〜35クレジットになります。Tripo API H3.5はテクスチャなし$0.30、標準テクスチャ$0.40、HDは+$0.10、8K Ultraは+$0.20です。`,
+    rig: "リギング",
+    rigBody: `ここが一番大きい差です。MeshyのWebリギング、リメッシュ、基本アニメは0クレジット。Tripo Studioのリギングは${tripo.studioCreditCosts.rigging}クレジット、Text-to-Animationはさらに${tripo.studioCreditCosts.textToAnimation}です。`,
+    teams: "チームは、個人向けProの表示価格ではなく、Meshy Studioの共有クレジットとTripo Teamの席単価で比べてください。",
+    recheck: "年額プランの前に、両方の料金表を再確認してください。クレジット表は宣伝ページより早く動きます。",
+    faq: "例外",
+    faq1: "テクスチャ付き50体ならどちらが安い？",
+    faq1b: "計算機の初期条件では、Meshyが1,750クレジット、Tripo H3.5がStudio 1,500クレジットです。リギングを足すとMeshyは1,750のまま、Tripoは2,500になります。",
+    faq2: "FreeからGLBやSTLを出せますか？",
+    faq2b: "Tripo Freeの書き出しはH2.5のみです。プリントやUnity向けに無料枠を使うなら、Meshy Freeの最新の書き出し条件も確認してください。",
+  },
+  zh: {
+    title: "Meshy vs Tripo AI（2026）：成本、贴图、绑定",
+    lede: "按成片资产选，不要按第一张白模选。网页端免费绑定重要，就先看 Meshy。要 H3.5 精度或按美元计的 API，就先看 Tripo。",
+    crumb: "Meshy vs Tripo",
+    verdict: "工作流结论",
+    cards: [
+      { pill: copy.ui.pills.bestForGames, title: "游戏角色和频繁绑定", body: "先看 Meshy。网页端绑定、重拓扑、基础动画都是 0 积分，月度账会完全不同。" },
+      { pill: copy.ui.pills.bestForFidelity, title: "高细节 H3.5 或打印向网格", body: "先看 Tripo Studio，再把 Smart UV 等后道工序算进去。免费档只能导出 H2.5。" },
+      { pill: copy.ui.pills.bestForApi, title: "接到自己的应用里生成", body: "Tripo API 按美元计，Meshy API 走付费档积分。Meshy 免费档调不了 API。" },
+    ],
+    cost: "成本要点",
+    costBody: "Meshy Pro 和 Tripo Pro 都是 $20/月。Meshy Pro 给 1,000 积分，Tripo Pro 给 3,000。付费 Ultra 2K 默认下的 Meshy 7.5 加上 2K/4K 贴图，通常 35 积分。Tripo H3.5 Preview 在 Smart UV 或绑定前是 Studio 30 积分。",
+    free: "免费档不能直接对比。Meshy Free 给 100 积分、无 API。Tripo Free 给 200 积分、模型公开、不可商用，且只能导出 H2.5。",
+    tex: "贴图",
+    texBody: `Meshy 的 2K/4K 贴图 +${meshy.webCreditCosts.texture2kOr4k} 积分，8K +${meshy.webCreditCosts.texture8k}。所以“20 积分模型”做成片后通常是 30–35 积分。Tripo API H3.5 无贴图 $0.30，标准贴图 $0.40，HD +$0.10，8K Ultra +$0.20。`,
+    rig: "骨骼绑定",
+    rigBody: `这是最大的流程差距。Meshy 网页端绑定、重拓扑、基础动画都是 0 积分。Tripo Studio 绑定 ${tripo.studioCreditCosts.rigging} 积分，Text-to-Animation 再加 ${tripo.studioCreditCosts.textToAnimation}。`,
+    teams: "团队不要只看个人 Pro 标价，要比 Meshy Studio 共享积分和 Tripo Team 席位价。",
+    recheck: "买年付前，把两边价目表再核一遍。积分表比营销页变得更快。",
+    faq: "例外情况",
+    faq1: "每月 50 个贴图模型，谁更便宜？",
+    faq1b: "按计算器默认条件，Meshy 用 1,750 积分，Tripo H3.5 用 Studio 1,500 积分。加上绑定后，Meshy 仍是 1,750，Tripo 升到 2,500。",
+    faq2: "免费档能导出 GLB 或 STL 吗？",
+    faq2b: "Tripo Free 只能导出 H2.5。如果打算用免费档做打印或 Unity 流程，也请核对 Meshy Free 的最新导出规则。",
+  },
+}[locale];
+---
+<PageHeader
+  locale={locale}
+  path="/meshy-vs-tripo"
+  icon="⚖️"
+  title={t.title}
+  lede={t.lede}
+  cover
+  crumbs={[{ label: t.crumb }]}
+/>
+<JumpNav
+  items={[
+    { href: "#verdict", label: copy.ui.jump.verdict },
+    { href: "#pipeline", label: copy.ui.jump.pipeline },
+    { href: "#breakdown", label: copy.ui.jump.breakdown },
+  ]}
+/>
+<Callout icon="✅"><p>{copy.ui.calloutTakeaway}</p></Callout>
+
+<section class="section" id="verdict" aria-labelledby="verdict-heading">
+  <h2 id="verdict-heading">{t.verdict}</h2>
+  <div class="verdict-grid">
+    {t.cards.map((card) => (
+      <article class="verdict-card">
+        <Pill tone="blue">{card.pill}</Pill>
+        <h3>{card.title}</h3>
+        <p>{card.body}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<VolumeChart locale={locale} />
+<TaskBars locale={locale} />
+<PipelineCard locale={locale} />
+
+<section class="section">
+  <h2>{t.cost}</h2>
+  <p>{t.costBody}</p>
+  <p>{t.free}</p>
+  <h2>{t.tex}</h2>
+  <p>{t.texBody}</p>
+  <h2>{t.rig}</h2>
+  <p>{t.rigBody}</p>
+  <p>{t.teams}</p>
+  <p class="note">{t.recheck}</p>
+</section>
+
+<section class="section">
+  <h2>{t.faq}</h2>
+  <details class="toggle">
+    <summary>{t.faq1}</summary>
+    <div class="toggle-body"><p>{t.faq1b}</p></div>
+  </details>
+  <details class="toggle">
+    <summary>{t.faq2}</summary>
+    <div class="toggle-body"><p>{t.faq2b}</p></div>
+  </details>
+</section>
+
+<div class="cta-row">
+  <AffiliateCta vendor="meshy" label={copy.ui.checkMeshy} />
+  <AffiliateCta vendor="tripo" label={copy.ui.checkTripo} />
+</div>

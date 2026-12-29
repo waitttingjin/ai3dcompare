@@ -1,0 +1,236 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import JumpNav from "../components/JumpNav.astro";
+import Callout from "../components/Callout.astro";
+import CostCalculator from "../components/CostCalculator.astro";
+import VolumeChart from "../components/VolumeChart.astro";
+import TaskBars from "../components/TaskBars.astro";
+import PipelineCard from "../components/PipelineCard.astro";
+import Pill from "../components/Pill.astro";
+import AffiliateCta from "../components/AffiliateCta.astro";
+import { getCopy } from "../i18n";
+import { localizedPath, type Locale } from "../lib/locale";
+import { formatCredits, formatUsd, pricing } from "../lib/pricing";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const meshy = pricing.meshy;
+const tripo = pricing.tripo;
+const t = {
+  en: {
+    title: "What a usable AI 3D model actually costs",
+    lede: "Meshy and Tripo sell monthly credits. The real bill is mesh, PBR texture, rigging, and API dollars.",
+    table: "Verified side-by-side database",
+    tableNote: "Meshy figures are web-app credits. Tripo Studio credits and Tripo API dollars are separate products.",
+    caption: "Meshy 7.5 vs Tripo H3.5 cost snapshot",
+    item: "Cost item",
+    free: "Free monthly credits",
+    entry: "Entry paid plan",
+    mesh: "Flagship mesh",
+    texture: "Production texture",
+    rig: "Rigging",
+    typical: "Typical textured model",
+    meshyMesh: "20 credits base; 25 on paid Ultra 2K default",
+    tripoMesh: "H3.5 Preview: 30 credits",
+    meshyTex: "+10 credits at 2K/4K; +15 at 8K",
+    tripoTex: "Studio texturing varies. API H3.5 standard texture is $0.40",
+    guidesTitle: "Guides",
+    meshyGuide: "Free vs paid credits, Ultra 2K defaults, and why a finished model is usually 30–35 credits.",
+    tripoGuide: "Free, Pro, Max, and Team plans, Studio credit costs, and H3.1 / H3.5 API prices from $1.",
+    compareGuide: "Cost, textures, rigging, and a workflow verdict for game, product, and character work.",
+    try: "Try the tools",
+    faq: "Methodology and edge cases",
+    faq1: "Why not compare sticker prices only?",
+    faq1b: "Both Pro plans list at $20/month. Meshy Pro includes 1,000 credits. Tripo Pro includes 3,000. Credits per asset decide the real monthly burn.",
+    faq2: "Are Free tiers equivalent?",
+    faq2b: "No. Meshy Free gives 100 credits and no API. Current Meshy docs describe Free outputs as CC BY 4.0 with attribution. Tripo Free gives 200 credits, public models, non-commercial use, and H2.5 export only.",
+    faq3: "Does the calculator include API remesh?",
+    faq3b: "No. It prices Meshy 7.5 web-app credits, Tripo H3.5 Studio credits, and Tripo H3.5 API generation dollars. Meshy API remesh and rigging are a different meter.",
+  },
+  ja: {
+    title: "使えるAI 3Dモデルの本当のコスト",
+    lede: "MeshyもTripoも月額クレジット制です。実際の請求は、メッシュ、PBRテクスチャ、リギング、APIのドル建てで決まります。",
+    table: "確認済みの比較データベース",
+    tableNote: "MeshyはWebアプリのクレジットです。Tripo StudioクレジットとTripo APIのドル建ては別商品です。",
+    caption: "Meshy 7.5 と Tripo H3.5 のコスト一覧",
+    item: "項目",
+    free: "無料の月間クレジット",
+    entry: "有料の入口プラン",
+    mesh: "主力メッシュ",
+    texture: "本番テクスチャ",
+    rig: "リギング",
+    typical: "テクスチャ付きの目安",
+    meshyMesh: "基本20クレジット。有料のUltra 2K初期値は25",
+    tripoMesh: "H3.5 Preview：30クレジット",
+    meshyTex: "2K/4Kは+10、8Kは+15クレジット",
+    tripoTex: "Studioのテクスチャは工程次第。API H3.5標準テクスチャは$0.40",
+    guidesTitle: "ガイド",
+    meshyGuide: "無料と有料のクレジット、Ultra 2K初期値、完成モデルが30〜35クレジットになる理由。",
+    tripoGuide: "Free / Pro / Max / Team、Studioのクレジット消費、H3.1 / H3.5のAPIは$1から。",
+    compareGuide: "コスト、テクスチャ、リギング、ゲーム・プロダクト・キャラ制作の結論。",
+    try: "ツールを試す",
+    faq: "計算方法と例外",
+    faq1: "月額表示だけで比べない理由",
+    faq1b: "どちらもProは$20/月です。Meshy Proは1,000クレジット、Tripo Proは3,000クレジット。月の消費は1モデルあたりのクレジットで決まります。",
+    faq2: "無料枠は同じですか？",
+    faq2b: "違います。Meshy Freeは100クレジットでAPIなし。現行ドキュメントではFree出力は帰属表示つきのCC BY 4.0です。Tripo Freeは200クレジット、公開モデル、非商用、書き出しはH2.5のみです。",
+    faq3: "計算機はAPIのリメッシュを含みますか？",
+    faq3b: "含みません。Meshy 7.5のWebクレジット、Tripo H3.5 Studioクレジット、Tripo H3.5 APIの生成ドルだけを見ます。Meshy APIのリメッシュとリギングは別メーターです。",
+  },
+  zh: {
+    title: "一个能用的 AI 3D 模型，到底要花多少钱",
+    lede: "Meshy 和 Tripo 都卖月度积分。真正的账单是白模、PBR 贴图、骨骼绑定，再加上 API 美元。",
+    table: "已核验对照库",
+    tableNote: "Meshy 数字是网页端积分。Tripo Studio 积分和 Tripo API 美元是两套产品。",
+    caption: "Meshy 7.5 与 Tripo H3.5 成本快照",
+    item: "项目",
+    free: "免费月度积分",
+    entry: "入门付费档",
+    mesh: "主力网格",
+    texture: "成片贴图",
+    rig: "骨骼绑定",
+    typical: "常见贴图模型",
+    meshyMesh: "基础 20 积分；付费档 Ultra 2K 默认 25",
+    tripoMesh: "H3.5 Preview：30 积分",
+    meshyTex: "2K/4K +10 积分；8K +15",
+    tripoTex: "Studio 贴图视工序而定。API H3.5 标准贴图 $0.40",
+    guidesTitle: "指南",
+    meshyGuide: "免费和付费积分、Ultra 2K 默认值，以及成片为什么通常是 30–35 积分。",
+    tripoGuide: "免费档、Pro、Max、Team，Studio 积分消耗，H3.1 / H3.5 API 从 $1 起。",
+    compareGuide: "成本、贴图、绑定，以及游戏、产品和角色流程的结论。",
+    try: "试用工具",
+    faq: "算法说明和例外",
+    faq1: "为什么不只看月费？",
+    faq1b: "两边 Pro 都是 $20/月。Meshy Pro 给 1,000 积分，Tripo Pro 给 3,000。真正烧积分的是单模型消耗。",
+    faq2: "免费档能直接对比吗？",
+    faq2b: "不能。Meshy Free 给 100 积分、无 API。现行文档写明免费产出是需署名的 CC BY 4.0。Tripo Free 给 200 积分、模型公开、不可商用，且只能导出 H2.5。",
+    faq3: "计算器含 API 重拓扑吗？",
+    faq3b: "不含。它只估算 Meshy 7.5 网页积分、Tripo H3.5 Studio 积分，以及 Tripo H3.5 API 生成美元。Meshy API 的重拓扑和绑定是另一套账。",
+  },
+}[locale];
+---
+<PageHeader
+  locale={locale}
+  path="/"
+  icon="🧊"
+  title={t.title}
+  lede={t.lede}
+  cover
+  crumbs={[{ label: locale === "ja" ? "コスト比較" : locale === "zh" ? "成本对比" : "Cost comparison" }]}
+/>
+<JumpNav
+  items={[
+    { href: "#calculator", label: copy.ui.jump.calculator },
+    { href: "#pipeline", label: copy.ui.jump.pipeline },
+    { href: "#compare-heading", label: copy.ui.jump.table },
+    { href: "#breakdown", label: copy.ui.jump.breakdown },
+  ]}
+/>
+<div class="cta-row">
+  <a class="btn" href="#calculator">{copy.ui.openCalculator}</a>
+  <a class="btn btn-secondary" href={localizedPath(locale, "/meshy-vs-tripo")}>{copy.ui.readVerdict}</a>
+</div>
+
+<Callout icon="✅"><p>{copy.ui.calloutTakeaway}</p></Callout>
+<Callout icon="⚠️" tone="warn"><p>{copy.ui.calloutWarning}</p></Callout>
+
+<VolumeChart locale={locale} />
+<TaskBars locale={locale} />
+<PipelineCard locale={locale} />
+<CostCalculator locale={locale} />
+
+<section class="section" aria-labelledby="compare-heading">
+  <h2 id="compare-heading">{t.table}</h2>
+  <p class="note">{t.tableNote}</p>
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="compare-caption">
+    <table>
+      <caption id="compare-caption">{t.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.item}</th>
+          <th scope="col">Meshy AI</th>
+          <th scope="col">Tripo AI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">{t.free}</th>
+          <td class="num">{formatCredits(meshy.free.creditsPerMonth, locale)}</td>
+          <td class="num">{formatCredits(tripo.plans[0].creditsPerMonth, locale)} (~{tripo.plans[0].approxBasicModels})</td>
+        </tr>
+        <tr>
+          <th scope="row">{t.entry}</th>
+          <td>Pro {formatUsd(meshy.paidPlans[0].priceMonthlyUsd, locale)} · {formatCredits(meshy.paidPlans[0].creditsPerMonth, locale)}</td>
+          <td>Pro {formatUsd(tripo.plans[1].priceMonthlyUsd, locale)} · {formatCredits(tripo.plans[1].creditsPerMonth, locale)}</td>
+        </tr>
+        <tr>
+          <th scope="row">{t.mesh}</th>
+          <td>{t.meshyMesh}</td>
+          <td>{t.tripoMesh}</td>
+        </tr>
+        <tr>
+          <th scope="row">{t.texture}</th>
+          <td>{t.meshyTex}</td>
+          <td>{t.tripoTex}</td>
+        </tr>
+        <tr>
+          <th scope="row">{t.rig}</th>
+          <td><Pill tone="green">{copy.ui.pills.zeroCredits}</Pill></td>
+          <td class="num">{tripo.studioCreditCosts.rigging}</td>
+        </tr>
+        <tr>
+          <th scope="row">{t.typical}</th>
+          <td class="num">{meshy.takeaways.productionTexturedModelCreditsMin}–{meshy.takeaways.productionTexturedModelCreditsMax}</td>
+          <td>30 + {locale === "en" ? "later Studio steps" : locale === "ja" ? "後工程" : "后续 Studio 工序"}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="guides-heading">
+  <h2 id="guides-heading">{t.guidesTitle}</h2>
+  <div class="guide-grid">
+    <article class="guide-card">
+      <h3><a href={localizedPath(locale, "/meshy-ai-pricing")}>{copy.ui.nav.meshy}</a></h3>
+      <p>{t.meshyGuide}</p>
+    </article>
+    <article class="guide-card">
+      <h3><a href={localizedPath(locale, "/tripo-ai-pricing")}>{copy.ui.nav.tripo}</a></h3>
+      <p>{t.tripoGuide}</p>
+    </article>
+    <article class="guide-card">
+      <h3><a href={localizedPath(locale, "/meshy-vs-tripo")}>{copy.ui.nav.compare}</a></h3>
+      <p>{t.compareGuide}</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">{t.faq}</h2>
+  <details class="toggle">
+    <summary>{t.faq1}</summary>
+    <div class="toggle-body"><p>{t.faq1b}</p></div>
+  </details>
+  <details class="toggle">
+    <summary>{t.faq2}</summary>
+    <div class="toggle-body"><p>{t.faq2b}</p></div>
+  </details>
+  <details class="toggle">
+    <summary>{t.faq3}</summary>
+    <div class="toggle-body"><p>{t.faq3b}</p></div>
+  </details>
+</section>
+
+<section class="section">
+  <h2>{t.try}</h2>
+  <p class="note">{copy.ui.affiliateNote}</p>
+  <div class="cta-row">
+    <AffiliateCta vendor="meshy" label={copy.ui.checkMeshy} />
+    <AffiliateCta vendor="tripo" label={copy.ui.checkTripo} />
+  </div>
+</section>

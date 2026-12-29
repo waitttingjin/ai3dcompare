@@ -1,26 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import VerifiedBadge from "../components/VerifiedBadge.astro";
+import AboutView from "../views/AboutView.astro";
 ---
-<BaseLayout
-  title="About"
-  description="AI 3D Compare is an independent English site that tracks real credit and API costs for Meshy AI, Tripo AI, and later heavy-compute 3D generators."
-  path="/about"
->
-  <article class="prose">
-    <VerifiedBadge />
-    <h1>About AI 3D Compare</h1>
-    <p>
-      AI 3D Compare publishes hands-on cost notes for heavy-compute AI 3D generators.
-      The first coverage is Meshy AI and Tripo AI. Later pages will add Rodin, Luma, and other tools once their meters are verified.
-    </p>
-    <p>
-      The site is independent. Vendor pages change prices, default models, and license terms.
-      Every guide shows a last-verified date and reads from one pricing snapshot.
-    </p>
-    <p>
-      We may earn affiliate commissions. That does not change the published credit math.
-      See the <a href="/affiliate-disclosure">affiliate disclosure</a>.
-    </p>
-  </article>
+<BaseLayout locale="en" path="/about">
+  <AboutView locale="en" />
 </BaseLayout>

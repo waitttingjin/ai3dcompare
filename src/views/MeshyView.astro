@@ -1,0 +1,268 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import JumpNav from "../components/JumpNav.astro";
+import Callout from "../components/Callout.astro";
+import TaskBars from "../components/TaskBars.astro";
+import PipelineCard from "../components/PipelineCard.astro";
+import Pill from "../components/Pill.astro";
+import AffiliateCta from "../components/AffiliateCta.astro";
+import { getCopy } from "../i18n";
+import { localizedPath, type Locale } from "../lib/locale";
+import { formatCredits, formatUsd, pricing } from "../lib/pricing";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const meshy = pricing.meshy;
+const costs = meshy.webCreditCosts;
+const t = {
+  en: {
+    title: "Meshy AI pricing and real credit cost",
+    lede: "Meshy 7.5 looks cheap if you stop at the 20-credit mesh. A production textured model usually lands at 30–35 credits.",
+    crumb: "Meshy pricing",
+    plans: "Plans",
+    caption: "Meshy AI plans verified Dec 29, 2026",
+    plan: "Plan",
+    price: "Price",
+    credits: "Monthly credits",
+    commercial: "Commercial use",
+    api: "API",
+    freeNote: "CC BY 4.0 with attribution on current Meshy docs. Confirm before client work.",
+    noApi: "No, even with Extra Credits",
+    paidNote: "Paid plans include private commercial use. Monthly credits expire at month-end.",
+    costs: "Web app credit costs",
+    costCaption: "Meshy 7.5 web credit costs",
+    task: "Task",
+    finished: "What a finished model usually costs",
+    items: [
+      `Paid Ultra 2K mesh: ${costs.paidDefaultUltra2kMesh} credits.`,
+      `Add a 2K/4K texture: ${costs.paidDefaultUltra2kMesh + costs.texture2kOr4k} credits.`,
+      `Add an 8K texture: ${costs.paidDefaultUltra2kMesh + costs.texture8k} credits.`,
+      "A 20-credit base mesh plus later texture is still 30 credits before Ultra.",
+    ],
+    apiNote: "API pricing is a different meter. Meshy API remesh and rigging are not free. This page prices the web app.",
+    faq: "Plan notes",
+    faq1: "Do monthly credits roll over?",
+    faq1b: "No. Monthly credits expire at month-end. Only Extra Credits never expire.",
+    faq2: "Is Free safe for client work?",
+    faq2b: "Current Meshy docs describe Free outputs as CC BY 4.0, which allows commercial use with attribution. Paid plans include private commercial use. Confirm the live license before shipping client assets.",
+    productionNote: "One production-ready textured model on Meshy 7.5 typically costs 30–35 credits, not 20. Free web rigging saves a lot for game and character work.",
+    tasks: {
+      base: "Text / Image to 3D base mesh",
+      ultra: "Paid default Ultra 2K mesh",
+      tex: "2K / 4K texture",
+      tex8: "8K texture",
+      low: "Low-Poly",
+      edit: "Model Edit",
+      remesh: "Web remesh",
+      rig: "Web rigging",
+      anim: "Basic animate",
+    },
+  },
+  ja: {
+    title: "Meshy AIの料金と実際のクレジット消費",
+    lede: "Meshy 7.5は20クレジットのメッシュだけ見ると安く見えます。本番のテクスチャ付きモデルは、たいてい30〜35クレジットです。",
+    crumb: "Meshyの料金",
+    plans: "プラン",
+    caption: "2026年12月29日確認のMeshy AIプラン",
+    plan: "プラン",
+    price: "価格",
+    credits: "月間クレジット",
+    commercial: "商用利用",
+    api: "API",
+    freeNote: "現行ドキュメントでは帰属表示つきのCC BY 4.0。案件利用の前に確認してください。",
+    noApi: "Extra Creditsを足しても不可",
+    paidNote: "有料プランは非公開の商用利用を含みます。月額クレジットは月末で失効します。",
+    costs: "Webアプリのクレジット消費",
+    costCaption: "Meshy 7.5 Webのクレジット単価",
+    task: "タスク",
+    finished: "完成モデルの目安",
+    items: [
+      `有料Ultra 2Kメッシュ：${costs.paidDefaultUltra2kMesh}クレジット。`,
+      `2K/4Kテクスチャ追加：${costs.paidDefaultUltra2kMesh + costs.texture2kOr4k}クレジット。`,
+      `8Kテクスチャ追加：${costs.paidDefaultUltra2kMesh + costs.texture8k}クレジット。`,
+      "20クレジットの基本メッシュに後からテクスチャしても、Ultra前で30クレジットです。",
+    ],
+    apiNote: "APIは別メーターです。Meshy APIのリメッシュとリギングは無料ではありません。このページはWebアプリの料金です。",
+    faq: "プランの注意点",
+    faq1: "月額クレジットは繰り越せますか？",
+    faq1b: "できません。月額クレジットは月末で失効します。期限がないのはExtra Creditsだけです。",
+    faq2: "Freeで案件に使えますか？",
+    faq2b: "現行ドキュメントではFree出力は帰属表示つきのCC BY 4.0で、商用利用できます。有料プランは非公開の商用利用です。納品前に最新ライセンスを確認してください。",
+    productionNote: "Meshy 7.5の本番テクスチャ付きモデルは、20ではなく30〜35クレジットが目安です。Webリギングが無料なので、ゲームやキャラ制作では差が出ます。",
+    tasks: {
+      base: "Text / Image to 3D 基本メッシュ",
+      ultra: "有料初期値 Ultra 2Kメッシュ",
+      tex: "2K / 4Kテクスチャ",
+      tex8: "8Kテクスチャ",
+      low: "Low-Poly",
+      edit: "Model Edit",
+      remesh: "Webリメッシュ",
+      rig: "Webリギング",
+      anim: "基本アニメ",
+    },
+  },
+  zh: {
+    title: "Meshy AI 定价与真实积分成本",
+    lede: "只看 20 积分的白模，Meshy 7.5 会显得很便宜。能交货的贴图模型，通常要 30–35 积分。",
+    crumb: "Meshy 定价",
+    plans: "套餐",
+    caption: "2026 年 12 月 29 日核验的 Meshy AI 套餐",
+    plan: "套餐",
+    price: "价格",
+    credits: "月度积分",
+    commercial: "商用授权",
+    api: "API",
+    freeNote: "现行文档写明免费产出是需署名的 CC BY 4.0。接商单前请再确认。",
+    noApi: "即使买 Extra Credits 也没有",
+    paidNote: "付费档含非公开商用授权。月度积分月底清零。",
+    costs: "网页端积分消耗",
+    costCaption: "Meshy 7.5 网页端积分单价",
+    task: "任务",
+    finished: "成片模型通常要多少积分",
+    items: [
+      `付费 Ultra 2K 网格：${costs.paidDefaultUltra2kMesh} 积分。`,
+      `再加 2K/4K 贴图：${costs.paidDefaultUltra2kMesh + costs.texture2kOr4k} 积分。`,
+      `再加 8K 贴图：${costs.paidDefaultUltra2kMesh + costs.texture8k} 积分。`,
+      "先出 20 积分白模、之后再贴图，Ultra 之前合计仍是 30 积分。",
+    ],
+    apiNote: "API 是另一套账。Meshy API 的重拓扑和绑定不免费。本页只算网页端。",
+    faq: "套餐说明",
+    faq1: "月度积分能结转吗？",
+    faq1b: "不能。月度积分月底清零。只有 Extra Credits 不过期。",
+    faq2: "免费档能接商单吗？",
+    faq2b: "现行文档写明免费产出是需署名的 CC BY 4.0，署名后可商用。付费档含非公开商用授权。交付前请核对最新许可。",
+    productionNote: "Meshy 7.5 做出能交货的贴图模型，通常要 30–35 积分，不是 20。网页端绑定免费，做游戏和角色时差得很明显。",
+    tasks: {
+      base: "文生 / 图生 3D 白模",
+      ultra: "付费默认 Ultra 2K 网格",
+      tex: "2K / 4K 贴图",
+      tex8: "8K 贴图",
+      low: "Low-Poly",
+      edit: "Model Edit",
+      remesh: "网页端重拓扑",
+      rig: "网页端骨骼绑定",
+      anim: "基础动画",
+    },
+  },
+}[locale];
+---
+<PageHeader
+  locale={locale}
+  path="/meshy-ai-pricing"
+  icon="🎛️"
+  title={t.title}
+  lede={t.lede}
+  cover
+  crumbs={[{ label: t.crumb }]}
+/>
+<JumpNav
+  items={[
+    { href: "#plans", label: copy.ui.jump.table },
+    { href: "#pipeline", label: copy.ui.jump.pipeline },
+    { href: "#task-heading", label: copy.ui.jump.breakdown },
+  ]}
+/>
+<Callout icon="✅"><p>{copy.ui.calloutTakeaway}</p></Callout>
+<Callout icon="⚠️" tone="warn"><p>{copy.ui.calloutWarning}</p></Callout>
+
+<section class="section" id="plans" aria-labelledby="plans-heading">
+  <h2 id="plans-heading">{t.plans}</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="meshy-plans-caption">
+    <table>
+      <caption id="meshy-plans-caption">{t.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.plan}</th>
+          <th scope="col">{t.price}</th>
+          <th scope="col">{t.credits}</th>
+          <th scope="col">{t.commercial}</th>
+          <th scope="col">{t.api}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Free</th>
+          <td class="num">{formatUsd(meshy.free.priceMonthlyUsd, locale)}</td>
+          <td class="num">{formatCredits(meshy.free.creditsPerMonth, locale)}</td>
+          <td>
+            <Pill tone="amber">{copy.ui.pills.attribution}</Pill>
+            <div class="note">{t.freeNote}</div>
+          </td>
+          <td><Pill tone="rose">{copy.ui.pills.apiNo}</Pill></td>
+        </tr>
+        {meshy.paidPlans.map((plan) => (
+          <tr>
+            <th scope="row">{plan.name}</th>
+            <td class="num">{formatUsd(plan.priceMonthlyUsd, locale)}{locale === "ja" ? "/月" : locale === "zh" ? "/月" : "/mo"}</td>
+            <td class="num">
+              {formatCredits(plan.creditsPerMonth, locale)}
+              {plan.creditsNote ? ` (${plan.creditsNote})` : ""}
+            </td>
+            <td><Pill tone="green">{copy.ui.pills.commercial}</Pill></td>
+            <td><Pill tone="blue">{copy.ui.pills.apiYes}</Pill></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">{t.paidNote} <Pill tone="gray">{copy.ui.pills.noRollover}</Pill> <Pill tone="blue">{copy.ui.pills.extraNeverExpire}</Pill></p>
+</section>
+
+<section class="section" aria-labelledby="costs-heading">
+  <h2 id="costs-heading">{t.costs}</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="meshy-costs-caption">
+    <table>
+      <caption id="meshy-costs-caption">{t.costCaption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.task}</th>
+          <th scope="col">{t.credits}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">{t.tasks.base}</th><td class="num">{costs.textOrImageTo3dBaseMesh}</td></tr>
+        <tr><th scope="row">{t.tasks.ultra}</th><td class="num">{costs.paidDefaultUltra2kMesh}</td></tr>
+        <tr><th scope="row">{t.tasks.tex}</th><td class="num">+{costs.texture2kOr4k}</td></tr>
+        <tr><th scope="row">{t.tasks.tex8}</th><td class="num">+{costs.texture8k}</td></tr>
+        <tr><th scope="row">{t.tasks.low}</th><td class="num">+{costs.lowPoly}</td></tr>
+        <tr><th scope="row">{t.tasks.edit}</th><td class="num">{costs.modelEdit}</td></tr>
+        <tr><th scope="row">{t.tasks.remesh}</th><td><Pill tone="green">{copy.ui.pills.zeroCredits}</Pill></td></tr>
+        <tr><th scope="row">{t.tasks.rig}</th><td><Pill tone="green">{copy.ui.pills.zeroCredits}</Pill></td></tr>
+        <tr><th scope="row">{t.tasks.anim}</th><td class="num">{costs.webBasicAnimate}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<TaskBars locale={locale} />
+<PipelineCard locale={locale} />
+
+<section class="section">
+  <h2>{t.finished}</h2>
+  <ul>
+    {t.items.map((item) => <li>{item}</li>)}
+  </ul>
+  <p>{t.productionNote}</p>
+  <p class="note">{t.apiNote}</p>
+</section>
+
+<section class="section">
+  <h2>{t.faq}</h2>
+  <details class="toggle">
+    <summary>{t.faq1}</summary>
+    <div class="toggle-body"><p>{t.faq1b}</p></div>
+  </details>
+  <details class="toggle">
+    <summary>{t.faq2}</summary>
+    <div class="toggle-body"><p>{t.faq2b}</p></div>
+  </details>
+</section>
+
+<div class="cta-row">
+  <AffiliateCta vendor="meshy" label={copy.ui.openMeshy} />
+  <a class="btn btn-secondary" href={localizedPath(locale, "/meshy-vs-tripo")}>{copy.ui.compareCta}</a>
+</div>

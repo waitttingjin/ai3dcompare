@@ -1,0 +1,36 @@
+---
+import { getCopy } from "../i18n";
+import type { Locale } from "../lib/locale";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale).ui.pipeline;
+---
+<section class="section" id="pipeline" aria-labelledby="pipeline-heading">
+  <h2 id="pipeline-heading">{copy.heading}</h2>
+  <p class="note">{copy.intro}</p>
+  <figure class="pipeline-card">
+    <picture>
+      <source srcset="/images/pipeline-stages.webp" type="image/webp" />
+      <img
+        src="/images/pipeline-stages.jpg"
+        alt={copy.alt}
+        width="1280"
+        height="720"
+        loading="lazy"
+      />
+    </picture>
+    <div class="stage-grid">
+      {copy.stages.map((stage) => (
+        <article class="stage">
+          <h3>{stage.title}</h3>
+          <p>Meshy: {stage.meshy}</p>
+          <p>Tripo: {stage.tripo}</p>
+        </article>
+      ))}
+    </div>
+  </figure>
+</section>
