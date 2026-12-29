@@ -33,7 +33,10 @@ export const pagePaths = [
   "/about",
   "/contact",
   "/privacy",
+  "/terms",
   "/affiliate-disclosure",
+  "/price-watch",
+  "/commercial-use",
   "/submit",
   "/advertise",
 ] as const;

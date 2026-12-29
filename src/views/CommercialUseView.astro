@@ -1,0 +1,271 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import Callout from "../components/Callout.astro";
+import Pill from "../components/Pill.astro";
+import AffiliateCta from "../components/AffiliateCta.astro";
+import StudioPromoNote from "../components/StudioPromoNote.astro";
+import { getCopy } from "../i18n";
+import { localizedPath, type Locale } from "../lib/locale";
+import { pricing, verifiedDate } from "../lib/pricing";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const verified = verifiedDate(locale);
+const studioExports = pricing.studio.exports.join(", ");
+const rodinExports = pricing.rodin.exports.join(", ");
+
+const t = {
+  en: {
+    title: "Commercial use and license matrix",
+    crumb: "Commercial Use",
+    lede: `Free vs paid commercial rights, attribution, model visibility, and export notes for the four covered tools. Checked ${verified}. Confirm the live vendor license before client work.`,
+    caption: "Commercial rights and export comparison",
+    tool: "Tool",
+    free: "Free commercial rights",
+    paid: "Paid commercial rights",
+    attribution: "Attribution",
+    visibility: "Public vs private",
+    exports: "Export formats",
+    meshyFree: "Current Meshy docs describe Free outputs as CC BY 4.0, which allows commercial use with attribution.",
+    meshyPaid: "Paid plans include private commercial use.",
+    meshyAttr: "Free: credit Meshy under CC BY 4.0. Paid: private commercial ownership, no CC BY requirement in the current paid-plan notes.",
+    meshyVis: "Confirm the live Meshy workspace setting before you treat a Free asset as private.",
+    meshyExport: "Check the live Meshy export list before a print or engine pipeline.",
+    tripoFree: "Free is non-commercial. Models are public. Export is H2.5 only.",
+    tripoPaid: "Pro, Max, and Team include commercial use.",
+    tripoAttr: "Paid commercial use does not use the Meshy Free CC BY 4.0 rule. Follow Tripo's live terms.",
+    tripoVis: "Free models are public. Paid plans are the path for private commercial work.",
+    tripoExport: "Free export is H2.5 only. Confirm paid export formats on the live Tripo plan page.",
+    studioFree: "Terms limit Free output to personal, non-commercial use.",
+    studioPaid: "Paid plans include a perpetual commercial license. Purchased API credits also allow commercial use.",
+    studioAttr: "Paid output is a commercial license, not a CC BY 4.0 attribution license.",
+    studioVis: "Free models stay stored for 6 months. Paid models stay stored for 12 months.",
+    studioExport: studioExports,
+    rodinFree: "Free allows previews and legacy export. Commercial export needs a paid plan.",
+    rodinPaid: "Creator includes unlimited commercial export and private assets. Business adds full API access.",
+    rodinAttr: "Paid commercial export is a vendor license, not a CC BY 4.0 attribution license.",
+    rodinVis: "Free includes 10 private assets. Creator includes private assets.",
+    rodinExport: rodinExports,
+    how: "How to read this matrix",
+    howItems: [
+      "Meshy Free is the outlier: current docs allow commercial use if you give CC BY 4.0 attribution.",
+      "Tripo Free, 3D AI Studio Free, and Rodin Free are not a commercial shipping path.",
+      "Paid Meshy is private commercial use. Paid 3D AI Studio is a perpetual commercial license. Paid Rodin unlocks commercial export.",
+      "Always reopen the vendor terms before you deliver a client asset. This matrix follows the figures checked on Dec 29, 2026.",
+    ],
+    warn: "Confirm the live vendor license before you ship client work. This matrix follows the figures checked on Dec 29, 2026 and is not legal advice.",
+    cta: "Open a vendor after you confirm the license",
+    priceWatch: "See the verified prices on Price Watch",
+    yes: "Commercial with attribution",
+    paidYes: "Private commercial",
+    no: "Non-commercial",
+    paidLicense: "Perpetual commercial license",
+    paidExport: "Commercial export on paid plans",
+  },
+  ja: {
+    title: "商用利用とライセンス対照表",
+    crumb: "商用利用",
+    lede: `対象4ツールの無料と有料の商用権、帰属表示、公開範囲、書き出しメモです。確認日は${verified}。案件利用の前に公式ライセンスを確認してください。`,
+    caption: "商用権と書き出しの対照",
+    tool: "ツール",
+    free: "無料の商用権",
+    paid: "有料の商用権",
+    attribution: "帰属表示",
+    visibility: "公開と非公開",
+    exports: "書き出し形式",
+    meshyFree: "現行のMeshy文書では、Free出力は帰属表示つきのCC BY 4.0で、商用利用できます。",
+    meshyPaid: "有料プランは非公開の商用利用を含みます。",
+    meshyAttr: "FreeはCC BY 4.0でMeshyを表示。有料は非公開の商用利用で、現行の有料メモにCC BY要件はありません。",
+    meshyVis: "Freeアセットを非公開扱いにする前に、Meshyの現行ワークスペース設定を確認してください。",
+    meshyExport: "プリントやエンジン向けの前に、Meshyの現行書き出し一覧を確認してください。",
+    tripoFree: "Freeは非商用です。モデルは公開。書き出しはH2.5のみです。",
+    tripoPaid: "Pro、Max、Teamは商用利用を含みます。",
+    tripoAttr: "有料の商用利用は、Meshy FreeのCC BY 4.0規則ではありません。Tripoの最新規約に従ってください。",
+    tripoVis: "Freeモデルは公開です。非公開の商用作業は有料プランが前提です。",
+    tripoExport: "Freeの書き出しはH2.5のみ。有料の形式はTripoの現行プランページで確認してください。",
+    studioFree: "利用規約はFree出力を個人の非商用に限定します。",
+    studioPaid: "有料プランは永続的な商用ライセンスを含みます。購入したAPIクレジットも商用利用できます。",
+    studioAttr: "有料出力は商用ライセンスであり、CC BY 4.0の帰属ライセンスではありません。",
+    studioVis: "Freeモデルは6か月保存。有料モデルは12か月保存です。",
+    studioExport: studioExports,
+    rodinFree: "Freeはプレビューとレガシー書き出しです。商用書き出しには有料プランが必要です。",
+    rodinPaid: "Creatorは無制限の商用書き出しと非公開アセットを含みます。Businessで本格的なAPIが付きます。",
+    rodinAttr: "有料の商用書き出しはベンダーライセンスであり、CC BY 4.0の帰属ライセンスではありません。",
+    rodinVis: "Freeは非公開アセット10。Creatorは非公開アセットを含みます。",
+    rodinExport: rodinExports,
+    how: "この表の読み方",
+    howItems: [
+      "Meshy Freeは例外です。現行文書では、CC BY 4.0の帰属表示をすれば商用利用できます。",
+      "Tripo Free、3D AI Studio Free、Rodin Freeは、商用納品の経路ではありません。",
+      "有料Meshyは非公開の商用利用。有料3D AI Studioは永続的な商用ライセンス。有料Rodinで商用書き出しが開きます。",
+      "クライアント資産を渡す前に、必ず各社の規約を開き直してください。この表は2026年12月29日に確認した内容です。",
+    ],
+    warn: "案件利用の前に公式ライセンスを確認してください。この表は2026年12月29日に確認した内容であり、法的助言ではありません。",
+    cta: "ライセンスを確認してから公式サイトを開く",
+    priceWatch: "料金ウォッチで確認済み料金を見る",
+    yes: "帰属表示つきで商用可",
+    paidYes: "非公開の商用利用",
+    no: "非商用",
+    paidLicense: "永続的な商用ライセンス",
+    paidExport: "有料プランで商用書き出し",
+  },
+  zh: {
+    title: "商用授权对照表",
+    crumb: "商用授权",
+    lede: `对照四款工具的免费与付费商用权、署名要求、模型公开范围和导出说明。核验日期 ${verified}。接商单前请再确认厂商最新许可。`,
+    caption: "商用权利与导出对照",
+    tool: "工具",
+    free: "免费档商用权",
+    paid: "付费档商用权",
+    attribution: "署名要求",
+    visibility: "公开与私有",
+    exports: "导出格式",
+    meshyFree: "现行 Meshy 文档写明，免费产出是需署名的 CC BY 4.0，署名后可商用。",
+    meshyPaid: "付费档含非公开商用授权。",
+    meshyAttr: "免费档需按 CC BY 4.0 署名 Meshy。付费档为非公开商用，当前付费说明未要求 CC BY。",
+    meshyVis: "把免费资产当成私有之前，请先核对 Meshy 当前工作区设置。",
+    meshyExport: "进入打印或引擎流程前，请核对 Meshy 当前导出列表。",
+    tripoFree: "免费档不可商用。模型公开。只能导出 H2.5。",
+    tripoPaid: "Pro、Max、Team 含商用授权。",
+    tripoAttr: "付费商用不适用 Meshy 免费档的 CC BY 4.0 规则。请遵循 Tripo 最新条款。",
+    tripoVis: "免费档模型公开。私有商用作品需要付费档。",
+    tripoExport: "免费档只能导出 H2.5。付费导出格式请到 Tripo 当前套餐页确认。",
+    studioFree: "使用条款把免费产出限制为个人、非商用。",
+    studioPaid: "付费档含永久商用许可。已购 API 积分也可商用。",
+    studioAttr: "付费产出是商用许可，不是 CC BY 4.0 署名许可。",
+    studioVis: "免费档模型保存 6 个月。付费档模型保存 12 个月。",
+    studioExport: studioExports,
+    rodinFree: "免费档允许预览和旧版导出。商用导出需要付费档。",
+    rodinPaid: "Creator 含不限次数的商用导出和私有资产。Business 才有完整 API。",
+    rodinAttr: "付费商用导出是厂商许可，不是 CC BY 4.0 署名许可。",
+    rodinVis: "免费档含 10 个私有资产。Creator 含私有资产。",
+    rodinExport: rodinExports,
+    how: "怎么读这张表",
+    howItems: [
+      "Meshy 免费档是例外：现行文档允许在按 CC BY 4.0 署名后商用。",
+      "Tripo 免费档、3D AI Studio 免费档和 Rodin 免费档，都不是可交付的商用路径。",
+      "付费 Meshy 是非公开商用。付费 3D AI Studio 是永久商用许可。付费 Rodin 才打开商用导出。",
+      "交付客户资产前，请重新打开厂商条款。本表依据 2026 年 12 月 29 日核验的内容。",
+    ],
+    warn: "交付客户作品前请确认厂商最新许可。本表依据 2026 年 12 月 29 日核验的内容，不构成法律建议。",
+    cta: "确认许可后再打开厂商页面",
+    priceWatch: "到价格观察查看已核验定价",
+    yes: "署名后可商用",
+    paidYes: "非公开商用",
+    no: "不可商用",
+    paidLicense: "永久商用许可",
+    paidExport: "付费档可商用导出",
+  },
+}[locale];
+---
+<PageHeader
+  locale={locale}
+  path="/commercial-use"
+  title={t.title}
+  crumbs={[{ label: t.crumb }]}
+  tools={["meshy", "tripo", "3dAiStudio", "hyper3dRodin"]}
+/>
+<p class="lede">{t.lede}</p>
+
+<div class="table-wrapper">
+  <table>
+    <caption>{t.caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{t.tool}</th>
+        <th scope="col">{t.free}</th>
+        <th scope="col">{t.paid}</th>
+        <th scope="col">{t.attribution}</th>
+        <th scope="col">{t.visibility}</th>
+        <th scope="col">{t.exports}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Meshy AI</th>
+        <td>
+          <Pill tone="amber">{t.yes}</Pill>
+          <p class="note">{t.meshyFree}</p>
+        </td>
+        <td>
+          <Pill tone="green">{t.paidYes}</Pill>
+          <p class="note">{t.meshyPaid}</p>
+        </td>
+        <td>{t.meshyAttr}</td>
+        <td>{t.meshyVis}</td>
+        <td>{t.meshyExport}</td>
+      </tr>
+      <tr>
+        <th scope="row">Tripo AI</th>
+        <td>
+          <Pill tone="rose">{t.no}</Pill>
+          <p class="note">{t.tripoFree}</p>
+        </td>
+        <td>
+          <Pill tone="green">{copy.ui.pills.commercial}</Pill>
+          <p class="note">{t.tripoPaid}</p>
+        </td>
+        <td>{t.tripoAttr}</td>
+        <td>{t.tripoVis}</td>
+        <td>{t.tripoExport}</td>
+      </tr>
+      <tr>
+        <th scope="row">3D AI Studio</th>
+        <td>
+          <Pill tone="rose">{t.no}</Pill>
+          <p class="note">{t.studioFree}</p>
+        </td>
+        <td>
+          <Pill tone="green">{t.paidLicense}</Pill>
+          <p class="note">{t.studioPaid}</p>
+        </td>
+        <td>{t.studioAttr}</td>
+        <td>{t.studioVis}</td>
+        <td>{t.studioExport}</td>
+      </tr>
+      <tr>
+        <th scope="row">Hyper3D Rodin</th>
+        <td>
+          <Pill tone="rose">{t.no}</Pill>
+          <p class="note">{t.rodinFree}</p>
+        </td>
+        <td>
+          <Pill tone="green">{t.paidExport}</Pill>
+          <p class="note">{t.rodinPaid}</p>
+        </td>
+        <td>{t.rodinAttr}</td>
+        <td>{t.rodinVis}</td>
+        <td>{t.rodinExport}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<section class="section prose">
+  <h2>{t.how}</h2>
+  <ul>
+    {t.howItems.map((item) => <li>{item}</li>)}
+  </ul>
+</section>
+
+<Callout icon="⚠️" tone="warn">
+  <p>{t.warn}</p>
+</Callout>
+
+<section class="section">
+  <h2>{t.cta}</h2>
+  <div class="cta-row" data-placement="commercial-use-cta">
+    <AffiliateCta vendor="meshy" label={copy.ui.tryMeshy} />
+    <AffiliateCta vendor="tripo" label={copy.ui.tryTripo} />
+    <AffiliateCta vendor="3dAiStudio" label={copy.ui.tryStudio} />
+    <AffiliateCta vendor="hyper3dRodin" label={copy.ui.tryRodin} />
+  </div>
+  <StudioPromoNote locale={locale} />
+  <p>
+    <a href={localizedPath(locale, "/price-watch")}>{t.priceWatch}</a>
+  </p>
+</section>

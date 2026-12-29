@@ -19,12 +19,18 @@ export const zh: SiteCopy = {
       compare: "对比",
       pricing: "定价",
       calculator: "计算器",
+      commercialUse: "商用授权",
+      priceWatch: "价格观察",
       submit: "申请收录",
       advertise: "广告 / 赞助",
+      advertiseShort: "广告合作",
       about: "关于本站",
+      aboutMethodology: "关于本站与核验方法",
       contact: "联系我们",
       privacy: "隐私政策",
+      terms: "使用条款",
       affiliate: "联盟披露",
+      llmsTxt: "llms.txt",
       menu: "菜单",
       skip: "跳到正文",
       language: "语言",
@@ -143,9 +149,15 @@ export const zh: SiteCopy = {
       bestForMultiModel: "多模型聚合与 API",
     },
     footerBlurb: "面向 AI 3D 生成器的独立导航目录和真实成本对比站。",
+    footerDisclaimer: "数据对照各厂商官方定价页核验。部分链接是联盟链接。",
+    footerCopyright: "© 2026 AI 3D Compare · ai3dcompare.com",
     guides: "指南",
     site: "站点",
     comparisons: "对比",
+    comparisonsGuides: "对比与指南",
+    toolsPricing: "工具 / 定价",
+    resources: "资源",
+    aboutLegal: "关于与法律",
     languages: "语言",
     legal: "法律与联盟披露",
     affiliateNote: "部分按钮是联盟链接。结论跟核验过的价目走，不跟佣金走。",
@@ -219,9 +231,9 @@ export const zh: SiteCopy = {
         "3D AI Studio 与 Tripo AI 对比：聚合工作台积分和 $1 = 100 API 积分，对照 H3.5 Studio 积分与 Tripo API 美元价。",
     },
     "/about": {
-      title: "关于本站",
+      title: "关于 AI 3D Compare 与编辑核验方法",
       description:
-        "AI 3D Compare 是独立站点，追踪 Meshy AI、Tripo AI、3D AI Studio 与 Hyper3D Rodin 的真实积分和 API 成本。",
+        "独立、不隶属任何厂商的站点，追踪 Meshy、Tripo、3D AI Studio 与 Hyper3D Rodin。定价和积分对照各厂商官方定价页核验。",
     },
     "/contact": {
       title: "联系我们",
@@ -229,12 +241,27 @@ export const zh: SiteCopy = {
     },
     "/privacy": {
       title: "隐私政策",
-      description: "ai3dcompare.com 隐私政策：静态对比站、本地计算器、联盟链接与常规托管日志。",
+      description:
+        "ai3dcompare.com 隐私政策：GA4 G-KFYY46ZJ96、Cloudflare Web Analytics、本地计算器。我们不出售个人数据。",
+    },
+    "/terms": {
+      title: "使用条款与定价免责声明",
+      description: "AI 3D Compare 使用条款。价格和积分规则可能变化。购买前请到各厂商官方定价页确认。",
     },
     "/affiliate-disclosure": {
       title: "联盟披露",
       description:
-        "AI 3D Compare 可能通过 Meshy AI、Tripo AI、3D AI Studio 与 Hyper3D Rodin 的联盟链接获得佣金。成本表只依据核验定价。",
+        "部分外链是联盟链接。你无需多付钱，本站可能获得佣金。排名和计算器算法保持独立。",
+    },
+    "/price-watch": {
+      title: "价格观察：已核验定价与积分记录",
+      description:
+        "Meshy、Tripo、3D AI Studio 与 Hyper3D Rodin 在 2026 年 12 月核验的定价和积分重置说明。价格变动请写信到 hello@ai3dcompare.com。",
+    },
+    "/commercial-use": {
+      title: "商用授权对照表",
+      description:
+        "对照 Meshy、Tripo、3D AI Studio 与 Hyper3D Rodin 的免费与付费商用权、署名要求、公开或私有模型，以及导出格式。",
     },
     "/submit": {
       title: "申请收录 AI 3D 工具",

@@ -1,0 +1,100 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import Callout from "../components/Callout.astro";
+import { localizedPath, type Locale } from "../lib/locale";
+import { verifiedDate } from "../lib/pricing";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const verified = verifiedDate(locale);
+const t = {
+  en: {
+    title: "Terms of use",
+    crumb: "Terms",
+    updated: "Last updated: Dec 29, 2026.",
+    intro:
+      "These terms cover use of ai3dcompare.com. The site publishes independent cost notes, comparison tables, and a browser calculator for AI 3D generators.",
+    info: "Informational use",
+    infoBody:
+      "Content is for research and planning. It is not legal, tax, or purchasing advice. Vendor licenses, export rights, and commercial terms belong to the vendor. Confirm the live license before you ship client work.",
+    prices: "Pricing disclaimer",
+    pricesBody: `Published prices, credits, and license notes were checked on ${verified}. Prices may change. Credit meters, default models, and free-tier rules can change without notice. Always confirm the current offer on each vendor's official pricing page before you purchase, subscribe, or start a paid trial.`,
+    affiliate: "Affiliate links",
+    affiliateBody:
+      "Some outbound links are affiliate links. See the affiliate disclosure for how commissions work. Rankings and calculator math stay independent of payouts.",
+    liability: "No warranty",
+    liabilityBody:
+      "The site is provided as-is. We work to keep the published figures accurate, but we do not warrant that every vendor page will still match those numbers at the moment you buy.",
+    contact: "Contact",
+    disclosure: "Affiliate disclosure",
+    privacy: "Privacy policy",
+  },
+  ja: {
+    title: "利用規約",
+    crumb: "利用規約",
+    updated: "最終更新：2026年12月29日。",
+    intro:
+      "本規約は ai3dcompare.com の利用に適用します。当サイトはAI 3D生成ツールの独立したコストメモ、比較表、ブラウザ計算機を公開します。",
+    info: "情報提供としての利用",
+    infoBody:
+      "内容は調査と計画のための情報です。法務、税務、購入の助言ではありません。ライセンス、書き出し権、商用条件は各社に帰属します。案件利用の前に最新ライセンスを確認してください。",
+    prices: "料金の免責",
+    pricesBody: `掲載価格、クレジット、ライセンスメモは${verified}に確認したものです。価格は変わることがあります。クレジットメーター、初期モデル、無料枠の規則も予告なく変わる場合があります。購入、登録、有料トライアルの前に、各社の公式料金ページで最新条件を確認してください。`,
+    affiliate: "アフィリエイトリンク",
+    affiliateBody:
+      "一部の外部リンクはアフィリエイトです。報酬の仕組みはアフィリエイト開示を見てください。順位と計算機の計算は報酬から独立しています。",
+    liability: "無保証",
+    liabilityBody:
+      "当サイトは現状有姿で提供します。掲載数字の正確さには努めますが、購入時点でも公式ページが掲載数字と一致することまでは保証しません。",
+    contact: "連絡先",
+    disclosure: "アフィリエイト開示",
+    privacy: "プライバシーポリシー",
+  },
+  zh: {
+    title: "使用条款",
+    crumb: "使用条款",
+    updated: "最近更新：2026 年 12 月 29 日。",
+    intro:
+      "本条款适用于 ai3dcompare.com。本站发布独立的成本笔记、对照表，以及在浏览器里运行的 AI 3D 生成器计算器。",
+    info: "仅供参考",
+    infoBody:
+      "内容用于调研和规划，不构成法律、税务或购买建议。授权、导出权利和商用条款归各厂商所有。交付客户作品前，请核对最新许可。",
+    prices: "定价免责声明",
+    pricesBody: `公开价格、积分和授权说明核验于 ${verified}。价格可能变化。积分计量、默认模型和免费档规则也可能随时调整。购买、订阅或开始付费试用前，请到各厂商官方定价页确认当前方案。`,
+    affiliate: "联盟链接",
+    affiliateBody:
+      "部分外链是联盟链接。佣金如何运作见联盟披露。排名和计算器算法与佣金无关。",
+    liability: "不作保证",
+    liabilityBody:
+      "本站按现状提供。我们会尽量保持已发布数字准确，但不保证你购买时厂商页面仍与这些数字完全一致。",
+    contact: "联系方式",
+    disclosure: "联盟披露",
+    privacy: "隐私政策",
+  },
+}[locale];
+---
+<PageHeader locale={locale} path="/terms" title={t.title} crumbs={[{ label: t.crumb }]} />
+<article class="prose">
+  <p class="note">{t.updated}</p>
+  <p>{t.intro}</p>
+  <h2>{t.info}</h2>
+  <p>{t.infoBody}</p>
+  <h2>{t.prices}</h2>
+  <Callout icon="⚠️" tone="warn"><p>{t.pricesBody}</p></Callout>
+  <h2>{t.affiliate}</h2>
+  <p>
+    {t.affiliateBody}{" "}
+    <a href={localizedPath(locale, "/affiliate-disclosure")}>{t.disclosure}</a>
+  </p>
+  <h2>{t.liability}</h2>
+  <p>{t.liabilityBody}</p>
+  <h2>{t.contact}</h2>
+  <p>
+    <a href="mailto:hello@ai3dcompare.com">hello@ai3dcompare.com</a>
+    {" · "}
+    <a href={localizedPath(locale, "/privacy")}>{t.privacy}</a>
+  </p>
+</article>

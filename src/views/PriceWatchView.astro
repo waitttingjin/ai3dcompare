@@ -1,0 +1,242 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import Callout from "../components/Callout.astro";
+import Pill from "../components/Pill.astro";
+import { localizedPath, type Locale } from "../lib/locale";
+import { formatCredits, formatUsd, pricing, verifiedDate } from "../lib/pricing";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const meshy = pricing.meshy;
+const tripo = pricing.tripo;
+const studio = pricing.studio;
+const rodin = pricing.rodin;
+const verified = verifiedDate(locale);
+
+const t = {
+  en: {
+    title: "Price Watch",
+    crumb: "Price Watch",
+    lede: `List prices, credit allowances, and billing rules for Meshy, Tripo, 3D AI Studio, and Hyper3D Rodin, checked against each vendor's official pricing page on ${verified}.`,
+    snapshot: "Current verified prices",
+    caption: "List prices and monthly credits checked against each vendor's official pricing page",
+    tool: "Tool",
+    free: "Free tier",
+    entry: "Entry paid plan",
+    credits: "Credit / billing notes",
+    source: "Official source",
+    timeline: "Verification timeline",
+    timelineIntro:
+      "Each entry is a dated check of the official pricing pages. New rows are added when a vendor changes a price, credit rule, or license.",
+    baselineTitle: "December 2026 verified prices",
+    baselineBody:
+      "Meshy, Tripo, 3D AI Studio, and Hyper3D Rodin list prices, credit allowances, and license terms were checked on Dec 29, 2026. A new entry is added when an official pricing page changes.",
+    notes: "Billing and credit-reset notes",
+    noteItems: [
+      "Meshy monthly credits expire at month-end and do not roll over. Only Extra Credits never expire.",
+      "Tripo Studio monthly credits and Tripo API pay-as-you-go dollars are separate meters.",
+      "3D AI Studio subscription credits reset each billing cycle and do not roll over. One-time credit packs last 60 days. Purchased API credits stay valid for 365 days.",
+      "Rodin subscription credits expire at the end of the billing period. Direct credits cost $1.50 each and do not expire.",
+    ],
+    report: "Report a price change",
+    reportBody:
+      "If a live vendor page no longer matches the prices on this page, send the URL and the plan or credit table that changed.",
+    methodology: "How these numbers are checked",
+    meshyFree: `${formatCredits(meshy.free.creditsPerMonth, locale)} credits · no API`,
+    meshyEntry: `Pro ${formatUsd(meshy.paidPlans[0].priceMonthlyUsd, locale)}/mo · ${formatCredits(meshy.paidPlans[0].creditsPerMonth, locale)} credits`,
+    meshyNotes: "Paid Ultra 2K default: 25-credit mesh. 2K/4K texture +10. Web rigging 0.",
+    tripoFree: `${formatCredits(tripo.plans[0].creditsPerMonth, locale)} credits · public · non-commercial · H2.5 export`,
+    tripoEntry: `Pro ${formatUsd(tripo.plans[1].priceMonthlyUsd, locale)}/mo · ${formatCredits(tripo.plans[1].creditsPerMonth, locale)} credits`,
+    tripoNotes: "H3.5 Preview: 30 Studio credits. Rigging +20. API H3.5 standard texture $0.40.",
+    studioFree: "Signup credits typically cover 3–5 models · non-commercial",
+    studioEntry: `Basic ${formatUsd(studio.paidPlans[0].priceMonthlyUsd, locale)}/mo · ${formatCredits(studio.paidPlans[0].creditsPerMonth, locale)} credits`,
+    studioNotes: "Prism 3.1: 35 web credits. API: $1 = 100 credits, no subscription required.",
+    rodinFree: "Previews and legacy export · 10 private assets · commercial export needs a paid plan",
+    rodinEntry: `Creator ${formatUsd(rodin.paidPlans[1].priceMonthlyUsd, locale)}/mo · ${formatCredits(rodin.paidPlans[1].creditsPerMonth, locale)} credits`,
+    rodinNotes: "Standard Gen-2.5: 0.5 credit. Business API starts at $120/mo. Direct credits $1.50.",
+    baselinePill: "Verified",
+  },
+  ja: {
+    title: "料金ウォッチ",
+    crumb: "料金ウォッチ",
+    lede: `Meshy、Tripo、3D AI Studio、Hyper3D Rodinの表示価格、クレジット付与、課金規則です。${verified}に各社の公式料金ページと照合しました。`,
+    snapshot: "現在の確認済み料金",
+    caption: "各社の公式料金ページと照合した表示価格と月間クレジット",
+    tool: "ツール",
+    free: "無料枠",
+    entry: "有料の入口プラン",
+    credits: "クレジット / 課金メモ",
+    source: "公式ソース",
+    timeline: "確認タイムライン",
+    timelineIntro:
+      "各項目は、公式料金ページを日付つきで確認した記録です。価格、クレジット規則、ライセンスが変わったときに、新しい行を追加します。",
+    baselineTitle: "2026年12月の確認済み料金",
+    baselineBody:
+      "Meshy、Tripo、3D AI Studio、Hyper3D Rodinの表示価格、クレジット付与、ライセンス条項を2026年12月29日に確認しました。公式料金ページが変わったときに、新しい項目を追加します。",
+    notes: "課金とクレジット更新のメモ",
+    noteItems: [
+      "Meshyの月間クレジットは月末に失効し、繰り越しません。失効しないのはExtra Creditsだけです。",
+      "Tripo Studioの月間クレジットと、Tripo APIの従量課金ドルは別メーターです。",
+      "3D AI Studioの定期クレジットは請求周期ごとにリセットされ、繰り越しません。単発パックは60日、購入したAPIクレジットは365日有効です。",
+      "Rodinの定期クレジットは請求期間の終わりに失効します。直接購入クレジットは1つ$1.50で、失効しません。",
+    ],
+    report: "価格変更を報告する",
+    reportBody: "公式ページがこのページの掲載内容と違う場合は、URLと変わったプランまたはクレジット表を送ってください。",
+    methodology: "数字の確認方法",
+    meshyFree: `${formatCredits(meshy.free.creditsPerMonth, locale)}クレジット · APIなし`,
+    meshyEntry: `Pro ${formatUsd(meshy.paidPlans[0].priceMonthlyUsd, locale)}/月 · ${formatCredits(meshy.paidPlans[0].creditsPerMonth, locale)}クレジット`,
+    meshyNotes: "有料のUltra 2K初期値はメッシュ25クレジット。2K/4Kテクスチャ+10。Webリギングは0。",
+    tripoFree: `${formatCredits(tripo.plans[0].creditsPerMonth, locale)}クレジット · 公開 · 非商用 · 書き出しはH2.5のみ`,
+    tripoEntry: `Pro ${formatUsd(tripo.plans[1].priceMonthlyUsd, locale)}/月 · ${formatCredits(tripo.plans[1].creditsPerMonth, locale)}クレジット`,
+    tripoNotes: "H3.5 PreviewはStudio 30クレジット。リギング+20。API H3.5の標準テクスチャは$0.40。",
+    studioFree: "登録クレジットは通常3〜5モデル分 · 非商用",
+    studioEntry: `Basic ${formatUsd(studio.paidPlans[0].priceMonthlyUsd, locale)}/月 · ${formatCredits(studio.paidPlans[0].creditsPerMonth, locale)}クレジット`,
+    studioNotes: "Prism 3.1はWeb 35クレジット。APIは$1 = 100クレジットで、定期契約は不要。",
+    rodinFree: "プレビューとレガシー書き出し · 非公開アセット10 · 商用書き出しは有料プランが必要",
+    rodinEntry: `Creator ${formatUsd(rodin.paidPlans[1].priceMonthlyUsd, locale)}/月 · ${formatCredits(rodin.paidPlans[1].creditsPerMonth, locale)}クレジット`,
+    rodinNotes: "標準Gen-2.5は0.5クレジット。Business APIは月額$120から。直接クレジットは$1.50。",
+    baselinePill: "確認済み",
+  },
+  zh: {
+    title: "价格观察",
+    crumb: "价格观察",
+    lede: `Meshy、Tripo、3D AI Studio 与 Hyper3D Rodin 的标价、积分额度和计费规则，已于 ${verified} 对照各厂商官方定价页核验。`,
+    snapshot: "当前已核验定价",
+    caption: "对照各厂商官方定价页核验的标价和月度积分",
+    tool: "工具",
+    free: "免费档",
+    entry: "入门付费档",
+    credits: "积分 / 计费说明",
+    source: "官方来源",
+    timeline: "核验时间线",
+    timelineIntro: "每一条都是对官方定价页的带日期核验。厂商调整价格、积分规则或授权时，会新增记录。",
+    baselineTitle: "2026 年 12 月已核验定价",
+    baselineBody:
+      "Meshy、Tripo、3D AI Studio 与 Hyper3D Rodin 的标价、积分额度和授权条款已于 2026 年 12 月 29 日核对。官方定价页有变化时，会新增一条记录。",
+    notes: "计费与积分重置说明",
+    noteItems: [
+      "Meshy 月度积分在月底过期，不能结转。只有 Extra Credits 不过期。",
+      "Tripo Studio 月度积分和 Tripo API 按次美元是两套计量。",
+      "3D AI Studio 订阅积分按账单周期重置，不能结转。一次性积分包有效 60 天。已购 API 积分有效 365 天。",
+      "Rodin 订阅积分在账单周期结束时过期。直接购买的积分每个 $1.50，不过期。",
+    ],
+    report: "报告价格变动",
+    reportBody: "如果线上厂商页面已经和本页公布的价格不一致，请发来链接，以及发生变化的套餐或积分表。",
+    methodology: "这些数字如何核验",
+    meshyFree: `${formatCredits(meshy.free.creditsPerMonth, locale)} 积分 · 无 API`,
+    meshyEntry: `Pro ${formatUsd(meshy.paidPlans[0].priceMonthlyUsd, locale)}/月 · ${formatCredits(meshy.paidPlans[0].creditsPerMonth, locale)} 积分`,
+    meshyNotes: "付费档默认 Ultra 2K：网格 25 积分。2K/4K 贴图 +10。网页绑定 0。",
+    tripoFree: `${formatCredits(tripo.plans[0].creditsPerMonth, locale)} 积分 · 公开 · 不可商用 · 只能导出 H2.5`,
+    tripoEntry: `Pro ${formatUsd(tripo.plans[1].priceMonthlyUsd, locale)}/月 · ${formatCredits(tripo.plans[1].creditsPerMonth, locale)} 积分`,
+    tripoNotes: "H3.5 Preview 为 30 Studio 积分。绑定 +20。API H3.5 标准贴图 $0.40。",
+    studioFree: "注册积分通常够做 3–5 个模型 · 不可商用",
+    studioEntry: `Basic ${formatUsd(studio.paidPlans[0].priceMonthlyUsd, locale)}/月 · ${formatCredits(studio.paidPlans[0].creditsPerMonth, locale)} 积分`,
+    studioNotes: "Prism 3.1 为 35 网页积分。API 按 $1 = 100 积分，无需订阅。",
+    rodinFree: "预览与旧版导出 · 10 个私有资产 · 商用导出需要付费档",
+    rodinEntry: `Creator ${formatUsd(rodin.paidPlans[1].priceMonthlyUsd, locale)}/月 · ${formatCredits(rodin.paidPlans[1].creditsPerMonth, locale)} 积分`,
+    rodinNotes: "标准 Gen-2.5 为 0.5 积分。Business API 从每月 $120 起。直接积分 $1.50。",
+    baselinePill: "已核验",
+  },
+}[locale];
+
+const rows = [
+  {
+    name: "Meshy AI",
+    free: t.meshyFree,
+    entry: t.meshyEntry,
+    notes: t.meshyNotes,
+    href: pricing.sources.meshyPricing,
+  },
+  {
+    name: "Tripo AI",
+    free: t.tripoFree,
+    entry: t.tripoEntry,
+    notes: t.tripoNotes,
+    href: pricing.sources.tripoPricing,
+  },
+  {
+    name: "3D AI Studio",
+    free: t.studioFree,
+    entry: t.studioEntry,
+    notes: t.studioNotes,
+    href: pricing.sources.studioPricing,
+  },
+  {
+    name: "Hyper3D Rodin",
+    free: t.rodinFree,
+    entry: t.rodinEntry,
+    notes: t.rodinNotes,
+    href: pricing.sources.rodinPricing,
+  },
+];
+---
+<PageHeader locale={locale} path="/price-watch" title={t.title} crumbs={[{ label: t.crumb }]} />
+<p class="lede">{t.lede}</p>
+
+<section class="section" aria-labelledby="price-watch-snapshot">
+  <h2 id="price-watch-snapshot">{t.snapshot}</h2>
+  <div class="table-wrapper">
+    <table>
+      <caption>{t.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.tool}</th>
+          <th scope="col">{t.free}</th>
+          <th scope="col">{t.entry}</th>
+          <th scope="col">{t.credits}</th>
+          <th scope="col">{t.source}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <th scope="row">{row.name}</th>
+            <td>{row.free}</td>
+            <td>{row.entry}</td>
+            <td>{row.notes}</td>
+            <td>
+              <a href={row.href} rel="noopener noreferrer" target="_blank">{row.href.replace("https://", "")}</a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="price-watch-timeline">
+  <h2 id="price-watch-timeline">{t.timeline}</h2>
+  <p>{t.timelineIntro}</p>
+  <ol class="watch-timeline">
+    <li>
+      <p class="watch-date">{verified}</p>
+      <div>
+        <p><Pill tone="blue">{t.baselinePill}</Pill></p>
+        <h3>{t.baselineTitle}</h3>
+        <p>{t.baselineBody}</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="section prose" aria-labelledby="price-watch-notes">
+  <h2 id="price-watch-notes">{t.notes}</h2>
+  <ul>
+    {t.noteItems.map((item) => <li>{item}</li>)}
+  </ul>
+</section>
+
+<Callout icon="📬">
+  <p>
+    <strong>{t.report}</strong>
+    {" — "}
+    {t.reportBody}{" "}
+    <a href="mailto:hello@ai3dcompare.com?subject=Price%20change%20report">hello@ai3dcompare.com</a>
+  </p>
+  <p>
+    <a href={localizedPath(locale, "/about")}>{t.methodology}</a>
+  </p>
+</Callout>

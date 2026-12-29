@@ -4,7 +4,7 @@ Directory and real-cost comparison hub for heavy-compute AI 3D generators, launc
 
 Coverage includes **Meshy AI**, **Tripo AI**, **3D AI Studio**, and **Hyper3D (Rodin)**. Pages and the homepage calculator read from one verified snapshot: [`data/pricing-snapshot.json`](data/pricing-snapshot.json) (`Last verified: Dec 29, 2026`). The public site ships English, Japanese (`/ja/`), and Simplified Chinese (`/zh/`) for every guide.
 
-This repository is a static Astro site. `npm run build` writes HTML to `dist/` for Cloudflare Pages.
+This repository is a static Astro site. `npm run build` writes HTML to `dist/` for Cloudflare Pages. Trust pages include `/about`, `/affiliate-disclosure`, `/privacy`, and `/terms`. High-intent guides include `/price-watch` and `/commercial-use`. `/llms.txt` summarizes the verified December 2026 snapshot for AI search.
 
 ## Local development
 
