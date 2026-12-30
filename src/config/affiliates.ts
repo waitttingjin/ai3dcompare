@@ -21,7 +21,7 @@ export const affiliates = {
   },
   hyper3dRodin: {
     name: "Hyper3D (Rodin)",
-    href: "https://hyper3d.ai/",
+    href: "https://hyper3d.ai/a/UD4SQUJY",
     label: "Open Hyper3D Rodin",
   },
 } as const;
@@ -30,3 +30,4 @@ export type AffiliateVendor = keyof typeof affiliates;
 
 export const affiliateRel = "sponsored noopener";
 export const studioAffiliateRel = "sponsored noopener noreferrer";
+export const rodinAffiliateRel = "sponsored noopener noreferrer";
