@@ -1,5 +1,5 @@
 ---
-import { affiliates, affiliateRel, studioAffiliateRel, type AffiliateVendor } from "../config/affiliates";
+import { affiliates, affiliateRel, rodinAffiliateRel, studioAffiliateRel, type AffiliateVendor } from "../config/affiliates";
 
 interface Props {
   vendor: AffiliateVendor;
@@ -16,7 +16,12 @@ const tone =
       : vendor === "hyper3dRodin"
         ? "btn-rodin"
         : "btn-meshy";
-const rel = vendor === "3dAiStudio" ? studioAffiliateRel : affiliateRel;
+const rel =
+  vendor === "3dAiStudio"
+    ? studioAffiliateRel
+    : vendor === "hyper3dRodin"
+      ? rodinAffiliateRel
+      : affiliateRel;
 ---
 <a
   class:list={["btn", tone]}
